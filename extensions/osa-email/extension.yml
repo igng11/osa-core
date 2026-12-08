@@ -1,0 +1,31 @@
+schema_version: "1.0"
+
+extension:
+  id: "osa-email"
+  name: "OSA Email"
+  version: "0.1.0"
+  description: "Genera el HTML final de un email gobernado por OSA Core con la identidad OSA RevOps (design-system/osa-revops/15_Mailing.md): un preview con imágenes embebidas y una versión de envío con URLs absolutas, lista para pegar en la herramienta de envío. El HTML es el entregable final del sistema, no un paso intermedio ni una landing page."
+  author: "OSA"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.16.0"
+
+provides:
+  commands:
+    - name: "speckit.osa-email.generate"
+      file: "commands/osa-email.md"
+      description: "Create an OSA-governed email specification."
+
+    - name: "speckit.osa-email.build"
+      file: "commands/osa-email-build.md"
+      description: "Compose the final, production-ready email HTML from a OSA email specification -- a preview with embedded images and a send version with absolute image URLs. This HTML is the finished deliverable; it is not converted to any other format afterward."
+
+    - name: "speckit.osa-email.direct"
+      file: "commands/osa-email-direct.md"
+      description: "Direct mode: chain generate + build into a single request."
+
+  templates:
+    - name: "osa-email-template"
+      file: "templates/osa-email-template.md"
+      description: "Template for OSA email specifications."

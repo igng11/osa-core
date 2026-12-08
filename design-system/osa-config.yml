@@ -1,0 +1,151 @@
+﻿# OSA Core — conexión con la identidad OSA RevOps.
+#
+# Este archivo NO define la marca: la marca vive en `osa-revops/`
+# (paquete del sistema de diseño, con `01_Sistema.md` como fuente de verdad
+# y `tokens.json` como valores). Acá solo se declara DÓNDE están las cosas
+# para que los motores (html-dom, docx) las encuentren. No copiar valores
+# de color, tamaños ni reglas a este archivo: si el paquete cambia, el core
+# lo toma sin tocar nada acá.
+#
+# Todas las rutas son relativas a `design-system/`.
+
+name: osa-core
+version: 2.0
+
+identity:
+  package: "osa-revops"
+  source_of_truth: "osa-revops/01_Sistema.md"
+  tokens: "osa-revops/tokens.json"
+  tokens_css: "osa-revops/tokens.css"
+
+  # Rol semántico que usan los motores -> nombre de token en tokens.json
+  # (color.tokens[].name). Solo nombres, nunca valores.
+  color_roles:
+    title: "navy"
+    title_second_tone: "eje-2"
+    body: "navy"
+    secondary: "texto-secundario"
+    page: "blanco"
+    base: "base"
+    card: "superficie"
+    line: "linea"
+    block: "navy"
+    on_block: "blanco"
+
+# Fuentes de salida. El paquete trae Inter en woff2 CFF (válido para web);
+# PPTX/DOCX/PDF necesitan TrueType, así que acá van los TTF derivados de esos
+# mismos woff2 (ver fonts/inter/README.md). Nunca bold: tres familias.
+typography:
+  sans:
+    family: "Inter"
+    files:
+      - weight: 300
+        path: "fonts/inter/Inter-Light.ttf"
+        menu_name: "Inter Light"
+        bold: false
+      - weight: 400
+        path: "fonts/inter/Inter-Regular.ttf"
+        menu_name: "Inter"
+        bold: false
+      - weight: 500
+        path: "fonts/inter/Inter-Medium.ttf"
+        menu_name: "Inter Medium"
+        bold: false
+  # Alias que leen los motores (titulares y cuerpo usan la misma familia).
+  display:
+    family: "Inter"
+  body:
+    family: "Inter"
+
+formats:
+  deck:
+    canvas: [1920, 1080]
+    guide: "osa-revops/10_Estructura_presentacion.md"
+
+  document:
+    default_size: "A4"
+    default_orientation: "portrait"
+    allowed_sizes: ["A4"]
+    allowed_orientations: ["portrait"]
+    # 56 px a 96 dpi (14_Documentos_A4.md).
+    default_margins_mm:
+      top: 15
+      right: 15
+      bottom: 15
+      left: 15
+    guide: "osa-revops/14_Documentos_A4.md"
+    rules:
+      default_background: "page"
+      allowed_backgrounds: ["page"]
+
+  email:
+    width: 600
+    guide: "osa-revops/15_Mailing.md"
+    publishing: "osa-revops/17_Publicacion_email.md"
+    signatures: "osa-revops/12_Firmas_email.md"
+
+assets:
+  logo:
+    sello_navy_svg: "osa-revops/assets/Logo/osa-sello-navy.svg"
+    sello_navy_png: "osa-revops/assets/Logo/osa-sello-navy-340.png"
+    sello_blanco_svg: "osa-revops/assets/Logo/osa-sello-blanco.svg"
+    sello_blanco_png: "osa-revops/assets/Logo/osa-sello-blanco-340.png"
+
+  icons:
+    equipo: "osa-revops/assets/Iconos/01-equipo.svg"
+    persona: "osa-revops/assets/Iconos/02-persona.svg"
+    cuenta: "osa-revops/assets/Iconos/03-cuenta.svg"
+    objetivo: "osa-revops/assets/Iconos/04-objetivo.svg"
+    beneficio: "osa-revops/assets/Iconos/05-beneficio.svg"
+    duracion: "osa-revops/assets/Iconos/06-duracion.svg"
+    calendario: "osa-revops/assets/Iconos/07-calendario.svg"
+    crm: "osa-revops/assets/Iconos/08-crm.svg"
+    integracion: "osa-revops/assets/Iconos/09-integracion.svg"
+    automatizacion: "osa-revops/assets/Iconos/10-automatizacion.svg"
+    tablero: "osa-revops/assets/Iconos/11-tablero.svg"
+    forecast: "osa-revops/assets/Iconos/12-forecast.svg"
+    embudo: "osa-revops/assets/Iconos/13-embudo.svg"
+    proceso: "osa-revops/assets/Iconos/14-proceso.svg"
+    ciclo: "osa-revops/assets/Iconos/15-ciclo.svg"
+    soporte: "osa-revops/assets/Iconos/16-soporte.svg"
+    capacitacion: "osa-revops/assets/Iconos/17-capacitacion.svg"
+    documento: "osa-revops/assets/Iconos/18-documento.svg"
+    gobernanza: "osa-revops/assets/Iconos/19-gobernanza.svg"
+    precio: "osa-revops/assets/Iconos/20-precio.svg"
+    alerta: "osa-revops/assets/Iconos/21-alerta.svg"
+    diagnostico: "osa-revops/assets/Iconos/22-diagnostico.svg"
+    mail: "osa-revops/assets/Iconos/23-mail.svg"
+    telefono: "osa-revops/assets/Iconos/24-telefono.svg"
+    web: "osa-revops/assets/Iconos/25-web.svg"
+    check: "osa-revops/assets/Iconos/26-check.svg"
+
+  # Único elemento 3D del sistema (18_Cristales.md). La composición se elige
+  # por el contenido; las reglas de uso están en el paquete.
+  cristales:
+    2x2_claro: "osa-revops/assets/Cristales/osa-cristal-2x2-claro.png"
+    abanico_claro: "osa-revops/assets/Cristales/osa-cristal-abanico-claro.png"
+    anillos_claro: "osa-revops/assets/Cristales/osa-cristal-anillos-claro.png"
+    anillos_34der_navy: "osa-revops/assets/Cristales/osa-cristal-anillos-34der-navy.png"
+    anillos_34izq_navy: "osa-revops/assets/Cristales/osa-cristal-anillos-34izq-navy.png"
+    desorden_orden_claro: "osa-revops/assets/Cristales/osa-cristal-desorden-orden-claro.png"
+    diagonal_claro: "osa-revops/assets/Cristales/osa-cristal-diagonal-claro.png"
+    diagonal_derecha_navy: "osa-revops/assets/Cristales/osa-cristal-diagonal-derecha-navy.png"
+    diagonal_izquierda_navy: "osa-revops/assets/Cristales/osa-cristal-diagonal-izquierda-navy.png"
+    dispersos_claro: "osa-revops/assets/Cristales/osa-cristal-dispersos-claro.png"
+    par_claro: "osa-revops/assets/Cristales/osa-cristal-par-claro.png"
+    uno_celeste_34der_navy: "osa-revops/assets/Cristales/osa-cristal-uno-celeste-34der-navy.png"
+    uno_celeste_claro: "osa-revops/assets/Cristales/osa-cristal-uno-celeste-claro.png"
+    uno_navy_claro: "osa-revops/assets/Cristales/osa-cristal-uno-navy-claro.png"
+    vertical_claro: "osa-revops/assets/Cristales/osa-cristal-vertical-claro.png"
+
+email:
+  # Base pública donde se publican los PNG del email (17_Publicacion_email.md).
+  # Resolución: {asset_base_url}{nombre de archivo}, sin subcarpetas.
+  asset_base_url: "https://osarevops.com/assets/"
+  # Chips de ícono en PNG para email (el email no usa SVG):
+  # chip-{blanco|celeste}-{icono}.png; ver osa-revops/assets/Email/README.md.
+  chips_dir: "osa-revops/assets/Email"
+  defaults:
+    cta:
+      label: "Agendar una reunión"
+      url: "https://meetings.hubspot.com/osa-consulting"

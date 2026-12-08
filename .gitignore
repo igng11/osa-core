@@ -1,0 +1,38 @@
+# Python runtimes and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node runtimes (installed via pnpm; pnpm-lock.yaml stays tracked)
+node_modules/
+**/node_modules/
+
+# Locally installed OSA runtime
+.osa/
+
+# Test and temporary output
+tests/.tmp-*/
+tmp/
+temp/
+*.tmp
+*.log
+
+# Generated documents and render artifacts
+*.docx
+*.pdf
+docs/osa-docs/*/output/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# OSA RevOps design-system package: sample outputs live outside git
+design-system/osa-revops/exports/
+design-system/osa-revops/assets/Muestras/

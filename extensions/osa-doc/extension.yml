@@ -1,0 +1,31 @@
+﻿schema_version: "1.0"
+
+extension:
+  id: "osa-doc"
+  name: "OSA Doc"
+  version: "0.1.0"
+  description: "Genera documentos gobernados por OSA Core."
+  author: "OSA"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.16.0"
+
+provides:
+  commands:
+    - name: "speckit.osa-doc.generate"
+      file: "commands/osa-doc.md"
+      description: "Create a OSA-governed document specification."
+
+    - name: "speckit.osa-doc.build"
+      file: "commands/osa-doc-build.md"
+      description: "Build and structurally validate an editable DOCX from a OSA document specification."
+
+    - name: "speckit.osa-doc.direct"
+      file: "commands/osa-doc-direct.md"
+      description: "Direct mode: chain generate + build into a single request."
+
+  templates:
+    - name: "osa-doc-template"
+      file: "templates/osa-doc-template.md"
+      description: "Template for OSA documents."

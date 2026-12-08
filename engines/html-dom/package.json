@@ -1,0 +1,21 @@
+{
+  "name": "osa-html-dom-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OSA Slides V2 engine: converts OSA-authored HTML/CSS slides into an editable PPTX via a vendored, OSA-patched dom-to-pptx (see vendor/dom-to-pptx-osa/UPSTREAM.md and PATCHES.md). Node/Puppeteer, autonomous from engines/pptx and engines/docx.",
+  "bin": {
+    "osa-html-dom-export": "bin/export.js"
+  },
+  "dependencies": {
+    "@puppeteer/browsers": "^3.0.4",
+    "fonteditor-core": "^2.6.3",
+    "html2canvas": "^1.4.1",
+    "js-yaml": "^4.1.0",
+    "jszip": "^3.10.1",
+    "opentype.js": "^2.0.0",
+    "pako": "^2.1.0",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer": "^25.1.0"
+  }
+}

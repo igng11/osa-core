@@ -1,0 +1,448 @@
+/* OSA RevOps — generated from tokens.json */
+:root, [data-theme="claro"] {
+  --navy: #1e2b35; /* Texto principal, botón principal, tarjeta o bloque oscuro, fondo navy a sangre (afirmaciones), destino de las secuencias. #FFFFFF encima 14,5:1. Reemplaza a #1E2B35 (paleta v3). */
+  --texto-secundario: #3e5262; /* Texto secundario: bajadas, descripciones, pies. 8,1:1 sobre #FFFFFF, 7,4:1 sobre #F3F5F9, 6,0:1 sobre #D9DFE6, 4,6:1 sobre #A9C6DA. Nunca en titulares. */
+  --eje-2: #6a8da4; /* Segundo tono del titular, solo ≥24 px (3,5:1 sobre #FFFFFF, 3,2:1 sobre #F3F5F9; nunca sobre #D9DFE6). Nivel intermedio en series y gráficos; texto #FFFFFF encima solo ≥32 px. */
+  --celeste: #a9c6da; /* Datos, chips y progreso: tercer nivel de la única secuencia del documento, estados chicos y segundo tono del titular sobre navy (8,1:1). No se usa como relleno de tarjeta en listas (decisión 48). Nunca como texto sobre claro. */
+  --superficie: #d9dfe6; /* Superficie y tarjeta gris azulada (segundo nivel de las secuencias). #1E2B35 encima 10,8:1. Sobre #F3F5F9 conviene con contorno (1,2:1 contra la base). */
+  --blanco: #ffffff; /* Superficies, tarjetas (con borde de línea sobre fondo claro), página A4. Primer nivel de las secuencias. */
+  --base: #f3f5f9; /* Fondo de slides, posts, web y exterior del mailing. */
+  --linea: #b9c4ce; /* Líneas, contornos y divisores de 1 px (1,8:1 sobre blanco: solo decorativo). Descripción sobre navy (8,2:1). Reemplaza a #B9C4CE. */
+  --navy-hover: #2c3d4a; /* Solo el hover del botón principal en la web. */
+  --negro-impresion: #000000; /* Solo en piezas impresas puntuales. */
+  --elevacion-nav: 0 1px 2px rgba(48,74,91,0.06), 0 6px 16px rgba(48,74,91,0.10); /* Solo la nav web con scroll. */
+}
+:root {
+  --base-8: 8px; /* Unidad base del sistema (en A4, base 4). */
+  --slides-margen: 64px; /* Margen lateral e inferior de slides 1920 y de posts 1200. */
+  --slides-gutter: 24px; /* Gutter de 12 columnas en slides y posts. */
+  --slides-padding-tarjeta: 40px; /* Padding de tarjeta en slides. */
+  --slides-header: 48px; /* Alto del header P7 (pill y sello Ø48), con top en y=64. */
+  --slides-contenido-desde: 160px; /* Inicio del titular en slides (48 debajo del header). En A4, 120; en posts, 168. */
+  --slides-aire-titular: 160px; /* Aire de titular en 1920. */
+  --a4-margen: 56px; /* Margen lateral e inferior de A4 (≈15 mm). Excepción validada a la proporción. */
+  --a4-gutter: 12px; /* Gutter de las 12 columnas A4 (≈45,8). */
+  --a4-padding-tarjeta: 20px; /* Padding de tarjeta P4 en A4. */
+  --a4-aire-titular: 80px; /* Aire de titular en A4. */
+  --web-contenedor: 1200px; /* Contenedor web sobre lienzo de 1440. */
+  --web-padding-lateral: 120px; /* Padding lateral web. */
+  --mail-padding-lateral: 40px; /* Padding lateral del mailing (24 en celular). */
+  --mail-gutter: 20px; /* Gutter entre columnas de mailing: 2 de 250 o 3 de 160. */
+  --slides-panel: 32px; /* Panel en slides; bloque navy de posts. */
+  --slides-bloque: 24px; /* Bloque o tarjeta en slides (lado corto ≥96). */
+  --slides-interno: 8px; /* Elementos internos de slides (<96). */
+  --web-panel: 24px; /* Panel web. */
+  --web-tarjeta: 16px; /* Tarjeta web y cuerpo del mailing. */
+  --web-interno: 6px; /* Campo web; elementos internos del mailing. */
+  --a4-panel: 16px; /* Bloque navy y paneles en A4. */
+  --a4-bloque: 12px; /* Tarjetas A4 (lado corto ≥48). */
+  --a4-interno: 4px; /* Elementos internos A4 (<48). */
+  --pill: 999px; /* Pills y botones en todos los medios. */
+  --circulo: 50%; /* Sello, chips y nodos. */
+  --lienzo-slide: 1920px 1080px; /* Presentaciones y propuestas. */
+  --lienzo-a4: 794px 1123px; /* Documentos A4 a 96 dpi; @page A4. */
+  --lienzo-post-cuadrado: 1200px 1200px; /* Post de LinkedIn cuadrado. */
+  --lienzo-post-vertical: 1200px 1500px; /* Post de LinkedIn vertical y carrusel. */
+  --lienzo-mail: 600px; /* Mailing y newsletter. */
+  --lienzo-firma: 480px; /* Firmas de email. */
+  --lienzo-banner-empresa: 1128px 191px; /* Portada de página de empresa en LinkedIn. */
+  --lienzo-banner-perfil: 1584px 396px; /* Portada de perfil personal en LinkedIn. */
+  --lienzo-web: 1440px; /* Web, contenedor 1200. */
+  --borde-contorno: 1px solid #B9C4CE; /* Contornos, divisores y grilla de gráfico. */
+  --borde-activo: 1px solid #1E2B35; /* Pill de sección, contenedor de tabla, conector activo y ejes de la 2×2. */
+  --borde-dato: 2px solid #1E2B35; /* Solo la línea de dato en gráficos de línea. */
+  --borde-proceso: 1px solid #1E2B35; /* Tarjeta de etapa del proceso (P8). Divisor interno: #1E2B35 con opacidad 0.3. */
+  --sello-minimo: 40px; /* Diámetro mínimo del sello en cualquier medio. */
+  --sello-slides: 48px; /* Header P7 de slides: top en y=64, tocando el margen derecho (x=1808). */
+  --sello-portada: 96px; /* Portada y cierre de slides: arriba a la izquierda en (64, 64), primer elemento del bloque. Blanco sobre navy. */
+  --sello-post: 56px; /* Header de posts 1200: top en y=64, mismo alto que la pill. */
+  --sello-a4-portada: 48px; /* Portada A4: arriba a la izquierda en (56, 56). */
+  --sello-a4: 40px; /* Header de documento A4 en y=56, tocando el margen derecho (x=698). */
+  --sello-mail: 48px; /* Header del mailing. */
+  --sello-firma-completa: 56px; /* Firma F2a. */
+  --sello-firma: 48px; /* Firmas F2b y F2c. */
+  --degradado-linea-proceso: linear-gradient(90deg, #A9C6DA, #6A8DA4, #1E2B35); /* Línea de 3 px del proceso (P8), en la dirección de la secuencia. */
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
+  --font-email: Arial, Helvetica, sans-serif;
+  --text-slides-display: 400 160px/1 var(--font-sans); /* Portada y número del divisor. Dos tonos. Regular 400 (decisión 38). */
+  --text-slides-h1: 400 120px/1.05 var(--font-sans); /* Titular de toda slide de contenido, en dos tonos (≈60 caracteres). Regular 400 (decisión 38). */
+  --text-slides-h2: 400 80px/1.1 var(--font-sans); /* Solo si el contenido no entra con H1. Regular 400 (decisión 38). */
+  --text-slides-titulo-tarjeta: 400 44px/1.2 var(--font-sans);
+  --text-slides-cuerpo: 400 36px/1.4 var(--font-sans); /* Máximo ≈25 palabras por tarjeta. */
+  --text-slides-label: 500 22px/1.2 var(--font-sans); /* MAYÚSCULAS. Pill de sección. Siempre #1E2B35 (o #FFFFFF sobre navy). */
+  --text-slides-dato-eje: 400 18px/1.3 var(--font-sans); /* Ejes, leyendas y descriptores de tabla, sin mayúsculas. */
+  --text-slides-cifra: 300 160px/1 var(--font-sans); /* Tabular, Light. Números ancla 01–04 entre 96 y 160. La unidad nunca va dentro de la cifra. */
+  --text-a4-display: 400 72px/1 var(--font-sans); /* Título de portada, hasta 3 líneas, en dos tonos. Regular 400 (decisión 38). */
+  --text-a4-h1: 400 48px/1.05 var(--font-sans); /* Titular de página, en dos tonos. Uno por página. Regular 400 (decisión 38). */
+  --text-a4-h2: 400 32px/1.1 var(--font-sans); /* Si el contenido no entra con H1. Regular 400 (decisión 38). */
+  --text-a4-h3: 400 24px/1.15 var(--font-sans); /* Subtítulos. Piso del segundo tono. */
+  --text-a4-titulo-tarjeta: 400 18px/1.25 var(--font-sans);
+  --text-a4-cuerpo: 400 14px/1.5 var(--font-sans); /* ≈10,5 pt impreso. Texto corrido en 8 columnas. */
+  --text-a4-label: 500 10px/1.2 var(--font-sans); /* MAYÚSCULAS. Siempre #1E2B35, nunca en gris. Pills de sección y número de página. */
+  --text-a4-dato-eje: 400 12px/1.3 var(--font-sans); /* Ejes y leyendas. Piso de 12, validado en pantalla. */
+  --text-a4-cifra: 300 80px/1 var(--font-sans); /* Tabular. Serie 48; en gráficos 16. */
+  --text-post-display: 400 144px/1 var(--font-sans); /* Portada de carrusel. Regular 400 (decisión 38). */
+  --text-post-h1: 400 96px/1.05 var(--font-sans); /* Titular en dos tonos, uno por post. Regular 400 (decisión 38). */
+  --text-post-h3: 400 44px/1.15 var(--font-sans); /* Títulos de fila o de tarjeta. */
+  --text-post-cuerpo: 400 32px/1.4 var(--font-sans); /* Máximo ≈40 palabras por post. */
+  --text-post-label: 500 24px/1.2 var(--font-sans); /* MAYÚSCULAS. Pill de sección de alto 56. */
+  --text-post-cifra: 300 160px/1 var(--font-sans); /* Tabular. Serie 96. */
+  --text-web-titular: 300 72px/1.05 var(--font-sans);
+  --text-web-seccion: 400 48px/1.1 var(--font-sans); /* Web publicada: sigue en Regular (la regla de H1/H2 Light no se aplica a la web). */
+  --text-web-frase: 300 32px/1.2 var(--font-sans);
+  --text-web-titulo-tarjeta: 500 20px/1.3 var(--font-sans);
+  --text-web-bajada: 400 17px/1.5 var(--font-sans);
+  --text-web-cuerpo: 400 15px/1.5 var(--font-sans); /* Medida de 45 a 75 caracteres. */
+  --text-web-etiqueta: 500 12px/1.4 var(--font-sans); /* MAYÚSCULAS. */
+  --text-mail-titular: 400 32px/37px var(--font-email); /* Regular (Arial no tiene Light). Dos tonos, cada tono en su línea; uno por mail. */
+  --text-mail-seccion: 400 24px/28px var(--font-email); /* Un solo tono. */
+  --text-mail-titulo-bloque: 400 18px/24px var(--font-email);
+  --text-mail-cuerpo: 400 16px/24px var(--font-email);
+  --text-mail-label: 400 11px/14px var(--font-email); /* MAYÚSCULAS, #1E2B35. Pills de edición y encabezados de gráfico. */
+  --text-mail-cifra: 400 48px/48px var(--font-email); /* Serie 32; sobre barras, 24. */
+  --text-mail-datos: 400 13px/20px var(--font-email); /* Pie y datos de contacto. */
+  --text-mail-boton: 400 15px/18px var(--font-email); /* Celda #1E2B35 tipo pill, padding 13×28, texto #FFFFFF. */
+  --text-firma-nombre: 300 24px/1.2 var(--font-email); /* Nombre #1E2B35 y apellido #6A8DA4. */
+  --text-firma-cargo: 500 10px/1.2 var(--font-email); /* Pill con contorno 1 px #1E2B35, MAYÚSCULAS, padding 2×9. */
+  --text-firma-datos: 400 13px/1.5 var(--font-email); /* Mail, teléfono y web con chip de 20. */
+  --text-tarjeta-numero-slides: 500 22px/1.2 var(--font-sans); /* Número de tarjeta en slides 1920 ("01"), arriba a la izquierda, mismo borde izquierdo que el título. Estructura única de P4. */
+  --text-tarjeta-numero-posts: 500 24px/1.2 var(--font-sans); /* Número de tarjeta en posts 1200. */
+  --text-tarjeta-numero-a4: 500 12px/1.2 var(--font-sans); /* Número de tarjeta en A4. */
+  --text-tarjeta-numero-mail: 500 11px/1.2 var(--font-sans); /* Número de tarjeta en mail (label del mail). */
+}
+.slides-display {
+  font-family: var(--font-sans);
+  font-size: 160px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.slides-h1 {
+  font-family: var(--font-sans);
+  font-size: 120px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.slides-h2 {
+  font-family: var(--font-sans);
+  font-size: 80px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.slides-titulo-tarjeta {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.slides-cuerpo {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.slides-label {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.slides-dato-eje {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.slides-cifra {
+  font-family: var(--font-sans);
+  font-size: 160px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.a4-display {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.a4-h1 {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.a4-h2 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.a4-h3 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.a4-titulo-tarjeta {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.a4-cuerpo {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.a4-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.a4-dato-eje {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.a4-cifra {
+  font-family: var(--font-sans);
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.post-display {
+  font-family: var(--font-sans);
+  font-size: 144px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.post-h1 {
+  font-family: var(--font-sans);
+  font-size: 96px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.post-h3 {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.post-cuerpo {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.post-label {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.post-cifra {
+  font-family: var(--font-sans);
+  font-size: 160px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.web-titular {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.web-seccion {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.web-frase {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -0.021em;
+}
+.web-titulo-tarjeta {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.web-bajada {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.013em;
+}
+.web-cuerpo {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.web-etiqueta {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.mail-titular {
+  font-family: var(--font-email);
+  font-size: 32px;
+  line-height: 37px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+.mail-seccion {
+  font-family: var(--font-email);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+}
+.mail-titulo-bloque {
+  font-family: var(--font-email);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mail-cuerpo {
+  font-family: var(--font-email);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mail-label {
+  font-family: var(--font-email);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.mail-cifra {
+  font-family: var(--font-email);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+}
+.mail-datos {
+  font-family: var(--font-email);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mail-boton {
+  font-family: var(--font-email);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.firma-nombre {
+  font-family: var(--font-email);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.firma-cargo {
+  font-family: var(--font-email);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.firma-datos {
+  font-family: var(--font-email);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tarjeta-numero-slides {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.tarjeta-numero-posts {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.tarjeta-numero-a4 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.tarjeta-numero-mail {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

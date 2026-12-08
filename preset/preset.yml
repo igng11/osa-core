@@ -1,0 +1,26 @@
+﻿schema_version: "1.0"
+
+preset:
+  id: "osa-core"
+  name: "OSA Core"
+  version: "0.1.0"
+  description: "Aplica la identidad OSA RevOps (design-system/osa-revops) como fuente de verdad para especificaciones visuales."
+  author: "OSA"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.1.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-template.md"
+      description: "Specification template governed by OSA."
+      replaces: "spec-template"
+
+tags:
+  - "brand"
+  - "design-system"
+  - "ui"
+  - "osa"

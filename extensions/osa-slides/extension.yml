@@ -1,0 +1,31 @@
+schema_version: "1.0"
+
+extension:
+  id: "osa-slides"
+  name: "OSA Slides"
+  version: "0.1.0"
+  description: "Genera presentaciones PPTX gobernadas por OSA Core."
+  author: "OSA"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.16.0"
+
+provides:
+  commands:
+    - name: "speckit.osa-slides.generate"
+      file: "commands/osa-slides.md"
+      description: "Create a OSA-governed presentation specification."
+
+    - name: "speckit.osa-slides.build"
+      file: "commands/osa-slides-build.md"
+      description: "Build and structurally validate an editable PPTX from a OSA presentation specification."
+
+    - name: "speckit.osa-slides.direct"
+      file: "commands/osa-slides-direct.md"
+      description: "Direct mode: chain generate + build into a single request."
+
+  templates:
+    - name: "osa-slides-template"
+      file: "templates/osa-slides-template.md"
+      description: "Template for OSA presentations."

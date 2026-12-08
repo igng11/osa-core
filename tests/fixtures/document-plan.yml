@@ -1,0 +1,37 @@
+# Plan de referencia del contrato de document-plan.yml (ver
+# extensions/osa-doc/commands/osa-doc-build.md). Colores por rol o nombre de
+# token: los valores salen de design-system/osa-revops/tokens.json.
+document:
+  size: A4
+  orientation: portrait
+pages:
+  - background:
+      type: color
+      value: page
+    blocks:
+      - type: logo
+        asset: logo.sello_navy_png
+        width_mm: 12.7
+      - type: heading
+        text: "Plan de ingresos"
+        color: title
+      - type: heading
+        text: "listo para escalar"
+        color: title_second_tone
+      - type: body
+        text: "[NEEDS CONTENT: bajada del documento]"
+        color: secondary
+  - blocks:
+      - type: logo
+      - type: heading
+        text: "Contenido"
+      - type: card
+        title: "Tarjeta paralela"
+        body: "[NEEDS CONTENT: descripción]"
+        fill: card
+      - type: card
+        title: "Tarjeta destacada"
+        body: "[NEEDS CONTENT: dato]"
+        fill: block
+        title_color: on_block
+        body_color: on_block

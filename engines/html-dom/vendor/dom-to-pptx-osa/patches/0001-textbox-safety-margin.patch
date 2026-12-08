@@ -1,0 +1,72 @@
+diff --git a/src/index.js b/src/index.js
+index 79bb45b..04e088d 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1146,8 +1146,15 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+     range.detach();
+ 
+     const style = window.getComputedStyle(parent);
+-    const widthPx = rect.width;
+-    const heightPx = rect.height;
++    // OSA benchmark patch: give the measured text-run box a small
++    // proportional safety margin. Chromium's `getBoundingClientRect()` on a
++    // text Range is exact for Chromium's own font shaping, but PowerPoint
++    // re-shapes the same font file with its own text engine; a box sized to
++    // the exact pixel can wrap a line that fit perfectly in the browser.
++    const TEXT_SAFETY_RATIO = 0.08;
++    const TEXT_SAFETY_MIN_PX = 6;
++    const widthPx = rect.width + Math.max(TEXT_SAFETY_MIN_PX, rect.width * TEXT_SAFETY_RATIO);
++    const heightPx = rect.height + Math.max(TEXT_SAFETY_MIN_PX / 2, rect.height * (TEXT_SAFETY_RATIO / 2));
+     const unrotatedW = widthPx * PX_TO_INCH * config.scale;
+     const unrotatedH = heightPx * PX_TO_INCH * config.scale;
+ 
+@@ -1253,6 +1260,21 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+   let w = unrotatedW;
+   let h = unrotatedH;
+ 
++  // OSA benchmark patch: same rationale as the plain-text-node path above,
++  // applied to element-level text containers (e.g. a heading, a pill badge
++  // with text). Only the TEXT item's own w/h get the safety margin -- any
++  // background/border/image item for this same element keeps using the
++  // original w/h untouched, so this cannot change non-text geometry.
++  const TEXT_SAFETY_RATIO = 0.08;
++  const TEXT_SAFETY_MIN_IN = 6 * PX_TO_INCH * config.scale;
++  const textSafeW = w + Math.max(TEXT_SAFETY_MIN_IN, w * TEXT_SAFETY_RATIO);
++  const textSafeH = h + Math.max(TEXT_SAFETY_MIN_IN / 2, h * (TEXT_SAFETY_RATIO / 2));
++  // `x`/`y` were derived from center - halfWidth/halfHeight using the
++  // *original* w/h, so growing only w/h would shift the box's visual
++  // center to the right/down. Re-center on the safe dimensions instead.
++  const textSafeX = x - (textSafeW - w) / 2;
++  const textSafeY = y - (textSafeH - h) / 2;
++
+   const items = [];
+ 
+   const customShapeName =
+@@ -1861,10 +1883,10 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+         domOrder,
+         textParts: textPayload.text,
+         options: {
+-          x,
+-          y,
+-          w,
+-          h,
++          x: textSafeX,
++          y: textSafeY,
++          w: textSafeW,
++          h: textSafeH,
+           align: textPayload.align,
+           valign: textPayload.valign,
+           rotate: rotation,
+@@ -1959,8 +1981,10 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+         const textOptions = {
+           shape: shapeType,
+           ...shapeOpts,
+-          w,
+-          h,
++          x: textSafeX,
++          y: textSafeY,
++          w: textSafeW,
++          h: textSafeH,
+           rotate: rotation,
+           align: textPayload.align,
+           valign: textPayload.valign,

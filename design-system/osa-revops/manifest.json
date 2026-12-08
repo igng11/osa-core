@@ -1,0 +1,1575 @@
+{
+  "manifestVersion": 3,
+  "name": "OSA RevOps",
+  "namespace": "OSARevOps",
+  "files": [
+    "01_Sistema.md",
+    "02_Logo.md",
+    "03_Color.md",
+    "04_Tipografia.md",
+    "05_Layout_y_material.md",
+    "06_Primitivos.md",
+    "07_Datos.md",
+    "08_Modulos.md",
+    "09_Iconos_y_diagramas.md",
+    "10_Estructura_presentacion.md",
+    "11_Web.md",
+    "12_Firmas_email.md",
+    "13_Reserva.md",
+    "14_Documentos_A4.md",
+    "15_Mailing.md",
+    "16_Marketing.md",
+    "17_Publicacion_email.md",
+    "18_Cristales.md",
+    "assets/Cristales/README.md",
+    "assets/Email/README.md",
+    "assets/Iconos/README.md",
+    "assets/Logo/README.md",
+    "assets/Muestras/README.md",
+    "components/ContenidoA4/README.md",
+    "components/Firmas/README.md",
+    "components/Newsletter/README.md",
+    "components/OnePagerA4/README.md",
+    "components/PortadaA4/README.md",
+    "components/PostCuadrado/README.md",
+    "components/PostVertical/README.md",
+    "components/SlideAgenda/README.md",
+    "components/SlideCierre/README.md",
+    "components/SlideContenido/README.md",
+    "components/SlideDivisor/README.md",
+    "components/SlidePortada/README.md",
+    "components/SlideProceso/README.md",
+    "exports/banner-empresa-navy-final.html",
+    "exports/banner-perfil-navy-final.html",
+    "exports/contenido-a4.html",
+    "exports/diagramas/d1.html",
+    "exports/diagramas/d2.html",
+    "exports/diagramas/d3.html",
+    "exports/diagramas/d4.html",
+    "exports/diagramas/d5.html",
+    "exports/diagramas/d6.html",
+    "exports/firmas.html",
+    "exports/informe-diagnostico.html",
+    "exports/mail-seguimiento-envio.html",
+    "exports/mail-seguimiento-preview.html",
+    "exports/newsletter-envio.html",
+    "exports/newsletter-preview.html",
+    "exports/one-pager-a4.html",
+    "exports/portada-a4.html",
+    "exports/post-1200x1200.html",
+    "exports/post-1200x1500.html",
+    "exports/post-seguimiento-1080x1080-claro.html",
+    "exports/post-seguimiento-1080x1080-navy.html",
+    "exports/post-seguimiento-1080x1350-claro.html",
+    "exports/post-seguimiento-1080x1350-navy.html",
+    "exports/presentacion-muestra.html",
+    "exports/slide-agenda.html",
+    "exports/slide-cierre.html",
+    "exports/slide-contenido.html",
+    "exports/slide-diagrama-registros.html",
+    "exports/slide-divisor.html",
+    "exports/slide-portada.html",
+    "exports/slide-proceso.html",
+    "fonts/Inter-Light.woff2",
+    "fonts/Inter-Medium.woff2",
+    "fonts/Inter-Regular.woff2",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "ContenidoA4",
+      "group": "Documentos",
+      "summary": "Página de contenido A4 con header P7, titular H1 48 en dos tonos, texto en 8 columnas, un gráfico G2 en composición 5/7 y un M2 de tres columnas con íconos."
+    },
+    {
+      "name": "Firmas",
+      "group": "Email",
+      "summary": "Las cuatro firmas de email de 12_Firmas_email.md (F2a Completa, F2b Apilada, F2c Compacta y F2d Respuesta), con un botón que copia cada una lista para pegar en…"
+    },
+    {
+      "name": "Newsletter",
+      "group": "Email",
+      "summary": "Newsletter de 600 px en tablas con estilos en línea y Arial/Helvetica, con hero en dos tonos, M4 con chips, cifra destacada en bloque navy, G2 en progresión y…"
+    },
+    {
+      "name": "OnePagerA4",
+      "group": "Documentos",
+      "summary": "One-pager A4 de servicio: titular en dos tonos, proceso D2 de tres etapas en progresión, lista M1 en dos columnas y bloque navy de contacto."
+    },
+    {
+      "name": "PortadaA4",
+      "group": "Documentos",
+      "summary": "Portada A4 tipográfica (794×1123), sobre #FFFFFF."
+    },
+    {
+      "name": "PostCuadrado",
+      "group": "Marketing",
+      "summary": "Post de LinkedIn de 1200×1200, tipo cifra: header P7, H1 96 Light en dos tonos, cuerpo 32 y cifra P6 destacada (160 Light #A5D1ED) en un bloque plano #304A5B d…"
+    },
+    {
+      "name": "PostVertical",
+      "group": "Marketing",
+      "summary": "Post de LinkedIn de 1200×1500, tipo pasos: H1 Light en dos tonos y, a 64, cuatro filas con bloques numerados en secuencia del eje."
+    },
+    {
+      "name": "SlideAgenda",
+      "group": "Slides",
+      "summary": "Agenda (1920×1080): header P7, titular H1 96 Light en dos tonos arriba y, a 64, el descriptor (5 columnas) y las filas numeradas (7 columnas), alineados arriba."
+    },
+    {
+      "name": "SlideCierre",
+      "group": "Slides",
+      "summary": "Cierre (1920×1080), sobre base clara: frase final en H1 96 Light en dos tonos y, a 64, hasta 2 contactos en fila."
+    },
+    {
+      "name": "SlideContenido",
+      "group": "Slides",
+      "summary": "Slide de contenido en 5/7 (1920×1080): header P7, titular H1 96 Light en dos tonos arriba a todo el ancho y, a 64, el descriptor y un G2 destacado, alineados a…"
+    },
+    {
+      "name": "SlideDivisor",
+      "group": "Slides",
+      "summary": "Divisor de sección (1920×1080): número en Display 144 Light #304A5B y, a 64, el nombre de la sección en H1 96 Light, como grupo centrado verticalmente."
+    },
+    {
+      "name": "SlidePortada",
+      "group": "Slides",
+      "summary": "Portada tipográfica (1920×1080), sobre base clara: título en Display 144 Light en dos tonos, con cada tono en su línea, y debajo, a 64, \"Preparado para\" + clie…"
+    },
+    {
+      "name": "SlideProceso",
+      "group": "Slides",
+      "summary": "P8 · Proceso (base v3): pills de etapa sobre una línea de 3 px con degradado #A9C6DA → #6A8DA4 → #1E2B35 y una tarjeta por etapa con borde 1 px #1E2B35."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logo",
+      "tile": "l",
+      "order": [
+        "osa-sello-blanco-340.png",
+        "osa-sello-blanco.svg",
+        "osa-sello-navy-340.png",
+        "osa-sello-navy.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logo/osa-sello-blanco-340.png",
+          "id": "3244dc47f67d200bdd9c459511b5a5c6"
+        },
+        {
+          "path": "assets/Logo/osa-sello-blanco.svg",
+          "id": "ce1d308333c3f548a3bfe5daccf96876"
+        },
+        {
+          "path": "assets/Logo/osa-sello-navy-340.png",
+          "id": "9e95cb67e0c2744b7e0051fb80a723f2"
+        },
+        {
+          "path": "assets/Logo/osa-sello-navy.svg",
+          "id": "37d22300a6348027c489f2f09f008ff1"
+        }
+      ]
+    },
+    {
+      "name": "Cristales",
+      "order": [
+        "osa-cristal-2x2-claro.png",
+        "osa-cristal-abanico-claro.png",
+        "osa-cristal-anillos-claro.png",
+        "osa-cristal-diagonal-claro.png",
+        "osa-cristal-dispersos-claro.png",
+        "osa-cristal-par-claro.png",
+        "osa-cristal-uno-celeste-claro.png",
+        "osa-cristal-vertical-claro.png",
+        "osa-cristal-uno-navy-claro.png",
+        "osa-cristal-desorden-orden-claro.png",
+        "osa-cristal-anillos-34der-navy.png",
+        "osa-cristal-anillos-34izq-navy.png",
+        "osa-cristal-diagonal-derecha-navy.png",
+        "osa-cristal-diagonal-izquierda-navy.png",
+        "osa-cristal-uno-celeste-34der-navy.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Cristales/osa-cristal-2x2-claro.png",
+          "id": "c8cf47a579265fc3829d37d13bf554b2"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-abanico-claro.png",
+          "id": "def569a33b062174a704870736e89059"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-anillos-claro.png",
+          "id": "25cd4036d546776f6e7cb0903fd9a8cb"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-diagonal-claro.png",
+          "id": "ff218ba669f54b9825fe20e2fc5db2bd"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-dispersos-claro.png",
+          "id": "e99ff5c0599616af6771db4bc5c96846"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-par-claro.png",
+          "id": "763c1fa1fabf436e11550cc6295bcaa8"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-uno-celeste-claro.png",
+          "id": "903b462576d80bb0c449deff6eb650ed"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-vertical-claro.png",
+          "id": "37097202ed1a3590f8e6c2c473dd0d01"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-uno-navy-claro.png",
+          "id": "ad4f9f0fa62a348164bf1276c82e362c"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-desorden-orden-claro.png",
+          "id": "afa04f07ab3d9d1ef2aa9c72ca3dab34"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-anillos-34der-navy.png",
+          "id": "ca8b28d000dd8907f81b8e358c448468"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-anillos-34izq-navy.png",
+          "id": "2a66a987e231ac1e1c63d0b94df49120"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-diagonal-derecha-navy.png",
+          "id": "7eedd1945178cf30b39e079595f17190"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-diagonal-izquierda-navy.png",
+          "id": "a670458630f8a7d5c6cf2804679aa8d5"
+        },
+        {
+          "path": "assets/Cristales/osa-cristal-uno-celeste-34der-navy.png",
+          "id": "2ad5f7e6750c676ccfc8d4550e9b6f47"
+        }
+      ]
+    },
+    {
+      "name": "Iconos",
+      "tile": "s",
+      "order": [
+        "01-equipo.svg",
+        "02-persona.svg",
+        "03-cuenta.svg",
+        "04-objetivo.svg",
+        "05-beneficio.svg",
+        "06-duracion.svg",
+        "07-calendario.svg",
+        "08-crm.svg",
+        "09-integracion.svg",
+        "10-automatizacion.svg",
+        "11-tablero.svg",
+        "12-forecast.svg",
+        "13-embudo.svg",
+        "14-proceso.svg",
+        "15-ciclo.svg",
+        "16-soporte.svg",
+        "17-capacitacion.svg",
+        "18-documento.svg",
+        "19-gobernanza.svg",
+        "20-precio.svg",
+        "21-alerta.svg",
+        "22-diagnostico.svg",
+        "23-mail.svg",
+        "24-telefono.svg",
+        "25-web.svg",
+        "26-check.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Iconos/01-equipo.svg",
+          "id": "114ac3e42b725d3b46c516384d7f7505"
+        },
+        {
+          "path": "assets/Iconos/02-persona.svg",
+          "id": "b0757d2dd1c6339eb11013f9b0b88529"
+        },
+        {
+          "path": "assets/Iconos/03-cuenta.svg",
+          "id": "e0b9fd06523d7c1d9302592043b9b636"
+        },
+        {
+          "path": "assets/Iconos/04-objetivo.svg",
+          "id": "8d932528b81c424584b01a73b78c2c84"
+        },
+        {
+          "path": "assets/Iconos/05-beneficio.svg",
+          "id": "a48e710d6f068527522731894ca4eec8"
+        },
+        {
+          "path": "assets/Iconos/06-duracion.svg",
+          "id": "f117eccb47d37abaf8d5f8afcc4a5fd9"
+        },
+        {
+          "path": "assets/Iconos/07-calendario.svg",
+          "id": "64400fa6af7b1025a1b0106133dd5b62"
+        },
+        {
+          "path": "assets/Iconos/08-crm.svg",
+          "id": "80229bf384ee66e6face401bc7bc991f"
+        },
+        {
+          "path": "assets/Iconos/09-integracion.svg",
+          "id": "ef5e27164c58f909b4e15cbdc9ea8904"
+        },
+        {
+          "path": "assets/Iconos/10-automatizacion.svg",
+          "id": "78618ae1214913a0091d3414871904e5"
+        },
+        {
+          "path": "assets/Iconos/11-tablero.svg",
+          "id": "67f2120a80607fc6828b8497069332f2"
+        },
+        {
+          "path": "assets/Iconos/12-forecast.svg",
+          "id": "3d0aefcc95cdc7e55e40b0a7b9637e97"
+        },
+        {
+          "path": "assets/Iconos/13-embudo.svg",
+          "id": "ec85619fb7ac946956d020987a27155b"
+        },
+        {
+          "path": "assets/Iconos/14-proceso.svg",
+          "id": "57f58d1a08114f6a5883ae2585fc1e89"
+        },
+        {
+          "path": "assets/Iconos/15-ciclo.svg",
+          "id": "712e10ba2e9cfefd634e2a1c77c49c20"
+        },
+        {
+          "path": "assets/Iconos/16-soporte.svg",
+          "id": "a34d0d07a42a9134267ac9870895323d"
+        },
+        {
+          "path": "assets/Iconos/17-capacitacion.svg",
+          "id": "db0c6ec4eb2aa9518a8c954cdfa32479"
+        },
+        {
+          "path": "assets/Iconos/18-documento.svg",
+          "id": "3d434c7ba5a73456b85a45e4d0ef8e9d"
+        },
+        {
+          "path": "assets/Iconos/19-gobernanza.svg",
+          "id": "0086ccf90500840ba25933cc6437019c"
+        },
+        {
+          "path": "assets/Iconos/20-precio.svg",
+          "id": "c0f3434e21b4e7951ac1814cdffee899"
+        },
+        {
+          "path": "assets/Iconos/21-alerta.svg",
+          "id": "1859715cc2ac01fb0a3ba4c022599766"
+        },
+        {
+          "path": "assets/Iconos/22-diagnostico.svg",
+          "id": "37ebbeee71cc320033e55e9cab72a228"
+        },
+        {
+          "path": "assets/Iconos/23-mail.svg",
+          "id": "97fec4957ded5d44fb7747ec7e8dd988"
+        },
+        {
+          "path": "assets/Iconos/24-telefono.svg",
+          "id": "70fec5d0f7b46695c524a82adf50cf7d"
+        },
+        {
+          "path": "assets/Iconos/25-web.svg",
+          "id": "25d15a433bf78711e112652d300bcd24"
+        },
+        {
+          "path": "assets/Iconos/26-check.svg",
+          "id": "d5f52b2b1a1b5dce11ba96f8c1067ccd"
+        }
+      ]
+    },
+    {
+      "name": "Email",
+      "tile": "xs",
+      "order": [
+        "chip-blanco-alerta.png",
+        "chip-blanco-automatizacion.png",
+        "chip-blanco-beneficio.png",
+        "chip-blanco-calendario.png",
+        "chip-blanco-capacitacion.png",
+        "chip-blanco-check.png",
+        "chip-blanco-ciclo.png",
+        "chip-blanco-crm.png",
+        "chip-blanco-cuenta.png",
+        "chip-blanco-diagnostico.png",
+        "chip-blanco-documento.png",
+        "chip-blanco-duracion.png",
+        "chip-blanco-embudo.png",
+        "chip-blanco-equipo.png",
+        "chip-blanco-forecast.png",
+        "chip-blanco-gobernanza.png",
+        "chip-blanco-integracion.png",
+        "chip-blanco-mail.png",
+        "chip-blanco-objetivo.png",
+        "chip-blanco-persona.png",
+        "chip-blanco-precio.png",
+        "chip-blanco-proceso.png",
+        "chip-blanco-soporte.png",
+        "chip-blanco-tablero.png",
+        "chip-blanco-telefono.png",
+        "chip-blanco-web.png",
+        "chip-celeste-alerta.png",
+        "chip-celeste-automatizacion.png",
+        "chip-celeste-beneficio.png",
+        "chip-celeste-calendario.png",
+        "chip-celeste-capacitacion.png",
+        "chip-celeste-check.png",
+        "chip-celeste-ciclo.png",
+        "chip-celeste-crm.png",
+        "chip-celeste-cuenta.png",
+        "chip-celeste-diagnostico.png",
+        "chip-celeste-documento.png",
+        "chip-celeste-duracion.png",
+        "chip-celeste-embudo.png",
+        "chip-celeste-equipo.png",
+        "chip-celeste-forecast.png",
+        "chip-celeste-gobernanza.png",
+        "chip-celeste-integracion.png",
+        "chip-celeste-mail.png",
+        "chip-celeste-objetivo.png",
+        "chip-celeste-persona.png",
+        "chip-celeste-precio.png",
+        "chip-celeste-proceso.png",
+        "chip-celeste-soporte.png",
+        "chip-celeste-tablero.png",
+        "chip-celeste-telefono.png",
+        "chip-celeste-web.png",
+        "osa-cristal-uno-celeste-mail-derecha.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Email/chip-blanco-alerta.png",
+          "id": "dc77d0541b2182656c5037ebb0e79a5a"
+        },
+        {
+          "path": "assets/Email/chip-blanco-automatizacion.png",
+          "id": "da0ff2865f511fa6c66659850ad91a58"
+        },
+        {
+          "path": "assets/Email/chip-blanco-beneficio.png",
+          "id": "9ab89a78281f7978a46faab7cb73671e"
+        },
+        {
+          "path": "assets/Email/chip-blanco-calendario.png",
+          "id": "f43be3ec7c67f2f67d28d278b4a03949"
+        },
+        {
+          "path": "assets/Email/chip-blanco-capacitacion.png",
+          "id": "f58f673521a07b1682919a0e2e69ff6b"
+        },
+        {
+          "path": "assets/Email/chip-blanco-check.png",
+          "id": "55cb51d5f6a875a449578d26b794edbb"
+        },
+        {
+          "path": "assets/Email/chip-blanco-ciclo.png",
+          "id": "324d385a25fe6e14a758915b0ed49124"
+        },
+        {
+          "path": "assets/Email/chip-blanco-crm.png",
+          "id": "667020101d03c184c06fb865147dd2be"
+        },
+        {
+          "path": "assets/Email/chip-blanco-cuenta.png",
+          "id": "7f7e12d8a116b158030bd1d65f541415"
+        },
+        {
+          "path": "assets/Email/chip-blanco-diagnostico.png",
+          "id": "e8d2eedb70214f353f81d5c0f7702bd6"
+        },
+        {
+          "path": "assets/Email/chip-blanco-documento.png",
+          "id": "3752427bd4672ff6ec4c1ca1e1e18871"
+        },
+        {
+          "path": "assets/Email/chip-blanco-duracion.png",
+          "id": "5322e3489438f6c43a29c38f7139e515"
+        },
+        {
+          "path": "assets/Email/chip-blanco-embudo.png",
+          "id": "a76ed31d0d4618b8f824d7a7a7025506"
+        },
+        {
+          "path": "assets/Email/chip-blanco-equipo.png",
+          "id": "e5ad072557daac8a82f7838dee5ea57e"
+        },
+        {
+          "path": "assets/Email/chip-blanco-forecast.png",
+          "id": "13fb71012bdc42d2b9b3ce1817984156"
+        },
+        {
+          "path": "assets/Email/chip-blanco-gobernanza.png",
+          "id": "5fc17e01e7099c775b1dfc14f482f878"
+        },
+        {
+          "path": "assets/Email/chip-blanco-integracion.png",
+          "id": "9e7c4b36852e80005758f11d494ceb63"
+        },
+        {
+          "path": "assets/Email/chip-blanco-mail.png",
+          "id": "730b669c6b202c1f65ab615e581e8bfc"
+        },
+        {
+          "path": "assets/Email/chip-blanco-objetivo.png",
+          "id": "9b2f57a523f2da1adefe58ebdaf416c7"
+        },
+        {
+          "path": "assets/Email/chip-blanco-persona.png",
+          "id": "d22a4f7be2a09888c04b7411d6446412"
+        },
+        {
+          "path": "assets/Email/chip-blanco-precio.png",
+          "id": "37b1bde9f410a2e030316084c477123c"
+        },
+        {
+          "path": "assets/Email/chip-blanco-proceso.png",
+          "id": "5f0a94ee2e4ff817467b62f27a29504f"
+        },
+        {
+          "path": "assets/Email/chip-blanco-soporte.png",
+          "id": "659ad75bdcfc9c1d4b5670eb9a250a86"
+        },
+        {
+          "path": "assets/Email/chip-blanco-tablero.png",
+          "id": "04697ee4b3cc8b7d6bd34090b78fb1d1"
+        },
+        {
+          "path": "assets/Email/chip-blanco-telefono.png",
+          "id": "391e0167c2b85a72770afdfba693423f"
+        },
+        {
+          "path": "assets/Email/chip-blanco-web.png",
+          "id": "000b843798c48784b4e93f4f62d9c28b"
+        },
+        {
+          "path": "assets/Email/chip-celeste-alerta.png",
+          "id": "19a63e54c3d7a80cf773e027c036c5f1"
+        },
+        {
+          "path": "assets/Email/chip-celeste-automatizacion.png",
+          "id": "e8f39e4cb527d09b6685d33c3324690b"
+        },
+        {
+          "path": "assets/Email/chip-celeste-beneficio.png",
+          "id": "f9727152ab39a5cdfb8ebda8dc0b2e7f"
+        },
+        {
+          "path": "assets/Email/chip-celeste-calendario.png",
+          "id": "ebb7b850dc33ccfdf6a66fb243a605a1"
+        },
+        {
+          "path": "assets/Email/chip-celeste-capacitacion.png",
+          "id": "458528157924473d40ba5722321dfbd8"
+        },
+        {
+          "path": "assets/Email/chip-celeste-check.png",
+          "id": "9eab3711dd3bd14e80571be2eddcf939"
+        },
+        {
+          "path": "assets/Email/chip-celeste-ciclo.png",
+          "id": "0d46151486d1bfb6eb2708048f69a947"
+        },
+        {
+          "path": "assets/Email/chip-celeste-crm.png",
+          "id": "675ba86991b49511d5df2045e7800d20"
+        },
+        {
+          "path": "assets/Email/chip-celeste-cuenta.png",
+          "id": "5a871bc94af61543e941b2bd507ea5dc"
+        },
+        {
+          "path": "assets/Email/chip-celeste-diagnostico.png",
+          "id": "b94d97c8e7ea2fb72f483046eb4c7679"
+        },
+        {
+          "path": "assets/Email/chip-celeste-documento.png",
+          "id": "d1ad779bc7180d9a5759148186e34723"
+        },
+        {
+          "path": "assets/Email/chip-celeste-duracion.png",
+          "id": "05e1179cce61bde8cd737b354a815eb2"
+        },
+        {
+          "path": "assets/Email/chip-celeste-embudo.png",
+          "id": "9f8415bbdff728303cd2244aafb95d26"
+        },
+        {
+          "path": "assets/Email/chip-celeste-equipo.png",
+          "id": "cee053462661e44903d224d0176c33c9"
+        },
+        {
+          "path": "assets/Email/chip-celeste-forecast.png",
+          "id": "ffcdf6202cd3bfb876a114dd5b509833"
+        },
+        {
+          "path": "assets/Email/chip-celeste-gobernanza.png",
+          "id": "cbbfa16d0429a2c492fe2ac1d8c4d251"
+        },
+        {
+          "path": "assets/Email/chip-celeste-integracion.png",
+          "id": "d58002230a87557a3bfabf2ee1f2cb34"
+        },
+        {
+          "path": "assets/Email/chip-celeste-mail.png",
+          "id": "87ff293114bd23498259a5eeb3a5a98c"
+        },
+        {
+          "path": "assets/Email/chip-celeste-objetivo.png",
+          "id": "5bcbdd56406a7b95308d8b87e5cca0cd"
+        },
+        {
+          "path": "assets/Email/chip-celeste-persona.png",
+          "id": "c734fabef3e181676a5737a28edbdec3"
+        },
+        {
+          "path": "assets/Email/chip-celeste-precio.png",
+          "id": "973715e99d688882e0028dcbf6f1f4c8"
+        },
+        {
+          "path": "assets/Email/chip-celeste-proceso.png",
+          "id": "de443d396b734bcd3d00d1307c79ba5e"
+        },
+        {
+          "path": "assets/Email/chip-celeste-soporte.png",
+          "id": "1169f5c76f09ecacddce4bc91ea2eb93"
+        },
+        {
+          "path": "assets/Email/chip-celeste-tablero.png",
+          "id": "feb2dbaf8f9535f3dba51f3c6302619b"
+        },
+        {
+          "path": "assets/Email/chip-celeste-telefono.png",
+          "id": "a1def01f5223194a8560e1d44ce761d2"
+        },
+        {
+          "path": "assets/Email/chip-celeste-web.png",
+          "id": "f057af43c6f2a1a3c8d0cf63ebeeb044"
+        },
+        {
+          "path": "assets/Email/osa-cristal-uno-celeste-mail-derecha.png",
+          "id": "216b109234d81b9932406df87624cca2"
+        }
+      ]
+    },
+    {
+      "name": "Muestras",
+      "tile": "l",
+      "order": [
+        "slide-portada.png",
+        "slide-agenda.png",
+        "slide-divisor.png",
+        "slide-contenido.png",
+        "slide-cierre.png",
+        "slide-proceso.png",
+        "presentacion-muestra.pdf",
+        "portada-a4.png",
+        "contenido-a4.png",
+        "one-pager-a4.png",
+        "informe-muestra-a4.pdf",
+        "one-pager-a4.pdf",
+        "firmas.png",
+        "newsletter.png",
+        "post-1200x1200.png",
+        "post-1200x1500.png",
+        "post-seguimiento-1080x1080-claro.png",
+        "post-seguimiento-1080x1080-navy.png",
+        "post-seguimiento-1080x1350-claro.png",
+        "post-seguimiento-1080x1350-navy.png",
+        "mail-seguimiento-escritorio.png",
+        "mail-seguimiento-movil.png",
+        "informe-diagnostico.pdf",
+        "informe-diagnostico-hoja.png",
+        "d1-d6-hoja.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Muestras/slide-portada.png",
+          "id": "57e99835c8276ebecb110061634e4e4d"
+        },
+        {
+          "path": "assets/Muestras/slide-agenda.png",
+          "id": "41f736683d28375ae963e19afb17d0ef"
+        },
+        {
+          "path": "assets/Muestras/slide-divisor.png",
+          "id": "811a50584b1c426509f062e65e2cf4cb"
+        },
+        {
+          "path": "assets/Muestras/slide-contenido.png",
+          "id": "c74a389bef37ff05c1e29891b24637dd"
+        },
+        {
+          "path": "assets/Muestras/slide-cierre.png",
+          "id": "acce51670fac6508d0383c93f8e2fbf7"
+        },
+        {
+          "path": "assets/Muestras/slide-proceso.png",
+          "id": "33c969736329eb4051ca23d4881f8b23"
+        },
+        {
+          "path": "assets/Muestras/portada-a4.png",
+          "id": "32db2ca9b5e3a76507586ee12199999f"
+        },
+        {
+          "path": "assets/Muestras/contenido-a4.png",
+          "id": "e636b34f6c6b4a30ff81ebd4ef1e5ed2"
+        },
+        {
+          "path": "assets/Muestras/one-pager-a4.png",
+          "id": "417f6c7044bbe1f3bc700c3aa3d89c3e"
+        },
+        {
+          "path": "assets/Muestras/firmas.png",
+          "id": "477dcfe2fe4cec311e34b7766c298fa2"
+        },
+        {
+          "path": "assets/Muestras/newsletter.png",
+          "id": "7090f3494f57ed0c3436e368299e76ff"
+        },
+        {
+          "path": "assets/Muestras/post-1200x1200.png",
+          "id": "1de8006c48673b1dfefd2abd53bc58fa"
+        },
+        {
+          "path": "assets/Muestras/post-1200x1500.png",
+          "id": "98aa03b1920bbc15bb68bdefa1cc2c51"
+        },
+        {
+          "path": "assets/Muestras/post-seguimiento-1080x1080-claro.png",
+          "id": "2c5b2ea8a6a8f98e00d7ead5435008d7"
+        },
+        {
+          "path": "assets/Muestras/post-seguimiento-1080x1080-navy.png",
+          "id": "79b6003013f61b96bcde74649ff8a12f"
+        },
+        {
+          "path": "assets/Muestras/post-seguimiento-1080x1350-claro.png",
+          "id": "84f4f97896dbdf0d91ddbbce08c1cf43"
+        },
+        {
+          "path": "assets/Muestras/post-seguimiento-1080x1350-navy.png",
+          "id": "4c08857e1eaccde8d5804bb428a9f657"
+        },
+        {
+          "path": "assets/Muestras/mail-seguimiento-escritorio.png",
+          "id": "bdaedb23a8f2a57efc70d6868c9de2aa"
+        },
+        {
+          "path": "assets/Muestras/mail-seguimiento-movil.png",
+          "id": "f3c6c8eaf11c07708e041d0e32babd9a"
+        },
+        {
+          "path": "assets/Muestras/informe-diagnostico-hoja.png",
+          "id": "0a7e831dda709c65e4beaf67bb979330"
+        },
+        {
+          "path": "assets/Muestras/d1-d6-hoja.png",
+          "id": "b2a0e7cb361a6370aeddc110859cdf23"
+        },
+        {
+          "path": "assets/Muestras/presentacion-muestra.pdf",
+          "id": "4ffb05c8d53b300c1bf8fb52bba2c6ea"
+        },
+        {
+          "path": "assets/Muestras/informe-muestra-a4.pdf",
+          "id": "f44ebe2546d65bbadf2bd4f71e22b60d"
+        },
+        {
+          "path": "assets/Muestras/one-pager-a4.pdf",
+          "id": "c730f818d492c613db0622b060bf044e"
+        },
+        {
+          "path": "assets/Muestras/informe-diagnostico.pdf",
+          "id": "99397cf79c56a3cff6c4689fc43423a9"
+        }
+      ]
+    },
+    {
+      "name": "Web",
+      "tile": "l",
+      "order": [
+        "OSA-share-J2-1200x630.png",
+        "OSA-share-J1-1200x630.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Web/OSA-share-J2-1200x630.png",
+          "id": "620266c62db48688a208be1d4729be5d"
+        },
+        {
+          "path": "assets/Web/OSA-share-J1-1200x630.png",
+          "id": "ee043b2c07694c94b320b623e4a28291"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Cristales/osa-cristal-2x2-claro.png": {
+        "store": "blob",
+        "id": "c8cf47a579265fc3829d37d13bf554b2",
+        "bytes": 245549,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-abanico-claro.png": {
+        "store": "blob",
+        "id": "def569a33b062174a704870736e89059",
+        "bytes": 249100,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-anillos-34der-navy.png": {
+        "store": "blob",
+        "id": "ca8b28d000dd8907f81b8e358c448468",
+        "bytes": 1389115,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-anillos-34izq-navy.png": {
+        "store": "blob",
+        "id": "2a66a987e231ac1e1c63d0b94df49120",
+        "bytes": 1353498,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-anillos-claro.png": {
+        "store": "blob",
+        "id": "25cd4036d546776f6e7cb0903fd9a8cb",
+        "bytes": 239040,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-desorden-orden-claro.png": {
+        "store": "blob",
+        "id": "afa04f07ab3d9d1ef2aa9c72ca3dab34",
+        "bytes": 157876,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-diagonal-claro.png": {
+        "store": "blob",
+        "id": "ff218ba669f54b9825fe20e2fc5db2bd",
+        "bytes": 191606,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-diagonal-derecha-navy.png": {
+        "store": "blob",
+        "id": "7eedd1945178cf30b39e079595f17190",
+        "bytes": 1395815,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-diagonal-izquierda-navy.png": {
+        "store": "blob",
+        "id": "a670458630f8a7d5c6cf2804679aa8d5",
+        "bytes": 1054807,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-dispersos-claro.png": {
+        "store": "blob",
+        "id": "e99ff5c0599616af6771db4bc5c96846",
+        "bytes": 150181,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-par-claro.png": {
+        "store": "blob",
+        "id": "763c1fa1fabf436e11550cc6295bcaa8",
+        "bytes": 256754,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-uno-celeste-34der-navy.png": {
+        "store": "blob",
+        "id": "2ad5f7e6750c676ccfc8d4550e9b6f47",
+        "bytes": 969434,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-uno-celeste-claro.png": {
+        "store": "blob",
+        "id": "903b462576d80bb0c449deff6eb650ed",
+        "bytes": 260761,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-uno-navy-claro.png": {
+        "store": "blob",
+        "id": "ad4f9f0fa62a348164bf1276c82e362c",
+        "bytes": 258756,
+        "type": "image/png"
+      },
+      "assets/Cristales/osa-cristal-vertical-claro.png": {
+        "store": "blob",
+        "id": "37097202ed1a3590f8e6c2c473dd0d01",
+        "bytes": 319802,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-alerta.png": {
+        "store": "blob",
+        "id": "dc77d0541b2182656c5037ebb0e79a5a",
+        "bytes": 2109,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-automatizacion.png": {
+        "store": "blob",
+        "id": "da0ff2865f511fa6c66659850ad91a58",
+        "bytes": 2978,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-beneficio.png": {
+        "store": "blob",
+        "id": "9ab89a78281f7978a46faab7cb73671e",
+        "bytes": 2514,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-calendario.png": {
+        "store": "blob",
+        "id": "f43be3ec7c67f2f67d28d278b4a03949",
+        "bytes": 2198,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-capacitacion.png": {
+        "store": "blob",
+        "id": "f58f673521a07b1682919a0e2e69ff6b",
+        "bytes": 1938,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-check.png": {
+        "store": "blob",
+        "id": "55cb51d5f6a875a449578d26b794edbb",
+        "bytes": 2010,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-ciclo.png": {
+        "store": "blob",
+        "id": "324d385a25fe6e14a758915b0ed49124",
+        "bytes": 2708,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-crm.png": {
+        "store": "blob",
+        "id": "667020101d03c184c06fb865147dd2be",
+        "bytes": 2574,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-cuenta.png": {
+        "store": "blob",
+        "id": "7f7e12d8a116b158030bd1d65f541415",
+        "bytes": 2099,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-diagnostico.png": {
+        "store": "blob",
+        "id": "e8d2eedb70214f353f81d5c0f7702bd6",
+        "bytes": 2477,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-documento.png": {
+        "store": "blob",
+        "id": "3752427bd4672ff6ec4c1ca1e1e18871",
+        "bytes": 1994,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-duracion.png": {
+        "store": "blob",
+        "id": "5322e3489438f6c43a29c38f7139e515",
+        "bytes": 2736,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-embudo.png": {
+        "store": "blob",
+        "id": "a76ed31d0d4618b8f824d7a7a7025506",
+        "bytes": 2143,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-equipo.png": {
+        "store": "blob",
+        "id": "e5ad072557daac8a82f7838dee5ea57e",
+        "bytes": 3023,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-forecast.png": {
+        "store": "blob",
+        "id": "13fb71012bdc42d2b9b3ce1817984156",
+        "bytes": 2220,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-gobernanza.png": {
+        "store": "blob",
+        "id": "5fc17e01e7099c775b1dfc14f482f878",
+        "bytes": 2829,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-integracion.png": {
+        "store": "blob",
+        "id": "9e7c4b36852e80005758f11d494ceb63",
+        "bytes": 1962,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-mail.png": {
+        "store": "blob",
+        "id": "730b669c6b202c1f65ab615e581e8bfc",
+        "bytes": 2163,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-objetivo.png": {
+        "store": "blob",
+        "id": "9b2f57a523f2da1adefe58ebdaf416c7",
+        "bytes": 3303,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-persona.png": {
+        "store": "blob",
+        "id": "d22a4f7be2a09888c04b7411d6446412",
+        "bytes": 2528,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-precio.png": {
+        "store": "blob",
+        "id": "37b1bde9f410a2e030316084c477123c",
+        "bytes": 2022,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-proceso.png": {
+        "store": "blob",
+        "id": "5f0a94ee2e4ff817467b62f27a29504f",
+        "bytes": 2085,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-soporte.png": {
+        "store": "blob",
+        "id": "659ad75bdcfc9c1d4b5670eb9a250a86",
+        "bytes": 2471,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-tablero.png": {
+        "store": "blob",
+        "id": "04697ee4b3cc8b7d6bd34090b78fb1d1",
+        "bytes": 1820,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-telefono.png": {
+        "store": "blob",
+        "id": "391e0167c2b85a72770afdfba693423f",
+        "bytes": 2734,
+        "type": "image/png"
+      },
+      "assets/Email/chip-blanco-web.png": {
+        "store": "blob",
+        "id": "000b843798c48784b4e93f4f62d9c28b",
+        "bytes": 2846,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-alerta.png": {
+        "store": "blob",
+        "id": "19a63e54c3d7a80cf773e027c036c5f1",
+        "bytes": 2545,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-automatizacion.png": {
+        "store": "blob",
+        "id": "e8f39e4cb527d09b6685d33c3324690b",
+        "bytes": 3506,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-beneficio.png": {
+        "store": "blob",
+        "id": "f9727152ab39a5cdfb8ebda8dc0b2e7f",
+        "bytes": 2943,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-calendario.png": {
+        "store": "blob",
+        "id": "ebb7b850dc33ccfdf6a66fb243a605a1",
+        "bytes": 2641,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-capacitacion.png": {
+        "store": "blob",
+        "id": "458528157924473d40ba5722321dfbd8",
+        "bytes": 2370,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-check.png": {
+        "store": "blob",
+        "id": "9eab3711dd3bd14e80571be2eddcf939",
+        "bytes": 2448,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-ciclo.png": {
+        "store": "blob",
+        "id": "0d46151486d1bfb6eb2708048f69a947",
+        "bytes": 3150,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-crm.png": {
+        "store": "blob",
+        "id": "675ba86991b49511d5df2045e7800d20",
+        "bytes": 2976,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-cuenta.png": {
+        "store": "blob",
+        "id": "5a871bc94af61543e941b2bd507ea5dc",
+        "bytes": 2531,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-diagnostico.png": {
+        "store": "blob",
+        "id": "b94d97c8e7ea2fb72f483046eb4c7679",
+        "bytes": 2930,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-documento.png": {
+        "store": "blob",
+        "id": "d1ad779bc7180d9a5759148186e34723",
+        "bytes": 2448,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-duracion.png": {
+        "store": "blob",
+        "id": "05e1179cce61bde8cd737b354a815eb2",
+        "bytes": 3168,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-embudo.png": {
+        "store": "blob",
+        "id": "9f8415bbdff728303cd2244aafb95d26",
+        "bytes": 2571,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-equipo.png": {
+        "store": "blob",
+        "id": "cee053462661e44903d224d0176c33c9",
+        "bytes": 3496,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-forecast.png": {
+        "store": "blob",
+        "id": "ffcdf6202cd3bfb876a114dd5b509833",
+        "bytes": 2624,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-gobernanza.png": {
+        "store": "blob",
+        "id": "cbbfa16d0429a2c492fe2ac1d8c4d251",
+        "bytes": 3267,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-integracion.png": {
+        "store": "blob",
+        "id": "d58002230a87557a3bfabf2ee1f2cb34",
+        "bytes": 2396,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-mail.png": {
+        "store": "blob",
+        "id": "87ff293114bd23498259a5eeb3a5a98c",
+        "bytes": 2625,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-objetivo.png": {
+        "store": "blob",
+        "id": "5bcbdd56406a7b95308d8b87e5cca0cd",
+        "bytes": 3725,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-persona.png": {
+        "store": "blob",
+        "id": "c734fabef3e181676a5737a28edbdec3",
+        "bytes": 2991,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-precio.png": {
+        "store": "blob",
+        "id": "973715e99d688882e0028dcbf6f1f4c8",
+        "bytes": 2441,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-proceso.png": {
+        "store": "blob",
+        "id": "de443d396b734bcd3d00d1307c79ba5e",
+        "bytes": 2542,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-soporte.png": {
+        "store": "blob",
+        "id": "1169f5c76f09ecacddce4bc91ea2eb93",
+        "bytes": 2926,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-tablero.png": {
+        "store": "blob",
+        "id": "feb2dbaf8f9535f3dba51f3c6302619b",
+        "bytes": 2274,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-telefono.png": {
+        "store": "blob",
+        "id": "a1def01f5223194a8560e1d44ce761d2",
+        "bytes": 3215,
+        "type": "image/png"
+      },
+      "assets/Email/chip-celeste-web.png": {
+        "store": "blob",
+        "id": "f057af43c6f2a1a3c8d0cf63ebeeb044",
+        "bytes": 3296,
+        "type": "image/png"
+      },
+      "assets/Email/osa-cristal-uno-celeste-mail-derecha.png": {
+        "store": "blob",
+        "id": "216b109234d81b9932406df87624cca2",
+        "bytes": 68862,
+        "type": "image/png"
+      },
+      "assets/Iconos/01-equipo.svg": {
+        "store": "blob",
+        "id": "114ac3e42b725d3b46c516384d7f7505",
+        "bytes": 355,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/02-persona.svg": {
+        "store": "blob",
+        "id": "b0757d2dd1c6339eb11013f9b0b88529",
+        "bytes": 266,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/03-cuenta.svg": {
+        "store": "blob",
+        "id": "e0b9fd06523d7c1d9302592043b9b636",
+        "bytes": 335,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/04-objetivo.svg": {
+        "store": "blob",
+        "id": "8d932528b81c424584b01a73b78c2c84",
+        "bytes": 288,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/05-beneficio.svg": {
+        "store": "blob",
+        "id": "a48e710d6f068527522731894ca4eec8",
+        "bytes": 267,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/06-duracion.svg": {
+        "store": "blob",
+        "id": "f117eccb47d37abaf8d5f8afcc4a5fd9",
+        "bytes": 253,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/07-calendario.svg": {
+        "store": "blob",
+        "id": "64400fa6af7b1025a1b0106133dd5b62",
+        "bytes": 336,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/08-crm.svg": {
+        "store": "blob",
+        "id": "80229bf384ee66e6face401bc7bc991f",
+        "bytes": 342,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/09-integracion.svg": {
+        "store": "blob",
+        "id": "ef5e27164c58f909b4e15cbdc9ea8904",
+        "bytes": 324,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/10-automatizacion.svg": {
+        "store": "blob",
+        "id": "78618ae1214913a0091d3414871904e5",
+        "bytes": 853,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/11-tablero.svg": {
+        "store": "blob",
+        "id": "67f2120a80607fc6828b8497069332f2",
+        "bytes": 282,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/12-forecast.svg": {
+        "store": "blob",
+        "id": "3d0aefcc95cdc7e55e40b0a7b9637e97",
+        "bytes": 288,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/13-embudo.svg": {
+        "store": "blob",
+        "id": "ec85619fb7ac946956d020987a27155b",
+        "bytes": 226,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/14-proceso.svg": {
+        "store": "blob",
+        "id": "57f58d1a08114f6a5883ae2585fc1e89",
+        "bytes": 332,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/15-ciclo.svg": {
+        "store": "blob",
+        "id": "712e10ba2e9cfefd634e2a1c77c49c20",
+        "bytes": 427,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/16-soporte.svg": {
+        "store": "blob",
+        "id": "a34d0d07a42a9134267ac9870895323d",
+        "bytes": 381,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/17-capacitacion.svg": {
+        "store": "blob",
+        "id": "db0c6ec4eb2aa9518a8c954cdfa32479",
+        "bytes": 291,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/18-documento.svg": {
+        "store": "blob",
+        "id": "3d434c7ba5a73456b85a45e4d0ef8e9d",
+        "bytes": 276,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/19-gobernanza.svg": {
+        "store": "blob",
+        "id": "0086ccf90500840ba25933cc6437019c",
+        "bytes": 282,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/20-precio.svg": {
+        "store": "blob",
+        "id": "c0f3434e21b4e7951ac1814cdffee899",
+        "bytes": 251,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/21-alerta.svg": {
+        "store": "blob",
+        "id": "1859715cc2ac01fb0a3ba4c022599766",
+        "bytes": 249,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/22-diagnostico.svg": {
+        "store": "blob",
+        "id": "37ebbeee71cc320033e55e9cab72a228",
+        "bytes": 252,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/23-mail.svg": {
+        "store": "blob",
+        "id": "97fec4957ded5d44fb7747ec7e8dd988",
+        "bytes": 273,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/24-telefono.svg": {
+        "store": "blob",
+        "id": "70fec5d0f7b46695c524a82adf50cf7d",
+        "bytes": 288,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/25-web.svg": {
+        "store": "blob",
+        "id": "25d15a433bf78711e112652d300bcd24",
+        "bytes": 287,
+        "type": "image/svg+xml"
+      },
+      "assets/Iconos/26-check.svg": {
+        "store": "blob",
+        "id": "d5f52b2b1a1b5dce11ba96f8c1067ccd",
+        "bytes": 217,
+        "type": "image/svg+xml"
+      },
+      "assets/Logo/osa-sello-blanco-340.png": {
+        "store": "blob",
+        "id": "3244dc47f67d200bdd9c459511b5a5c6",
+        "bytes": 20899,
+        "type": "image/png"
+      },
+      "assets/Logo/osa-sello-blanco.svg": {
+        "store": "blob",
+        "id": "ce1d308333c3f548a3bfe5daccf96876",
+        "bytes": 2282,
+        "type": "image/svg+xml"
+      },
+      "assets/Logo/osa-sello-navy-340.png": {
+        "store": "blob",
+        "id": "9e95cb67e0c2744b7e0051fb80a723f2",
+        "bytes": 22377,
+        "type": "image/png"
+      },
+      "assets/Logo/osa-sello-navy.svg": {
+        "store": "blob",
+        "id": "37d22300a6348027c489f2f09f008ff1",
+        "bytes": 2289,
+        "type": "image/svg+xml"
+      },
+      "assets/Muestras/contenido-a4.png": {
+        "store": "blob",
+        "id": "e636b34f6c6b4a30ff81ebd4ef1e5ed2",
+        "bytes": 139045,
+        "type": "image/png"
+      },
+      "assets/Muestras/d1-d6-hoja.png": {
+        "store": "blob",
+        "id": "b2a0e7cb361a6370aeddc110859cdf23",
+        "bytes": 353588,
+        "type": "image/png"
+      },
+      "assets/Muestras/firmas.png": {
+        "store": "blob",
+        "id": "477dcfe2fe4cec311e34b7766c298fa2",
+        "bytes": 154564,
+        "type": "image/png"
+      },
+      "assets/Muestras/informe-diagnostico-hoja.png": {
+        "store": "blob",
+        "id": "0a7e831dda709c65e4beaf67bb979330",
+        "bytes": 1089791,
+        "type": "image/png"
+      },
+      "assets/Muestras/informe-diagnostico.pdf": {
+        "store": "blob",
+        "id": "99397cf79c56a3cff6c4689fc43423a9",
+        "bytes": 1836011,
+        "type": "application/pdf"
+      },
+      "assets/Muestras/informe-muestra-a4.pdf": {
+        "store": "blob",
+        "id": "f44ebe2546d65bbadf2bd4f71e22b60d",
+        "bytes": 561569,
+        "type": "application/pdf"
+      },
+      "assets/Muestras/mail-seguimiento-escritorio.png": {
+        "store": "blob",
+        "id": "bdaedb23a8f2a57efc70d6868c9de2aa",
+        "bytes": 310631,
+        "type": "image/png"
+      },
+      "assets/Muestras/mail-seguimiento-movil.png": {
+        "store": "blob",
+        "id": "f3c6c8eaf11c07708e041d0e32babd9a",
+        "bytes": 190756,
+        "type": "image/png"
+      },
+      "assets/Muestras/newsletter.png": {
+        "store": "blob",
+        "id": "7090f3494f57ed0c3436e368299e76ff",
+        "bytes": 151524,
+        "type": "image/png"
+      },
+      "assets/Muestras/one-pager-a4.pdf": {
+        "store": "blob",
+        "id": "c730f818d492c613db0622b060bf044e",
+        "bytes": 25925,
+        "type": "application/pdf"
+      },
+      "assets/Muestras/one-pager-a4.png": {
+        "store": "blob",
+        "id": "417f6c7044bbe1f3bc700c3aa3d89c3e",
+        "bytes": 134978,
+        "type": "image/png"
+      },
+      "assets/Muestras/portada-a4.png": {
+        "store": "blob",
+        "id": "32db2ca9b5e3a76507586ee12199999f",
+        "bytes": 166997,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-1200x1200.png": {
+        "store": "blob",
+        "id": "1de8006c48673b1dfefd2abd53bc58fa",
+        "bytes": 123763,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-1200x1500.png": {
+        "store": "blob",
+        "id": "98aa03b1920bbc15bb68bdefa1cc2c51",
+        "bytes": 151405,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-seguimiento-1080x1080-claro.png": {
+        "store": "blob",
+        "id": "2c5b2ea8a6a8f98e00d7ead5435008d7",
+        "bytes": 196337,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-seguimiento-1080x1080-navy.png": {
+        "store": "blob",
+        "id": "79b6003013f61b96bcde74649ff8a12f",
+        "bytes": 194720,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-seguimiento-1080x1350-claro.png": {
+        "store": "blob",
+        "id": "84f4f97896dbdf0d91ddbbce08c1cf43",
+        "bytes": 315291,
+        "type": "image/png"
+      },
+      "assets/Muestras/post-seguimiento-1080x1350-navy.png": {
+        "store": "blob",
+        "id": "4c08857e1eaccde8d5804bb428a9f657",
+        "bytes": 309578,
+        "type": "image/png"
+      },
+      "assets/Muestras/presentacion-muestra.pdf": {
+        "store": "blob",
+        "id": "4ffb05c8d53b300c1bf8fb52bba2c6ea",
+        "bytes": 2866698,
+        "type": "application/pdf"
+      },
+      "assets/Muestras/slide-agenda.png": {
+        "store": "blob",
+        "id": "41f736683d28375ae963e19afb17d0ef",
+        "bytes": 147397,
+        "type": "image/png"
+      },
+      "assets/Muestras/slide-cierre.png": {
+        "store": "blob",
+        "id": "acce51670fac6508d0383c93f8e2fbf7",
+        "bytes": 458006,
+        "type": "image/png"
+      },
+      "assets/Muestras/slide-contenido.png": {
+        "store": "blob",
+        "id": "c74a389bef37ff05c1e29891b24637dd",
+        "bytes": 169595,
+        "type": "image/png"
+      },
+      "assets/Muestras/slide-divisor.png": {
+        "store": "blob",
+        "id": "811a50584b1c426509f062e65e2cf4cb",
+        "bytes": 429998,
+        "type": "image/png"
+      },
+      "assets/Muestras/slide-portada.png": {
+        "store": "blob",
+        "id": "57e99835c8276ebecb110061634e4e4d",
+        "bytes": 329927,
+        "type": "image/png"
+      },
+      "assets/Muestras/slide-proceso.png": {
+        "store": "blob",
+        "id": "33c969736329eb4051ca23d4881f8b23",
+        "bytes": 210987,
+        "type": "image/png"
+      },
+      "assets/Web/OSA-share-J1-1200x630.png": {
+        "store": "blob",
+        "id": "ee043b2c07694c94b320b623e4a28291",
+        "bytes": 624876,
+        "type": "image/png"
+      },
+      "assets/Web/OSA-share-J2-1200x630.png": {
+        "store": "blob",
+        "id": "620266c62db48688a208be1d4729be5d",
+        "bytes": 576387,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 20973897
+  }
+}
