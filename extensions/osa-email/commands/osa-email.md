@@ -16,6 +16,8 @@ $ARGUMENTS
   firmas 12, posts/banners/imagen para compartir 16, cristales 18).
 - Si el paquete trae una carpeta `archived/`, es historial: no se usa para
   generar.
+- El contacto de OSA (nombre, cargo, mail, teléfono, web) sale de
+  `design-system/osa-config.yml#contact` salvo que el pedido traiga otro.
 - Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
   faltante va como `[dato]` (texto visible y editable), nunca como
   `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y

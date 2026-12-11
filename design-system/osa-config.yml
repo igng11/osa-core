@@ -56,14 +56,10 @@ typography:
         path: "fonts/inter/Inter-Medium.ttf"
         menu_name: "Inter Medium"
         bold: false
-  # Ajustes de estilo YA APROBADOS por el sistema de diseño que todavía no
-  # están publicados en tokens.json#type. El engine los aplica encima del
-  # token del mismo nombre. Borrar cada entrada cuando el paquete la publique.
-  # Tracking de titulares aprobado (reemplaza −0,05 / −0,04 / −0,03em).
-  style_overrides:
-    a4-display: {letterSpacing: "-0.03em"}
-    a4-h1: {letterSpacing: "-0.025em"}
-    a4-h2: {letterSpacing: "-0.022em"}
+  # Ajustes de estilo aprobados por el sistema de diseño que todavía no están
+  # publicados en tokens.json#type (el engine los aplica encima del token del
+  # mismo nombre). Vacío: el tracking de titulares ya está en el paquete.
+  style_overrides: {}
   # Alias que leen los motores (titulares y cuerpo usan la misma familia).
   display:
     family: "Inter"
@@ -146,15 +142,10 @@ assets:
     2x2_claro: "osa-revops/assets/Cristales/osa-cristal-2x2-claro.png"
     abanico_claro: "osa-revops/assets/Cristales/osa-cristal-abanico-claro.png"
     anillos_claro: "osa-revops/assets/Cristales/osa-cristal-anillos-claro.png"
-    anillos_34der_navy: "osa-revops/assets/Cristales/osa-cristal-anillos-34der-navy.png"
-    anillos_34izq_navy: "osa-revops/assets/Cristales/osa-cristal-anillos-34izq-navy.png"
     desorden_orden_claro: "osa-revops/assets/Cristales/osa-cristal-desorden-orden-claro.png"
     diagonal_claro: "osa-revops/assets/Cristales/osa-cristal-diagonal-claro.png"
-    diagonal_derecha_navy: "osa-revops/assets/Cristales/osa-cristal-diagonal-derecha-navy.png"
-    diagonal_izquierda_navy: "osa-revops/assets/Cristales/osa-cristal-diagonal-izquierda-navy.png"
     dispersos_claro: "osa-revops/assets/Cristales/osa-cristal-dispersos-claro.png"
     par_claro: "osa-revops/assets/Cristales/osa-cristal-par-claro.png"
-    uno_celeste_34der_navy: "osa-revops/assets/Cristales/osa-cristal-uno-celeste-34der-navy.png"
     uno_celeste_claro: "osa-revops/assets/Cristales/osa-cristal-uno-celeste-claro.png"
     uno_navy_claro: "osa-revops/assets/Cristales/osa-cristal-uno-navy-claro.png"
     vertical_claro: "osa-revops/assets/Cristales/osa-cristal-vertical-claro.png"
@@ -170,3 +161,14 @@ email:
     cta:
       label: "Agendar una reunión"
       url: "https://meetings.hubspot.com/osa-consulting"
+
+# Contacto por defecto de OSA para cierres, firmas y contactos de las piezas
+# (deck, A4 y mail). Lo que el pedido no traiga sale de acá; si falta un campo,
+# la pieza lleva [dato]. Datos de la empresa, no de marca: los da el dueño.
+contact:
+  default:
+    name: "Pilar Dubiau"
+    role: "Co-founder"
+    email: "pilar@osarevops.com"
+    phone: "12345678"
+  web: "osarevops.com"

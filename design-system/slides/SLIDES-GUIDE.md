@@ -93,6 +93,28 @@ Qué peso corresponde a cada uso (titulares, cifras, labels) y la regla de
 no usar negrita: `04_Tipografia.md` y "Formatos de entrega" en
 `10_Estructura_presentacion.md`.
 
+## Catálogo de patrones
+
+`design-system/slides/patrones/` guarda la referencia de los tipos de slide
+del paquete ya resueltos y probados contra el conversor:
+
+- `patrones.css`: clases de composición (grilla, header P7, línea de posición
+  P5, tarjetas P4a/P4b, listas M1, filas R1, matriz M8, gráfico G2, contacto
+  M10, `[dato]`). Solo usa variables de `tokens.css` del paquete y cita en
+  comentario la regla de cada valor; lo que el paquete no define está marcado
+  `PROVISORIO`.
+- `patrones.html`: una sección por patrón (divisor con posición rotulada, R1,
+  M8, M7 en dos slides, M4 introducción y continuación, G2, M5, M6, M10 con
+  tres y cuatro personas), con el comentario de las reglas que aplica. Textos
+  de ejemplo; cifras, precios y personas como `[dato]`; assets por clave.
+
+Uso en un deck: enlazar `tokens.css` del paquete y luego
+`design-system/slides/patrones/patrones.css` (rutas relativas, como cualquier
+hoja local), y tomar la estructura de la sección que corresponda. No se copia
+contenido ni se trata lo `PROVISORIO` como regla: si una slide depende de
+algo provisorio, se dice en la spec. Consultar el catálogo es la excepción
+explícita a la prohibición de reutilizar decks previos.
+
 ## Limitaciones del conversor (`dom-to-pptx`)
 
 - Soporta: colores sólidos, `linear-gradient`, `box-shadow`, `border` y
@@ -105,6 +127,14 @@ no usar negrita: `04_Tipografia.md` y "Formatos de entrega" en
 - Texto corto en elementos chicos o rotados (pills, labels, tags): declarar
   `white-space:nowrap`; sin eso PowerPoint puede envolverlo a dos líneas
   (ver `engines/html-dom/PATCHES.md`). No aplicarlo a títulos ni párrafos.
+- Imágenes espejadas: `transform: scaleX(-1)` / `scaleY(-1)` se exportan como
+  `flipH` / `flipV` de PowerPoint (patch 0002), no como rotación.
+- Listas: `<ul>`/`<li>` se exportan como viñetas de texto y pierden el
+  marcador de nodo; los pseudo-elementos `::before`/`::after` no se exportan.
+  Usar elementos reales (ver `.lista` en `patrones/patrones.css`).
+- Una pill (fondo o borde + texto) tiene que ser un bloque o ítem flex; si
+  queda `inline` dentro de un contenedor de texto se exporta como texto
+  suelto, sin su forma.
 - La combinación `border-radius` + `opacity` sobre una misma imagen no se
   preserva de forma confiable al exportar; si una slide depende de eso,
   marcar `[OUTPUT LIMITATION: ...]` o usar un asset ya compuesto.

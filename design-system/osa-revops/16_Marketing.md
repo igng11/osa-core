@@ -8,21 +8,21 @@ En el feed se ven a un 30% de su tamaño, así que usan la **escala de slides 1:
 
 | Estilo | Valores |
 |---|---|
-| Display | 144 / Regular / −5% (portada de carrusel) |
-| H1 | 96 / 1.05 / Regular / −4%, en dos tonos, cada tono en su línea. Uno por post |
+| Display | 144 / Regular / −3% (portada de carrusel) |
+| H1 | 96 / 1.05 / Regular / −2,5%, en dos tonos. Uno por post |
 | H3 | 44 / 1.15 (títulos de fila o de tarjeta) |
 | Cuerpo | **32** / 1.4. Máximo ≈40 palabras por post |
 | Label | **24**, Medium, MAYÚS, +8% |
 | Cifra | 160 Light (serie 96) |
 
 - **Fondo #F3F5F9.** Margen de 64; ancho útil de 1072 en 12 columnas de ≈67 con gutter de 24.
-- **Header P7:** margen superior = lateral = 64. Pill de sección de alto 56 (label 24) a la izquierda y sello navy Ø56 a la derecha, tocando el margen (x = 1080), ambos con top en y=64. El titular empieza en y=168.
+- **Header P7:** margen superior = lateral = 64. Pill de sección de alto 56 (label 24) a la izquierda y sello navy Ø56 a la derecha, tocando el margen (x = 1080), ambos con top en y=64. La zona útil empieza en y=168.
 - **Sin label de sección cuando hay pills:** si el contenido del post usa pills, el header lleva solo el logo, sin pill de sección.
 - **Pills sobre conector (problemas, etapas):** es el conector de P5 en `06_Primitivos.md`, siempre horizontal.
-  - **Línea:** una sola línea de 3 px, desde el margen izquierdo hasta el borde derecho (sale por el borde), con el degradé de izquierda a derecha.
+  - **Línea:** una sola línea de 3 px, desde el margen izquierdo hasta el borde derecho (sale por el borde), con el degradado de izquierda a derecha.
   - **Pills:** las tres en secuencia, en una fila, centradas en la línea. La primera va en el margen izquierdo, la última termina en el margen derecho y el aire entre ellas es igual.
   - **Texto de las pills:** en alta y baja, en 28 Regular (más grande que el label), con alto 56. Si no entran en una fila, se acortan los textos.
-  - **Última pill:** es la destacada y va en el extremo oscuro del degradé: #1E2B35 sobre claro, #FFFFFF sobre navy. Es el único elemento navy de la pieza clara.
+  - **Última pill:** es la destacada y va en el extremo oscuro del degradado: #1E2B35 sobre claro, #FFFFFF sobre navy. Es el único elemento navy de la pieza clara.
 - **Titular de post:** puede crecer hasta ocupar el ancho útil, en dos líneas (124 en 1080). La frase de cierre va en H3 44 y en el color de texto principal (#1E2B35, o #FFFFFF sobre navy): es el mensaje, no una nota.
 - **Vertical (1080×1350):** arriba es igual a la cuadrada: header, titular y fila de pills a la misma altura.
   - **Frase:** en 8 columnas (3 líneas), abajo a la izquierda, con la última línea en el margen inferior de 64.
@@ -40,11 +40,11 @@ En el feed se ven a un 30% de su tamaño, así que usan la **escala de slides 1:
 | Gráfico | G2 o G3 con la unidad en el título del gráfico, en label suelto |
 | Carrusel | Serie de 1200×1500 exportada a PDF: portada (Display) → contenido → cierre. El web va solo en el cierre, sin "Gracias" |
 
-## Banners de LinkedIn (cerrados, 25/11/2026)
+## Banners de LinkedIn
 
 Dos banners, solo en navy (#1E2B35): perfil personal (1584×396, genérico para todo el equipo) y página de empresa (1128×191). Muestras: `exports/banner-perfil-navy-final.html` y `exports/banner-empresa-navy-final.html`.
 
-- **Línea estructural:** una línea horizontal de 3 px, de borde a borde, con el degradé sobre navy (#6A8DA4 → #A9C6DA → #FFFFFF, de izquierda a derecha). Va 12 debajo del texto. Une el lado izquierdo, que tapa la foto o el logo, con el resto, para que el banner no se vea vacío ni corrido.
+- **Línea estructural:** una línea horizontal de 3 px, de borde a borde, con el degradado sobre navy (#6A8DA4 → #A9C6DA → #FFFFFF, de izquierda a derecha). Va 12 debajo del texto. Une el lado izquierdo, que tapa la foto o el logo, con el resto, para que el banner no se vea vacío ni corrido.
 - **Texto:** el titular existente en dos tonos (#FFFFFF + #A9C6DA), Regular, tracking −0,03em, interlineado 1,1, apoyado sobre la línea. Va dentro de la zona segura y a 64 o más de la zona tapada. El grupo de texto y línea va centrado en vertical.
 - **Sin logo, sin sello y sin bloque:** LinkedIn ya muestra la foto o el logo al lado.
 - **Cristal:** solo si entra dentro del recorte móvil, completo (sin cortarse contra los bordes) y con 64 de aire con el texto. En estos dos formatos no entra, así que van sin cristal: texto y línea alcanzan.
@@ -57,7 +57,7 @@ Dos banners, solo en navy (#1E2B35): perfil personal (1584×396, genérico para 
 - **Medida de empresa:** LinkedIn hoy recomienda 1512×256 para la portada de página, con la misma proporción. El 1128×191 se sube igual, pero puede verse algo más blando. Si hace falta, se exporta la misma pieza ×1,34.
 - **Zonas seguras:** LinkedIn no publica zonas en píxeles. Las zonas son medidas sobre páginas reales y se confirman con la vista previa antes de publicar.
 
-## Imagen para compartir · share J2 y J1 (07/12/2026)
+## Imagen para compartir · share J2 y J1
 
 Es la imagen que aparece cuando se comparte el link de la web (WhatsApp, redes, mensajería): la `og:image` del sitio. Hay dos versiones, en el grupo de assets **Web**, con el mismo texto y la misma composición; cambia solo el cristal:
 
@@ -78,8 +78,6 @@ Es la imagen que aparece cuando se comparte el link de la web (WhatsApp, redes, 
 
 Es la misma pieza que la portada A4 de `14_Documentos_A4.md`: una sola definición para documentos y marketing.
 
-Muestras: `components/PostCuadrado` y `components/PostVertical`. Post de pills sobre conector ("¿Dónde se pierde el seguimiento?", 1080×1080 y 1080×1350, en claro y sobre navy): `exports/post-seguimiento-*.html` y las imágenes en el grupo Muestras.
+## Muestras
 
-## Base v3
-
-Paleta v3, titulares en Regular, tarjetas con número en label y sin fotos (decisiones 36 a 42 de `01_Sistema.md`). Los cristales siguen con la paleta anterior hasta que se rehagan (pendiente).
+`components/PostCuadrado` y `components/PostVertical`. Post de pills sobre conector ("¿Dónde se pierde el seguimiento?", 1080×1080 y 1080×1350, en claro y sobre navy): `exports/post-seguimiento-*.html` y las imágenes en el grupo Muestras. Banners: `exports/banner-*-navy-final.html`.

@@ -1,33 +1,41 @@
 /* OSA RevOps — generated from tokens.json */
 :root, [data-theme="claro"] {
-  --navy: #1e2b35; /* Texto principal, botón principal, tarjeta o bloque oscuro, fondo navy a sangre (afirmaciones), destino de las secuencias. #FFFFFF encima 14,5:1. Reemplaza a #1E2B35 (paleta v3). */
+  --navy: #1e2b35; /* Texto principal, botón principal, tarjeta o bloque oscuro, fondo navy a sangre (afirmaciones), destino de las secuencias. #FFFFFF encima 14,5:1. */
   --texto-secundario: #3e5262; /* Texto secundario: bajadas, descripciones, pies. 8,1:1 sobre #FFFFFF, 7,4:1 sobre #F3F5F9, 6,0:1 sobre #D9DFE6, 4,6:1 sobre #A9C6DA. Nunca en titulares. */
   --eje-2: #6a8da4; /* Segundo tono del titular, solo ≥24 px (3,5:1 sobre #FFFFFF, 3,2:1 sobre #F3F5F9; nunca sobre #D9DFE6). Nivel intermedio en series y gráficos; texto #FFFFFF encima solo ≥32 px. */
-  --celeste: #a9c6da; /* Datos, chips y progreso: tercer nivel de la única secuencia del documento, estados chicos y segundo tono del titular sobre navy (8,1:1). No se usa como relleno de tarjeta en listas (decisión 48). Nunca como texto sobre claro. */
+  --celeste: #a9c6da; /* Datos, chips y progreso: tercer nivel de la única secuencia del documento, estados chicos y segundo tono del titular sobre navy (8,1:1). No se usa como relleno de tarjeta en listas. Nunca como texto sobre claro. */
   --superficie: #d9dfe6; /* Superficie y tarjeta gris azulada (segundo nivel de las secuencias). #1E2B35 encima 10,8:1. Sobre #F3F5F9 conviene con contorno (1,2:1 contra la base). */
   --blanco: #ffffff; /* Superficies, tarjetas (con borde de línea sobre fondo claro), página A4. Primer nivel de las secuencias. */
   --base: #f3f5f9; /* Fondo de slides, posts, web y exterior del mailing. */
-  --linea: #b9c4ce; /* Líneas, contornos y divisores de 1 px (1,8:1 sobre blanco: solo decorativo). Descripción sobre navy (8,2:1). Reemplaza a #B9C4CE. */
+  --linea: #b9c4ce; /* Líneas, contornos y divisores de 1 px (1,8:1 sobre blanco: solo decorativo). Descripción sobre navy (8,2:1). */
   --navy-hover: #2c3d4a; /* Solo el hover del botón principal en la web. */
   --negro-impresion: #000000; /* Solo en piezas impresas puntuales. */
-  --elevacion-nav: 0 1px 2px rgba(48,74,91,0.06), 0 6px 16px rgba(48,74,91,0.10); /* Solo la nav web con scroll. */
+  --elevacion-nav: 0 1px 2px rgba(30,43,53,0.06), 0 6px 16px rgba(30,43,53,0.10); /* Solo la nav web con scroll. */
 }
 :root {
   --base-8: 8px; /* Unidad base del sistema (en A4, base 4). */
-  --slides-margen: 64px; /* Margen lateral e inferior de slides 1920 y de posts 1200. */
+  --slides-margen: 64px; /* Margen superior, lateral e inferior de slides 1920 y de posts. */
   --slides-gutter: 24px; /* Gutter de 12 columnas en slides y posts. */
   --slides-padding-tarjeta: 40px; /* Padding de tarjeta en slides. */
   --slides-header: 48px; /* Alto del header P7 (pill y sello Ø48), con top en y=64. */
-  --slides-contenido-desde: 160px; /* Inicio del titular en slides (48 debajo del header). En A4, 120; en posts, 168. */
-  --slides-aire-titular: 160px; /* Aire de titular en 1920. */
+  --slides-contenido-desde: 160px; /* Inicio del titular en slides (48 debajo del header). En A4, 120. En posts, la zona útil empieza en 168. */
   --a4-margen: 56px; /* Margen lateral e inferior de A4 (≈15 mm). Excepción validada a la proporción. */
   --a4-gutter: 12px; /* Gutter de las 12 columnas A4 (≈45,8). */
   --a4-padding-tarjeta: 20px; /* Padding de tarjeta P4 en A4. */
-  --a4-aire-titular: 80px; /* Aire de titular en A4. */
   --web-contenedor: 1200px; /* Contenedor web sobre lienzo de 1440. */
   --web-padding-lateral: 120px; /* Padding lateral web. */
   --mail-padding-lateral: 40px; /* Padding lateral del mailing (24 en celular). */
   --mail-gutter: 20px; /* Gutter entre columnas de mailing: 2 de 250 o 3 de 160. */
+  --a4-titular-desde: 120px; /* Inicio del titular en páginas A4. */
+  --a4-titular-a-contenido: 32px; /* Aire entre el titular y el contenido en A4 (48 en slides). */
+  --a4-pill-alto: 24px; /* Alto de la pill de sección en A4 (contorno 1 px #1E2B35, label 10). */
+  --a4-pill-padding: 12px; /* Padding lateral de la pill en A4. */
+  --a4-chip: 32px; /* Chip de ícono en A4 (de 32 a 56 según el bloque). */
+  --a4-p8-padding: 16px; /* Padding de la tarjeta de etapa P8 en A4 (gap 12). */
+  --a4-texto-corrido: 450px; /* Ancho del texto corrido en A4: 8 columnas, ≈65 caracteres. */
+  --linea-eje-alto-slides: 8px; /* Línea del eje al pie de portada y cierre de slides: #1E2B35 40% · #6A8DA4 30% · #A9C6DA 30%. */
+  --linea-eje-alto-a4: 4px; /* Línea del eje en A4, mismo reparto 40/30/30. */
+  --linea-eje-alto-mail: 4px; /* Línea del eje en el pie del mailing, mismo reparto 40/30/30 (3 o 4 px en firmas). */
   --slides-panel: 32px; /* Panel en slides; bloque navy de posts. */
   --slides-bloque: 24px; /* Bloque o tarjeta en slides (lado corto ≥96). */
   --slides-interno: 8px; /* Elementos internos de slides (<96). */
@@ -49,12 +57,12 @@
   --lienzo-banner-perfil: 1584px 396px; /* Portada de perfil personal en LinkedIn. */
   --lienzo-web: 1440px; /* Web, contenedor 1200. */
   --borde-contorno: 1px solid #B9C4CE; /* Contornos, divisores y grilla de gráfico. */
-  --borde-activo: 1px solid #1E2B35; /* Pill de sección, contenedor de tabla, conector activo y ejes de la 2×2. */
+  --borde-activo: 1px solid #1E2B35; /* Pill de sección, contenedor de tabla y conector activo. */
   --borde-dato: 2px solid #1E2B35; /* Solo la línea de dato en gráficos de línea. */
   --borde-proceso: 1px solid #1E2B35; /* Tarjeta de etapa del proceso (P8). Divisor interno: #1E2B35 con opacidad 0.3. */
   --sello-minimo: 40px; /* Diámetro mínimo del sello en cualquier medio. */
   --sello-slides: 48px; /* Header P7 de slides: top en y=64, tocando el margen derecho (x=1808). */
-  --sello-portada: 96px; /* Portada y cierre de slides: arriba a la izquierda en (64, 64), primer elemento del bloque. Blanco sobre navy. */
+  --sello-portada: 96px; /* Portada, cierre y afirmaciones de slides: arriba a la izquierda en (64, 64), alineado con el título. Blanco sobre navy. */
   --sello-post: 56px; /* Header de posts 1200: top en y=64, mismo alto que la pill. */
   --sello-a4-portada: 48px; /* Portada A4: arriba a la izquierda en (56, 56). */
   --sello-a4: 40px; /* Header de documento A4 en y=56, tocando el margen derecho (x=698). */
@@ -64,37 +72,41 @@
   --degradado-linea-proceso: linear-gradient(90deg, #A9C6DA, #6A8DA4, #1E2B35); /* Línea de 3 px del proceso (P8), en la dirección de la secuencia. */
   --font-sans: Inter, Arial, Helvetica, sans-serif;
   --font-email: Arial, Helvetica, sans-serif;
-  --text-slides-display: 400 160px/1 var(--font-sans); /* Portada y número del divisor. Dos tonos. Regular 400 (decisión 38). */
-  --text-slides-h1: 400 120px/1.05 var(--font-sans); /* Titular de toda slide de contenido, en dos tonos (≈60 caracteres). Regular 400 (decisión 38). */
-  --text-slides-h2: 400 80px/1.1 var(--font-sans); /* Solo si el contenido no entra con H1. Regular 400 (decisión 38). */
+  --text-slides-display: 400 160px/1 var(--font-sans); /* Portada y número del divisor. Dos tonos. */
+  --text-slides-h1: 400 120px/1.05 var(--font-sans); /* Titular de toda slide de contenido, en dos tonos (≈30 caracteres por línea). */
+  --text-slides-h2: 400 80px/1.1 var(--font-sans); /* Solo si el contenido no entra con H1. */
   --text-slides-titulo-tarjeta: 400 44px/1.2 var(--font-sans);
-  --text-slides-cuerpo: 400 36px/1.4 var(--font-sans); /* Máximo ≈25 palabras por tarjeta. */
+  --text-slides-cuerpo: 400 36px/1.4 var(--font-sans); /* Máximo ≈25 palabras por tarjeta; ≈12 en filas de 4 tarjetas. */
   --text-slides-label: 500 22px/1.2 var(--font-sans); /* MAYÚSCULAS. Pill de sección. Siempre #1E2B35 (o #FFFFFF sobre navy). */
   --text-slides-dato-eje: 400 18px/1.3 var(--font-sans); /* Ejes, leyendas y descriptores de tabla, sin mayúsculas. */
-  --text-slides-cifra: 300 160px/1 var(--font-sans); /* Tabular, Light. Números ancla 01–04 entre 96 y 160. La unidad nunca va dentro de la cifra. */
-  --text-a4-display: 400 72px/1 var(--font-sans); /* Título de portada, hasta 3 líneas, en dos tonos. Regular 400 (decisión 38). */
-  --text-a4-h1: 400 48px/1.05 var(--font-sans); /* Titular de página, en dos tonos. Uno por página. Regular 400 (decisión 38). */
-  --text-a4-h2: 400 32px/1.1 var(--font-sans); /* Si el contenido no entra con H1. Regular 400 (decisión 38). */
+  --text-slides-cifra: 300 160px/1 var(--font-sans); /* Tabular, Light. Serie 96; en gráficos 64, 32 o 96. La unidad nunca va dentro de la cifra. */
+  --text-slides-cifra-serie: 300 96px/1 var(--font-sans); /* Serie de cifras en slides. */
+  --text-a4-display: 400 72px/1 var(--font-sans); /* Título de portada, hasta 3 líneas, en dos tonos. */
+  --text-a4-h1: 400 48px/1.05 var(--font-sans); /* Titular de página, en dos tonos. Uno por página. */
+  --text-a4-h2: 400 32px/1.1 var(--font-sans); /* Si el contenido no entra con H1. */
   --text-a4-h3: 400 24px/1.15 var(--font-sans); /* Subtítulos. Piso del segundo tono. */
   --text-a4-titulo-tarjeta: 400 18px/1.25 var(--font-sans);
   --text-a4-cuerpo: 400 14px/1.5 var(--font-sans); /* ≈10,5 pt impreso. Texto corrido en 8 columnas. */
   --text-a4-label: 500 10px/1.2 var(--font-sans); /* MAYÚSCULAS. Siempre #1E2B35, nunca en gris. Pills de sección y número de página. */
   --text-a4-dato-eje: 400 12px/1.3 var(--font-sans); /* Ejes y leyendas. Piso de 12, validado en pantalla. */
   --text-a4-cifra: 300 80px/1 var(--font-sans); /* Tabular. Serie 48; en gráficos 16. */
-  --text-post-display: 400 144px/1 var(--font-sans); /* Portada de carrusel. Regular 400 (decisión 38). */
-  --text-post-h1: 400 96px/1.05 var(--font-sans); /* Titular en dos tonos, uno por post. Regular 400 (decisión 38). */
+  --text-a4-cifra-serie: 300 48px/1 var(--font-sans); /* Serie de cifras en A4. */
+  --text-post-display: 400 144px/1 var(--font-sans); /* Portada de carrusel. */
+  --text-post-h1: 400 96px/1.05 var(--font-sans); /* Titular en dos tonos, uno por post. */
   --text-post-h3: 400 44px/1.15 var(--font-sans); /* Títulos de fila o de tarjeta. */
   --text-post-cuerpo: 400 32px/1.4 var(--font-sans); /* Máximo ≈40 palabras por post. */
   --text-post-label: 500 24px/1.2 var(--font-sans); /* MAYÚSCULAS. Pill de sección de alto 56. */
   --text-post-cifra: 300 160px/1 var(--font-sans); /* Tabular. Serie 96. */
+  --text-post-cifra-serie: 300 96px/1 var(--font-sans); /* Serie de cifras en posts. */
   --text-web-titular: 300 72px/1.05 var(--font-sans);
-  --text-web-seccion: 400 48px/1.1 var(--font-sans); /* Web publicada: sigue en Regular (la regla de H1/H2 Light no se aplica a la web). */
+  --text-web-seccion: 400 48px/1.1 var(--font-sans); /* Web publicada: sección en Regular, con su propia escala. */
   --text-web-frase: 300 32px/1.2 var(--font-sans);
   --text-web-titulo-tarjeta: 500 20px/1.3 var(--font-sans);
   --text-web-bajada: 400 17px/1.5 var(--font-sans);
   --text-web-cuerpo: 400 15px/1.5 var(--font-sans); /* Medida de 45 a 75 caracteres. */
   --text-web-etiqueta: 500 12px/1.4 var(--font-sans); /* MAYÚSCULAS. */
-  --text-mail-titular: 400 32px/37px var(--font-email); /* Regular (Arial no tiene Light). Dos tonos, cada tono en su línea; uno por mail. */
+  --text-mail-display: 400 40px/46px var(--font-email); /* Titular principal del mail, en dos tonos; uno por mail. En celular, 34/40. Regular. */
+  --text-mail-titular: 400 32px/37px var(--font-email); /* Titular interno del mail. Regular (Arial no tiene Light). */
   --text-mail-seccion: 400 24px/28px var(--font-email); /* Un solo tono. */
   --text-mail-titulo-bloque: 400 18px/24px var(--font-email);
   --text-mail-cuerpo: 400 16px/24px var(--font-email);
@@ -115,21 +127,21 @@
   font-size: 160px;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 .slides-h1 {
   font-family: var(--font-sans);
   font-size: 120px;
   line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .slides-h2 {
   font-family: var(--font-sans);
   font-size: 80px;
   line-height: 1.1;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.022em;
 }
 .slides-titulo-tarjeta {
   font-family: var(--font-sans);
@@ -166,26 +178,33 @@
   font-weight: 300;
   letter-spacing: -0.04em;
 }
+.slides-cifra-serie {
+  font-family: var(--font-sans);
+  font-size: 96px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
 .a4-display {
   font-family: var(--font-sans);
   font-size: 72px;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 .a4-h1 {
   font-family: var(--font-sans);
   font-size: 48px;
   line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .a4-h2 {
   font-family: var(--font-sans);
   font-size: 32px;
   line-height: 1.1;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.022em;
 }
 .a4-h3 {
   font-family: var(--font-sans);
@@ -229,19 +248,26 @@
   font-weight: 300;
   letter-spacing: -0.04em;
 }
+.a4-cifra-serie {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
 .post-display {
   font-family: var(--font-sans);
   font-size: 144px;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 .post-h1 {
   font-family: var(--font-sans);
   font-size: 96px;
   line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .post-h3 {
   font-family: var(--font-sans);
@@ -267,6 +293,13 @@
 .post-cifra {
   font-family: var(--font-sans);
   font-size: 160px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.post-cifra-serie {
+  font-family: var(--font-sans);
+  font-size: 96px;
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.04em;
@@ -319,6 +352,13 @@
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: 0.08em;
+}
+.mail-display {
+  font-family: var(--font-email);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
 }
 .mail-titular {
   font-family: var(--font-email);

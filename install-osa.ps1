@@ -21,7 +21,7 @@ $OsaSystems = @(
     @{
         EngineName      = "docx"
         Runtime         = "python"
-        EngineFiles     = @("engine.py", "components.py", "plan_builder.py", "builder.py")
+        EngineFiles     = @("engine.py", "components.py", "plan_builder.py", "a4_pieces.py", "builder.py")
         Dependencies    = @("PyYAML", "python-docx", "Pillow")
         ImportPackages  = @("yaml", "docx", "PIL")
         ExtensionId     = "osa-doc"
@@ -101,6 +101,8 @@ $RequiredPaths = @(
     (Join-Path $DesignSystemSource "fonts\inter\Inter-Regular.ttf"),
     (Join-Path $DesignSystemSource "slides\SLIDES-GUIDE.md"),
     (Join-Path $DesignSystemSource "slides\tools\visual-quality-check.mjs"),
+    (Join-Path $DesignSystemSource "slides\patrones\patrones.css"),
+    (Join-Path $DesignSystemSource "slides\patrones\patrones.html"),
     (Join-Path $PresetSource "preset.yml")
 )
 

@@ -15,6 +15,7 @@ import {
   getVisibleShadow,
   generateGradientSVG,
   getRotation,
+  getTransformFlip,
   getWritingModeVert,
   mapVertToTextDirection,
   svgToPng,
@@ -1129,6 +1130,26 @@ function countParagraphs(node, scale) {
   return count;
 }
 
+// OSA patch 0003: patch 0001 grows a text box by a safety margin and
+// re-centers it. For a text-only box that is left- or right-aligned (a
+// headline, a paragraph) re-centering moves the first glyph off its
+// authored x: a full-width H1 at x=64 started at x<0, outside the slide.
+// Anchor the grown box on the side the text is aligned to instead (and
+// on the vertical side it is anchored to). Rotated boxes keep the
+// re-centering, since their x/y come from the rotation center.
+function anchorTextSafeBox(x, y, w, h, safeW, safeH, align, valign, rotation) {
+  const dx = safeW - w;
+  const dy = safeH - h;
+  if (rotation) return { x: x - dx / 2, y: y - dy / 2 };
+  let ax = x;
+  if (align === 'right') ax = x - dx;
+  else if (align === 'center' || align === 'justify') ax = x - dx / 2;
+  let ay = y;
+  if (valign === 'bottom') ay = y - dy;
+  else if (valign === 'middle') ay = y - dy / 2;
+  return { x: ax, y: ay };
+}
+
 function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, computedStyle, globalOptions = {}) {
   // 1. Text Node Handling
   if (node.nodeType === 3) {
@@ -1239,6 +1260,8 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
 
   const parentSortKey = effectiveZIndex;
   const rotation = getRotation(style.transform);
+  // OSA patch 0002: mirrors (scaleX(-1)/scaleY(-1)) export as flipH/flipV on images
+  const imageFlip = getTransformFlip(style.transform);
   const writingModeVert = getWritingModeVert(style.writingMode, style.textOrientation);
   const elementOpacity = parseFloat(style.opacity);
   const localOpacity = isNaN(elementOpacity) ? 1 : elementOpacity;
@@ -1565,7 +1588,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { x, y, w, h, rotate: rotation, data: null },
+      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
     };
 
     const job = async () => {
@@ -1591,7 +1614,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { data: null, x, y, w, h, rotate: rotation },
+      options: { data: null, x, y, w, h, rotate: rotation, ...imageFlip },
     };
 
     const job = async () => {
@@ -1638,7 +1661,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { x, y, w, h, rotate: rotation, data: null },
+      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
     };
 
     const job = async () => {
@@ -1883,8 +1906,8 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
         domOrder,
         textParts: textPayload.text,
         options: {
-          x: textSafeX,
-          y: textSafeY,
+          // OSA patch 0003: anchored by alignment, not re-centered
+          ...anchorTextSafeBox(x, y, w, h, textSafeW, textSafeH, textPayload.align, textPayload.valign, rotation),
           w: textSafeW,
           h: textSafeH,
           align: textPayload.align,
@@ -1978,11 +2001,17 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       }
 
       if (textPayload) {
+        // OSA patch 0003: a bare text box (no fill, line, shadow or custom shape)
+        // keeps the edge its text is aligned to; a visible shape keeps 0001's centering.
+        const isBareText = !useSolidFill && !shapeOpts.line && !hasShadow && !customShapeName;
+        const textAnchor = isBareText
+          ? anchorTextSafeBox(x, y, w, h, textSafeW, textSafeH, textPayload.align, textPayload.valign, rotation)
+          : { x: textSafeX, y: textSafeY };
         const textOptions = {
           shape: shapeType,
           ...shapeOpts,
-          x: textSafeX,
-          y: textSafeY,
+          x: textAnchor.x,
+          y: textAnchor.y,
           w: textSafeW,
           h: textSafeH,
           rotate: rotation,

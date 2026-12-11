@@ -56,7 +56,18 @@ vendoring — the goal was to bring the *already-validated* version into
 
 ## OSA patches
 
-See `patches/` for the diff(s) applied on top of this exact commit, and
+See `patches/` for the diff(s) applied on top of this exact commit, in order:
+
+- `0001-textbox-safety-margin.patch` — text boxes get a small safety margin.
+- `0002-mirror-flip-images.patch` — a CSS mirror (`scaleX(-1)` / `scaleY(-1)`)
+  on an `<img>`, `<svg>` or `<canvas>` exports as `flipH`/`flipV`, not as a
+  180-degree rotation. Its `dist/` counterpart was applied textually (this
+  copy has no build tooling); see `../../PATCHES.md`.
+- `0003-text-box-anchor-by-alignment.patch` — the text box grown by 0001 keeps
+  the edge its text is aligned to instead of re-centering (a left-aligned
+  headline no longer starts left of its authored x). Same `dist/` note.
+
+See also
 `../../PATCHES.md` (one level up, in `engines/html-dom/`) for the plain-
 language explanation of what each patch does and why.
 

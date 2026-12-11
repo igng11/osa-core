@@ -16,6 +16,8 @@ $ARGUMENTS
   firmas 12, posts/banners/imagen para compartir 16, cristales 18).
 - Si el paquete trae una carpeta `archived/`, es historial: no se usa para
   generar.
+- El contacto de OSA (nombre, cargo, mail, teléfono, web) sale de
+  `design-system/osa-config.yml#contact` salvo que el pedido traiga otro.
 - Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
   faltante va como `[dato]` (texto visible y editable), nunca como
   `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
@@ -77,21 +79,29 @@ en `design-system/osa-revops/tokens.json` y las reglas en los docs del paquete.
 
 `14_Documentos_A4.md` es la norma de contenido, jerarquía y color del documento:
 tipos de página (portada, índice, contenido, divisor, cierre), formatos (guía,
-informe, one-pager, caso de éxito), escala tipográfica, uso de tarjetas,
-titulares en dos tonos, límite de bloques planos por página, header y pie.
-Aplicarla tal como está escrita y citar la regla en la spec en lugar de
+informe, one-pager, propuesta, caso de éxito), escala tipográfica, uso de
+tarjetas, titulares en dos tonos, límite de bloques planos por página, header
+y pie. Aplicarla tal como está escrita y citar la regla en la spec en lugar de
 repetir sus valores.
 
 El documento A4 se entrega **siempre en DOCX** editable, generado con el
 engine oficial (ver `osa-doc-build.md`); nunca PDF ni HTML como entregable. El
 engine resuelve portada (sello, cristal, "Preparado para" al pie, línea del
-eje), header y pie de páginas internas, titular en dos tonos, tarjetas P4,
-proceso P8, cifras P6, contactos con chips, texto en 8 columnas y la marca de
-`[dato]` (contrato en `osa-doc-build.md`). Lo que el DOCX no puede reproducir
-(gráficos G, diagramas D, tablas, índice, divisor, botón CTA) se **omite** y se
-registra como `[OUTPUT LIMITATION: ...]`; nunca se aproxima con una versión
-degradada. La spec debe dejar claro qué elementos de la norma se omiten por
-esa razón.
+eje), header y "n de N" de las páginas internas (contenido, índice, divisor y
+cierre), titular en dos tonos, tarjetas P4 (regla del 60%), proceso P8 (modos
+secuencia y etapa actual), cifras P6, índice, divisor, tabla, pasos, botón CTA,
+contactos con chips (por defecto, `osa-config.yml#contact`), gráficos G1–G5 y
+G7 (G6 es la tabla; G8, la leyenda que ponen G1 y G4), diagramas D1–D6, texto
+en 8 columnas y la marca de `[dato]` (contrato en `osa-doc-build.md`). Lo que
+el DOCX no puede reproducir con calidad (ver la lista de limitaciones del
+contrato) se **omite** y se registra como `[OUTPUT LIMITATION: ...]`; nunca se
+aproxima con una versión degradada. La spec debe dejar claro qué elementos de
+la norma se omiten por esa razón.
+
+**Formato Propuesta** (provisorio en el paquete): portada → contenido
+(diagnóstico, propuesta con P8 y próximos pasos, inversión) → cierre. Índice
+solo si pasa de 6 páginas; divisor solo desde 12. Una cifra sin confirmar no
+lleva bloque P6 (ni M6): el dato va en el texto como `[dato]`.
 
 ## Fidelity Rules
 

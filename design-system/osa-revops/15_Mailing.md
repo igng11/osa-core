@@ -14,7 +14,7 @@ Piezas de 600 px armadas con tablas y estilos en línea, para Gmail, Outlook y A
 
 | Estilo | Valores |
 |---|---|
-| Display de mail | **40 / 46**, Regular, en dos tonos (#1E2B35 + #6A8DA4), cada tono en su línea. Es el titular principal, uno solo por mail. En celular baja a 34 / 40 |
+| Display de mail | **40 / 46**, Regular, en dos tonos (#1E2B35 + #6A8DA4). Es el titular principal, uno solo por mail. En celular baja a 34 / 40 |
 | Titular interno | 32 / 37, Regular. Para los títulos internos del mail |
 | Sección | 24 / 28, Regular, un tono |
 | Título de bloque | 18 / 24 |
@@ -29,14 +29,16 @@ Piezas de 600 px armadas con tablas y estilos en línea, para Gmail, Outlook y A
 1. **Preheader oculto:** una frase que no repita el titular.
 2. **Header (equivalente al P7):** pill de edición a la izquierda (contorno 1 px #1E2B35, label 11) y sello navy PNG mostrado a 48 a la derecha (mínimo del sello: 40). Es el único sello del mail.
 3. **Hero:** titular en dos tonos, bajada en cuerpo y un solo botón por mail.
-   - **Titular:** a todo el ancho y alineado a la izquierda, con cada tono en su línea (un `<div>` por tono).
-   - **Escritorio (600):** debajo del titular van dos columnas. A la izquierda, la bajada y el botón en una línea, en 320 px (mínimo del texto). A 24, a la derecha, el cristal celeste (`uno-celeste-34der-claro`) a 176 px de ancho, centrado en alto con el texto. Dos columnas solo si el texto conserva al menos 320 px.
+   - **Titular:** a todo el ancho y alineado a la izquierda. Si corta línea, cada tono va en su propio `<div>`.
+   - **Escritorio (600):** debajo del titular van dos columnas. A la izquierda, la bajada y el botón en una línea, en 320 px (mínimo del texto). A 24, a la derecha, el cristal celeste suelto (`uno-celeste`, claro) a 176 px de ancho, centrado en alto con el texto. Dos columnas solo si el texto conserva al menos 320 px.
    - **Celular (≤600):** el cristal se oculta (clase `nomob` con `display:none` en la media query) y el hero queda en una columna. El cristal nunca va suelto debajo del botón.
-   - **Imagen del cristal:** se exporta a 2× (352 px), sin superar el archivo original, y se publica como `osa-cristal-uno-celeste-34der-claro-mail.png`.
+   - **Imagen del cristal:** `osa-cristal-uno-celeste-mail-hero.png` (352×470, a 2×), mostrada a 176×235.
    - **Fuente en línea:** cada elemento con texto lleva `font-family:Arial,Helvetica,sans-serif` en su propio estilo. Gmail y Outlook no heredan la fuente del `<td>`: sin esto, el titular sale en Times.
 4. **Bloques:** M4 con chip a la izquierda, M2 en 2 o 3 columnas, M1 con nodos de Ø6, P4a con contorno #B9C4CE y gráficos G2 o G3 hechos con celdas de tabla (sin imágenes).
 5. **Bloque plano #1E2B35:** como máximo uno por mail. Sirve para una cifra destacada (P6, cifra en #A9C6DA) o para el contacto. Si lleva chips, son las versiones blancas.
-6. **Pie:** la línea del eje (#1E2B35 40% · #6A8DA4 30% · #A9C6DA 30%, 4 px), salvo que el mail use pills sobre conector (ver abajo). Después, una sola vez, nombre, ciudad y web, más el link de baja (`{{unsubscribe_link}}`). Sin íconos de redes.
+6. **Pie:** la línea del eje (#1E2B35 40% · #6A8DA4 30% · #A9C6DA 30%, 4 px), salvo que el mail use pills sobre conector (ver abajo). Sin íconos de redes.
+   - **Newsletter y envíos masivos:** una sola vez, nombre, ciudad y web, más el link de baja (`{{unsubscribe_link}}`).
+   - **Mail comercial uno a uno** (seguimiento, invitación personal): sin link de baja ni ciudad. Cierra con la firma de la persona (`12_Firmas_email.md`).
 
 ## Reglas
 
@@ -45,11 +47,11 @@ Piezas de 600 px armadas con tablas y estilos en línea, para Gmail, Outlook y A
 - **Gráficos:** las barras G2 tienen radio solo arriba (16 si la barra mide 96 o más; 6 si no) y la cifra va arriba, nunca dentro. En progresión, #A9C6DA → #6A8DA4 → #1E2B35; en destacado, la serie va en #A9C6DA y la clave en #1E2B35.
 - **Prohibido:** fotos, banners hechos como una sola imagen, el mail entero como imagen, degradados, sombras, bold, cursiva y emoji.
 
-## Pills sobre conector en mail (25/11/2026)
+## Pills sobre conector en mail
 
 Muestra: `exports/mail-seguimiento-envio.html` y `-preview.html`, con el contenido del post "¿Dónde se pierde el seguimiento?". Las capturas de escritorio y de celular están en el grupo Muestras.
 
-- **Conector en mail = 3 tramos sólidos:** el degradé no es confiable en clientes de correo. Se reemplaza por una línea de 3 px hecha con tres celdas de color sólido: #A9C6DA, #6A8DA4 y #1E2B35, un tercio cada una.
+- **Conector en mail = 3 tramos sólidos:** el degradado no es confiable en clientes de correo. Se reemplaza por una línea de 3 px hecha con tres celdas de color sólido: #A9C6DA, #6A8DA4 y #1E2B35, un tercio cada una.
 - **Pills como timeline** (como la slide de proceso): van en una fila de tres celdas de un tercio, cada pill alineada a la izquierda de su tercio y arrancando justo sobre el inicio de su tramo de línea. Ninguna va centrada ni alineada a la derecha.
   - **Forma:** borde 1 px #1E2B35, radio 999 (en Outlook quedan rectas; se acepta), Arial 15/18 #1E2B35 y padding 8×14.
   - **Línea:** va 12 debajo de las pills, a todo el ancho útil.
@@ -59,13 +61,14 @@ Muestra: `exports/mail-seguimiento-envio.html` y `-preview.html`, con el conteni
 - **Cierre en dos columnas, sin imagen a lo ancho:**
   - **Izquierda (≈60%):** la frase, el párrafo y el botón, en 320, el mínimo del texto.
   - **Derecha (≈40%):** el cristal en su columna, a 24 del texto, saliendo por el borde derecho del bloque (esa celda no lleva padding derecho).
-  - **Imagen:** recortada a su contenido, sin blanco extra, con alto chico (200) para que bloqueada no deje una caja grande. Va a 2× sin ampliar el archivo (`osa-cristal-uno-celeste-mail-derecha.png`, 134×200 en pantalla) y con alt vacío, porque es decorativa.
+  - **Imagen:** recortada a su contenido, sin blanco extra, con alto chico (200) para que bloqueada no deje una caja grande. Va a 2× sin ampliar el archivo (`osa-cristal-uno-celeste-mail-derecha.png`, 233×399, mostrada a 117×200) y con alt vacío, porque es decorativa.
   - **Celular:** el cristal se oculta (`nomob`) y el texto queda a todo el ancho. No va debajo del botón, porque el cristal nunca queda suelto (regla del hero).
 - **Sin palabras sueltas:** la última línea de la frase lleva al menos 3 palabras, en escritorio y en celular. Se aseguran uniendo las últimas palabras con `&nbsp;` ("revisar&nbsp;y&nbsp;mejorar.") y se verifica en los dos anchos.
 - **Link de baja** con `white-space:nowrap`, para que "Darte de baja" nunca se corte.
 - **Alt del sello:** `alt="OSA"`, en 11 px, para que con las imágenes bloqueadas entre en una línea dentro de los 48 px.
 - **Frase de cierre:** en 24/30 #1E2B35 (el H3 del mail), seguida del párrafo de CTA en cuerpo #3E5262 y del botón.
-- **Pie sin línea del eje** cuando el mail usa pills sobre conector, porque la repetiría. Lleva web y mail una sola vez, más el link de baja.
+- **Pie sin línea del eje** cuando el mail usa pills sobre conector, porque la repetiría. El resto del pie sigue la regla 6 de Estructura.
+- **Máximo 3 pills:** con 4 o más etapas no entran en 520 px. Ahí va una lista M1 con nodos de Ø6 y el número de etapa en label.
 - **Margen lateral:** 40 (24 en celular), como en la base. Todo el contenido arranca en ese borde.
 
 
@@ -83,16 +86,13 @@ La lista de archivos para publicar está en `17_Publicacion_email.md`.
 |---|---|
 | Newsletter | Hero + 2 a 4 bloques + un bloque navy opcional + pie |
 | Invitación o anuncio | Hero + datos del evento con chips de calendario y duración + botón |
-| Seguimiento comercial | Texto corrido + una cifra P6 + botón |
+| Seguimiento comercial | Texto corrido + una cifra P6 (solo si está confirmada; si no, se omite el bloque) + botón |
 
 Muestra: `components/Newsletter`. Las dos salidas están en `exports/`.
 
-## Base v3 (25/11/2026)
+## Tarjetas en mail
 
-- **Paleta v3:** texto #1E2B35, texto secundario #3E5262, segundo tono del titular #6A8DA4 y botón #1E2B35.
-- **Tarjetas:**
-  - **Listas paralelas:** todas #FFFFFF con borde sobre #F3F5F9. Como máximo una #1E2B35, si es la destacada (decisión 48).
-  - **Secuencias:** #FFFFFF con borde → #D9DFE6 → #A9C6DA → #1E2B35. Una sola por mail.
-  - **Número:** en label 11, arriba a la izquierda.
+- **Listas paralelas:** todas #FFFFFF con borde sobre #F3F5F9. Como máximo una #1E2B35, si es la destacada.
+- **Secuencias:** #FFFFFF con borde → #D9DFE6 → #A9C6DA → #1E2B35. Una sola por mail.
+- **Número:** en label 11, arriba a la izquierda.
 - **Titulares:** en Arial Regular, con letter-spacing negativo (Outlook lo ignora; se acepta).
-- **Chips e imagen del cristal:** siguen con la paleta anterior (pendiente, decisión 35 y "Pendientes" de `01_Sistema.md`).

@@ -12,12 +12,14 @@ from docx.shared import Emu, Pt
 
 from engine import (
     apply_document_geometry,
+    box_width_px,
     overflowing_word,
     embed_fonts,
     get_asset_path,
     get_colors,
     get_gradient_stops,
     get_token_px,
+    get_token_shares,
     get_typography,
     load_osa_config,
     load_type_styles,
@@ -25,9 +27,11 @@ from engine import (
     text_width_px,
     wrap_lines,
 )
+from a4_pieces import A4PiecesMixin
 from components import (
     Canvas,
     ShapeIds,
+    PENDING_DATA,
     TextSpan,
     add_logo,
     add_reserved_block,
@@ -45,38 +49,42 @@ from components import (
 # ---------------------------------------------------------------------------
 # Composición A4 (14_Documentos_A4.md). Medidas en px a 96 dpi.
 # Lo que el paquete publica como token (márgenes, gutter, padding, radios,
-# sellos, degradado) se lee de tokens.json; acá quedan solo las medidas de
-# composición que el paquete escribe en prosa.
+# sellos, titular, pill, chip, P8, texto corrido, línea del eje, degradado)
+# se lee de tokens.json; acá quedan solo las medidas de composición que el
+# paquete escribe en prosa (sin token).
 # ---------------------------------------------------------------------------
 
-CONTENT_TOP_PX = 120          # "El titular empieza en y=120".
-TITLE_GAP_PX = 32             # "El contenido corre desde 120, a 32 del titular".
 COVER_TITLE_GAP_PX = 32       # Portada: "32 debajo [del sello], el título".
-TEXT_COLUMNS = 8              # "Texto corrido en 8 columnas".
-PILL_HEIGHT_PX = 24           # Pill de sección / de etapa: alto 24.
-PILL_PADDING_X_PX = 12
 PILL_TOP_PX = 64              # "Pill de sección en (56, 64)".
 PAGE_NUMBER_CENTER_FROM_BOTTOM_PX = 28   # "n de N" con el centro en y=1095.
-EJE_LINE_HEIGHT_PX = 4        # Línea del eje: alto 4 (8 × 0,5).
-EJE_LINE_SHARES = (("block", 0.40), ("title_second_tone", 0.30), ("data", 0.30))
+# Línea del eje: tres planos en este orden (01_Sistema.md, señas de identidad
+# 7); el reparto sale de la nota del token linea-eje-alto-*.
+EJE_LINE_ROLES = ("block", "title_second_tone", "data")
 CRYSTAL_AIR_PX = 32           # Cristal: al menos 32 de aire con el texto (A4).
-CLOSING_CRYSTAL_AIR_PX = 64   # Cierre: al menos 64 de aire con titular y texto.
-CHIP_PX = 32                  # Chips Ø32 a Ø56 en A4.
+CLOSING_CRYSTAL_AIR_PX = 64   # Cierre y divisor: al menos 64 de aire con el texto.
 CONTACT_ROW_PX = 40
-SERIES_FIGURE_PX = 48         # Cifra: "Serie 48" cuando la de 80 no entra.
-PROCESS_PADDING_PX = 16       # P8 en A4: padding de 16.
 BLOCK_GAP_PX = 32             # Separación antes de un módulo.
 AFTER_MODULE_GAP_PX = 48      # Separación después de un módulo.
 PARAGRAPH_GAP_PX = 14         # "con 14 entre párrafos".
 SUBTITLE_BEFORE_PX = 48
 SUBTITLE_AFTER_PX = 16
 CARD_ROW_GAP_PX = 12
+DIVIDER_TITLE_GAP_PX = 32     # Divisor: "a 32, el nombre de la sección en H1".
+DIVIDER_MIN_PAGES = 12        # "Divisor: solo en documentos de 12 páginas o más".
+PROPOSAL_INDEX_MIN_PAGES = 7  # Propuesta: "Índice solo si pasa de 6 páginas".
+# Una palabra larga puede entrar en el padding de su tarjeta hasta esta
+# fracción (la muestra del informe: "Implementación" a 18 en P8 de 4
+# columnas, padding 16, ocupa ≈3 px del padding). Más que eso: 2×2.
+WORD_PADDING_SHARE = 0.5
+# Regla del 60% (P4): título + texto ≤ 60% del alto de la tarjeta.
+CARD_TEXT_SHARE = 0.6
 
-PAGE_KINDS = {"free", "cover", "content", "closing"}
+PAGE_KINDS = {"free", "cover", "content", "divider", "closing"}
+INTERNAL_KINDS = {"content", "divider", "closing"}
 TITLE_STYLES = {"display", "h1", "h2", "h3"}
 
 
-class OsaPlanBuilder:
+class OsaPlanBuilder(A4PiecesMixin):
     def __init__(
         self,
         project_root: Path,
@@ -137,6 +145,49 @@ class OsaPlanBuilder:
 
     def token_px(self, group: str, name: str) -> float:
         return get_token_px(self.config, group, name)
+
+    # Medidas A4 publicadas como token (tokens.json#spacing).
+    @property
+    def content_top(self) -> float:
+        return self.token_px("spacing", "a4-titular-desde")
+
+    @property
+    def title_gap(self) -> float:
+        return self.token_px("spacing", "a4-titular-a-contenido")
+
+    @property
+    def pill_h(self) -> float:
+        return self.token_px("spacing", "a4-pill-alto")
+
+    @property
+    def pill_pad(self) -> float:
+        return self.token_px("spacing", "a4-pill-padding")
+
+    @property
+    def chip_px(self) -> float:
+        return self.token_px("spacing", "a4-chip")
+
+    @property
+    def process_pad(self) -> float:
+        return self.token_px("spacing", "a4-p8-padding")
+
+    @property
+    def running_text_w(self) -> float:
+        return self.token_px("spacing", "a4-texto-corrido")
+
+    @property
+    def eje_line_h(self) -> float:
+        return self.token_px("spacing", "linea-eje-alto-a4")
+
+    def note(self, message: str) -> None:
+        if message not in self.warnings:
+            self.warnings.append(message)
+
+    def count_navy(self, what: str) -> None:
+        """Navy con contenido: como máximo uno por página (01_Sistema.md)."""
+        self.navy_on_page += 1
+        if self.navy_on_page > 1:
+            self.note(f"página {self.page_number}: más de un elemento navy ({what})")
 
     def style(self, key: str):
         if key not in self.styles:
@@ -283,7 +334,7 @@ class OsaPlanBuilder:
         spacing.set(qn("w:lineRule"), "exact")
 
     def pill_width(self, text: str) -> float:
-        return text_width_px(text, self.style("label")) + 2 * PILL_PADDING_X_PX
+        return text_width_px(text, self.style("label")) + 2 * self.pill_pad
 
     def draw_pill(self, canvas: Canvas, x: float, y: float, text: str, *, filled: bool = False):
         label = self.style("label")
@@ -297,8 +348,8 @@ class OsaPlanBuilder:
             align="center",
         )
         canvas.shape(
-            x, y, width, PILL_HEIGHT_PX,
-            fill=fill, stroke=navy, stroke_px=1, radius_px=PILL_HEIGHT_PX / 2,
+            x, y, width, self.pill_h,
+            fill=fill, stroke=navy, stroke_px=1, radius_px=self.pill_h / 2,
             paragraphs=[para], v_anchor="ctr", name="OSA pill",
         )
         return width
@@ -316,7 +367,7 @@ class OsaPlanBuilder:
             g["page_w"] - g["right"] - sello, top, sello, sello, name="OSA sello",
         )
         if label:
-            pill_y = top + (sello - PILL_HEIGHT_PX) / 2
+            pill_y = top + (sello - self.pill_h) / 2
             self.draw_pill(canvas, g["left"], pill_y, label)
         append_canvas_to_paragraph(header_p, canvas)
 
@@ -359,11 +410,15 @@ class OsaPlanBuilder:
     def add_eje_line(self, canvas: Canvas):
         g = self.geo
         x = 0.0
-        y = g["page_h"] - EJE_LINE_HEIGHT_PX
-        for role, share in EJE_LINE_SHARES:
+        height = self.eje_line_h
+        y = g["page_h"] - height
+        shares = get_token_shares(self.config, "spacing", "linea-eje-alto-a4")
+        if len(shares) != len(EJE_LINE_ROLES):
+            raise ValueError("linea-eje-alto-a4 must publish three shares (NN/NN/NN)")
+        for role, share in zip(EJE_LINE_ROLES, shares):
             width = g["page_w"] * share
             canvas.shape(
-                x, y, width + 0.5, EJE_LINE_HEIGHT_PX,
+                x, y, width + 0.5, height,
                 fill=self.resolve_color(role), name="OSA línea del eje",
             )
             x += width
@@ -423,7 +478,7 @@ class OsaPlanBuilder:
         if width == "full":
             return self.geo["content_w"]
         if width == "text":
-            return self.span(TEXT_COLUMNS)
+            return self.running_text_w
         if isinstance(width, (int, float)):
             return self.span(float(width))
         raise ValueError(f"Unsupported width: {width} (text | full | 1-12 columns)")
@@ -491,10 +546,11 @@ class OsaPlanBuilder:
         color = self.resolve_color(block.get("color", "body"))
         gap = self.take_gap(block.get("space_before", 0))
         default_width = "full" if self.kind == "free" else "text"
+        width_px = self.text_width(block, default_width)
         _, height = self.add_text_paragraph(
-            block["text"], style=style, color=color, before=gap,
-            width_px=self.text_width(block, default_width),
+            block["text"], style=style, color=color, before=gap, width_px=width_px,
         )
+        self.text_right = max(self.text_right, width_px)
         self.finish_block(height, block.get("space_after", PARAGRAPH_GAP_PX))
 
     def block_logo(self, block: dict[str, Any]):
@@ -539,25 +595,49 @@ class OsaPlanBuilder:
 
     def block_title(self, block: dict[str, Any]):
         """Two-tone headline: each tone in its own paragraph, no gap."""
-        default = "display" if self.kind in {"cover", "closing"} else "h1"
+        # Portada: Display. Contenido y cierre: H1 48 (el cierre es una
+        # página interna, 14_Documentos_A4.md).
+        default = "display" if self.kind == "cover" else "h1"
         style_key = block.get("style", default)
         if style_key not in TITLE_STYLES:
             raise ValueError(f"title.style must be one of {sorted(TITLE_STYLES)}")
         style = self.style(style_key)
         width = self.text_width(block, "full")
         gap = self.take_gap(block.get("space_before", 0))
-        tones = [(block["text"], "title")]
-        if block.get("second_tone"):
-            tones.append((block["second_tone"], "title_second_tone"))
-        total = 0.0
-        for i, (text, role) in enumerate(tones):
-            _, h = self.add_text_paragraph(
-                text, style=style, color=self.resolve_color(role),
-                before=gap if i == 0 else 0, width_px=width,
-                keep_next=True,
-            )
-            total += h
-        self.finish_block(total, block.get("space_after", TITLE_GAP_PX))
+        first, second = str(block["text"]), block.get("second_tone")
+        title_color = self.resolve_color("title")
+        second_color = self.resolve_color("title_second_tone")
+        if second and style.size_px < self.style("h3").size_px:
+            raise ValueError("title.second_tone: el segundo tono va solo a 24 px o más")
+        # "Si el titular entra en una línea, los dos tonos van juntos. Si corta
+        # línea, corta en el cambio de tono" (04_Tipografia.md).
+        if second and len(wrap_lines(f"{first} {second}", style, width)) == 1:
+            pending = self.pending_fill(self.page_background)
+            spans = rich_spans(first + " ", style=style, color=title_color, pending_fill=pending)
+            spans += rich_spans(str(second), style=style, color=second_color, pending_fill=pending)
+            xml = paragraph_xml(spans, line_px=style.line_px, before_px=gap,
+                                right_indent_px=max(0.0, self.geo["content_w"] - width),
+                                keep_next=True)
+            self.page_paragraphs.append(append_paragraph_xml(self.doc, xml))
+            total = gap + style.line_px
+        else:
+            tones = [(first, title_color)]
+            if second:
+                tones.append((str(second), second_color))
+            total = 0.0
+            for i, (text, color) in enumerate(tones):
+                if text_width_px(text, style) - style.tracking_px > width:
+                    self.note(
+                        f"página {self.page_number}: el tono '{text}' corta línea en "
+                        f"{style.token}; acortalo o bajá un nivel (04_Tipografia.md)"
+                    )
+                _, h = self.add_text_paragraph(
+                    text, style=style, color=color,
+                    before=gap if i == 0 else 0, width_px=width,
+                    keep_next=True,
+                )
+                total += h
+        self.finish_block(total, block.get("space_after", self.title_gap))
         self.title_bottom = self.y
 
     def _sequence_fills(self, count: int) -> list[str]:
@@ -581,12 +661,16 @@ class OsaPlanBuilder:
         return {"number": "title", "title": "title", "body": "secondary", "divider": "title"}
 
     @staticmethod
-    def _require_whole_words(kind: str, items, style, inner: float, columns: int) -> None:
+    def _require_whole_words(kind: str, items, style, inner: float, columns: int,
+                             pad: float = 0.0) -> None:
         """Una palabra que no entra entera en la columna no se resuelve
-        comiendo el padding ni achicando la tipografía: la fila pasa a 2×2
-        (P4 en 06_Primitivos.md). Se rechaza el plan con esa indicación."""
+        achicando la tipografía: la fila pasa a 2×2 (P4 en 06_Primitivos.md,
+        P8 en 14_Documentos_A4.md). La palabra se mide exacta y puede tomar
+        hasta WORD_PADDING_SHARE del padding (como en la muestra del informe);
+        si necesita más, se rechaza el plan con esa indicación."""
         for item in items:
-            word = overflowing_word(item.get("title", ""), style, inner)
+            word = overflowing_word(item.get("title", ""), style, inner,
+                                    pad * WORD_PADDING_SHARE)
             if word:
                 hint = ("usá columns: 2 (2×2)" if columns > 2
                         else "acortá el título")
@@ -614,7 +698,7 @@ class OsaPlanBuilder:
         radius = self.token_px("radius", "a4-bloque")
         inner = col_w - 2 * pad
         tt, body, num = self.style("titulo_tarjeta"), self.style("cuerpo"), self.style("numero")
-        self._require_whole_words("cards", items, tt, inner, columns)
+        self._require_whole_words("cards", items, tt, inner, columns, pad)
 
         if variant == "sequence":
             fills = self._sequence_fills(len(items))
@@ -636,10 +720,11 @@ class OsaPlanBuilder:
         content_h = title_h + title_gap + body_h
         number_h = num.line_px + 24 if numbered else 0
         card_h = 2 * pad + number_h + content_h
-        if numbered:
-            # Regla del 60%: título + texto no superan el 60% del alto.
-            card_h = max(card_h, content_h / 0.6)
-        card_h = round(card_h)
+        # Regla del 60% (06_Primitivos.md P4): en toda tarjeta P4, con número,
+        # con ícono o sin ninguno, título + texto ≤ 60% del alto. La tarjeta
+        # crece (texto anclado abajo); nunca se achica la letra ni el padding.
+        card_h = max(card_h, content_h / CARD_TEXT_SHARE)
+        card_h = round(card_h + 0.4999)
 
         rows = (len(items) + columns - 1) // columns
         gap = self.take_gap(block.get("space_before", BLOCK_GAP_PX))
@@ -660,8 +745,10 @@ class OsaPlanBuilder:
                 canvas.text(x + pad, y + pad, inner, num.line_px + 2, [paragraph_xml(
                     [TextSpan(number, style=num, color=self.resolve_color(roles["number"]))],
                     line_px=num.line_px)])
+            if fill_role == "block":
+                self.count_navy("tarjeta destacada o destino de la secuencia")
             ty = y + card_h - pad - content_h
-            canvas.text(x + pad, ty, inner, title_h + 2, [paragraph_xml(
+            canvas.text(x + pad, ty, box_width_px(item["title"], tt, inner), title_h + 2, [paragraph_xml(
                 rich_spans(item["title"], style=tt, color=self.resolve_color(roles["title"]),
                            pending_fill=pending), line_px=tt.line_px)])
             if item.get("body"):
@@ -675,11 +762,23 @@ class OsaPlanBuilder:
 
     def block_process(self, block: dict[str, Any]):
         """P8 · proceso: pills de 24 sobre una línea de 2 px y una tarjeta
-        por etapa con número, título, divisor, texto y pie "Entregable"."""
+        por etapa con número, título, divisor, texto y pie "Entregable".
+
+        Modos (06_Primitivos.md P8): ``sequence`` (default) sigue la
+        progresión P2, con borde 1 px línea solo en la blanca; ``current``
+        lleva todas las tarjetas blancas con borde navy y la etapa actual
+        (pill y tarjeta) rellena en navy."""
         items = block.get("items") or []
         if not 2 <= len(items) <= 4:
             raise ValueError("process.items must have between 2 and 4 stages")
         current = block.get("current")
+        mode = block.get("mode", "current" if current is not None else "sequence")
+        if mode not in {"sequence", "current"}:
+            raise ValueError("process.mode must be sequence or current")
+        if mode == "current" and not (isinstance(current, int) and 0 <= current < len(items)):
+            raise ValueError("process.mode current needs current: index of the stage (0-based)")
+        if mode == "sequence" and current is not None:
+            raise ValueError("process: current only applies to mode current")
         g = self.geo
         gutter = g["gutter"]
         width = g["content_w"]
@@ -688,13 +787,14 @@ class OsaPlanBuilder:
         if columns not in {n, 2}:
             raise ValueError("process.columns must be the number of stages or 2 (2×2)")
         col_w = (width - (columns - 1) * gutter) / columns
-        pad = PROCESS_PADDING_PX
+        pad = self.process_pad
         radius = self.token_px("radius", "a4-bloque")
         inner = col_w - 2 * pad
         tt, body, num = self.style("titulo_tarjeta"), self.style("cuerpo"), self.style("numero")
         label, value = self.style("label"), self.style("dato")
-        self._require_whole_words("process", items, tt, inner, columns)
+        self._require_whole_words("process", items, tt, inner, columns, pad)
         deliverable_label = block.get("deliverable_label", "Entregable")
+        pill_h = self.pill_h
 
         title_h = max(len(wrap_lines(i["title"], tt, inner)) for i in items) * tt.line_px
         body_h = max(len(wrap_lines(i.get("body", ""), body, inner)) for i in items) * body.line_px
@@ -706,7 +806,7 @@ class OsaPlanBuilder:
         y_body = y_div + 1 + 12
         y_foot = y_body + body_h + 16
         card_h = y_foot + ((label.line_px + 4 + value_h) if has_footer else -16) + pad
-        card_h = round(card_h)
+        card_h = round(card_h + 0.4999)
 
         gap = self.take_gap(block.get("space_before", BLOCK_GAP_PX))
         canvas = Canvas(self.ids)
@@ -714,25 +814,32 @@ class OsaPlanBuilder:
         # Entre filas de un 2×2: el aire de bloque (32), para que la pill de
         # la fila siguiente no quede pegada a las tarjetas de arriba.
         row_gap = 32
-        row_h = PILL_HEIGHT_PX + 16 + card_h
+        row_h = pill_h + 16 + card_h
         stops = [c for c in get_gradient_stops(self.config, "degradado-linea-proceso")]
         for row in range(rows):
             # En 2×2 cada fila lleva su tramo de línea; la secuencia se lee
             # por filas, como el texto.
-            canvas.shape(0, gap + row * (row_h + row_gap) + PILL_HEIGHT_PX / 2 - 1,
+            canvas.shape(0, gap + row * (row_h + row_gap) + pill_h / 2 - 1,
                          width, 2, gradient=stops, name="OSA línea de proceso")
-        fills = self._sequence_fills(n)
+        if mode == "sequence":
+            fills = self._sequence_fills(n)
+            strokes = ["line" if f == "page" else None for f in fills]
+        else:
+            fills = ["block" if i == current else "page" for i in range(n)]
+            strokes = ["title" for _ in range(n)]
         for index, item in enumerate(items):
             row, col = divmod(index, columns)
             row_top = gap + row * (row_h + row_gap)
             x = col * (col_w + gutter)
-            cards_top = row_top + PILL_HEIGHT_PX + 16
+            cards_top = row_top + pill_h + 16
             self.draw_pill(canvas, x, row_top, item.get("stage", item["title"]),
-                           filled=(current == index))
+                           filled=(mode == "current" and current == index))
             fill_role = fills[index]
+            if fill_role == "block":
+                self.count_navy("etapa de proceso")
             fill = self.resolve_color(fill_role)
             roles = self._surface_text(fill_role)
-            stroke = self.resolve_color("line") if fill_role == "page" else None
+            stroke = self.resolve_color(strokes[index]) if strokes[index] and fill_role != "block" else None
             y = cards_top
             canvas.shape(x, y, col_w, card_h, fill=fill, stroke=stroke, radius_px=radius,
                          name="OSA etapa")
@@ -741,7 +848,8 @@ class OsaPlanBuilder:
             canvas.text(x + pad, y + pad, inner, num.line_px + 2, [paragraph_xml(
                 [TextSpan(number, style=num, color=self.resolve_color(roles["number"]))],
                 line_px=num.line_px)])
-            canvas.text(x + pad, y + y_title, inner, title_h + 2, [paragraph_xml(
+            canvas.text(x + pad, y + y_title, box_width_px(item["title"], tt, inner),
+                        title_h + 2, [paragraph_xml(
                 rich_spans(item["title"], style=tt, color=self.resolve_color(roles["title"]),
                            pending_fill=pending), line_px=tt.line_px)])
             canvas.shape(x + pad, y + y_div, inner, 1,
@@ -774,6 +882,18 @@ class OsaPlanBuilder:
             raise ValueError("figures.items must have between 1 and 4 figures")
         if sum(bool(i.get("highlight")) for i in items) > 1:
             raise ValueError("figures: at most one highlighted figure")
+        # "Cifra P6 sin confirmar: se omite el bloque entero (cifra y bloque
+        # navy). No va [dato] a tamaño cifra" (14_Documentos_A4.md).
+        confirmed = [i for i in items if PENDING_DATA not in str(i.get("value", PENDING_DATA))
+                     and str(i.get("value", "")).strip()]
+        if len(confirmed) < len(items):
+            self.note(
+                f"página {self.page_number}: {len(items) - len(confirmed)} cifra(s) P6 sin "
+                "confirmar omitida(s) (14_Documentos_A4.md)"
+            )
+        items = confirmed
+        if not items:
+            return
         g = self.geo
         gutter = g["gutter"]
         width = self.text_width(block, "full")
@@ -786,7 +906,7 @@ class OsaPlanBuilder:
         cifra, body = self.style("cifra"), self.style("cuerpo")
         if n > 1 or any(text_width_px(str(i["value"]), cifra) > inner for i in items):
             # Más de una cifra en fila es una serie (cifra 80, serie 48).
-            cifra = cifra.with_size(SERIES_FIGURE_PX)
+            cifra = self.style("cifra_serie")
         desc_h = max(len(wrap_lines(i.get("label", ""), body, inner)) for i in items) * body.line_px
         content_h = cifra.line_px + 16 + desc_h
         box_h = round(content_h + (2 * pad if any_highlight else 0))
@@ -798,6 +918,7 @@ class OsaPlanBuilder:
             highlight = bool(item.get("highlight"))
             offset = pad if any_highlight else 0
             if highlight:
+                self.count_navy("cifra destacada")
                 fill = self.resolve_color("block")
                 canvas.shape(x, gap, col_w, box_h, fill=fill, radius_px=radius,
                              name="OSA cifra destacada")
@@ -819,14 +940,23 @@ class OsaPlanBuilder:
         self.finish_block(gap + box_h, block.get("space_after", AFTER_MODULE_GAP_PX))
 
     def block_contacts(self, block: dict[str, Any]):
-        """Contactos del cierre: hasta 2 en fila, con chips; web una vez."""
-        items = block.get("items") or []
+        """Contactos del cierre: hasta 2 en fila, con chips; web una vez.
+
+        Sin ``items``, el contacto sale de ``osa-config.yml#contact.default``
+        (y el web de ``contact.web``); un campo que falte va como [dato]."""
+        contact_cfg = self.config.get("contact", {}) or {}
+        items = block.get("items")
+        if not items:
+            default = dict(contact_cfg.get("default") or {})
+            items = [{k: default.get(k) or PENDING_DATA for k in ("name", "role", "email", "phone")}]
+        web = block.get("web", contact_cfg.get("web"))
         if len(items) > 2:
             raise ValueError("contacts: at most 2 contacts")
         g = self.geo
         tt, body = self.style("titulo_tarjeta"), self.style("cuerpo")
         col_w = self.span(6)
-        text_x = CHIP_PX + 12
+        chip_px = self.chip_px
+        text_x = chip_px + 12
         gap = self.take_gap(block.get("space_before", BLOCK_GAP_PX))
         canvas = Canvas(self.ids)
         part = self.doc.part
@@ -834,7 +964,7 @@ class OsaPlanBuilder:
 
         def chip_row(x: float, y: float, chip: str, text: str):
             canvas.image(part, get_asset_path(self.config, f"chips.{chip}"),
-                         x, y + (CONTACT_ROW_PX - CHIP_PX) / 2, CHIP_PX, CHIP_PX,
+                         x, y + (CONTACT_ROW_PX - chip_px) / 2, chip_px, chip_px,
                          name="OSA chip")
             canvas.text(x + text_x, y + (CONTACT_ROW_PX - body.line_px) / 2,
                         col_w - text_x, body.line_px + 2, [paragraph_xml(
@@ -863,8 +993,8 @@ class OsaPlanBuilder:
                     chip_row(x, y, chip, item[key])
                     y += CONTACT_ROW_PX
             height = max(height, y - gap)
-        if block.get("web"):
-            chip_row(0, gap + height, "web", block["web"])
+        if web:
+            chip_row(0, gap + height, "web", web)
             height += CONTACT_ROW_PX
         self.reserve(canvas, before=gap, height=max(height, 1))
         self.finish_block(gap + height, block.get("space_after", AFTER_MODULE_GAP_PX))
@@ -896,8 +1026,12 @@ class OsaPlanBuilder:
     # ------------------------------------------------------------------
 
     def place_crystal(self, spec: dict[str, Any] | str):
+        """Cristal de portada, divisor o cierre (14_Documentos_A4.md y
+        18_Cristales.md). Nunca más grande que su archivo (regla 11)."""
         if isinstance(spec, str):
             spec = {"asset": spec}
+        if self.kind not in {"cover", "divider", "closing"}:
+            raise ValueError("crystal: solo en portada, divisor y cierre (18_Cristales.md)")
         ref = spec["asset"]
         if not str(ref).startswith("cristales."):
             raise ValueError("crystal.asset must be a cristales.* asset")
@@ -907,33 +1041,42 @@ class OsaPlanBuilder:
         image = Image.from_file(str(path))
         file_w, file_h = float(image.px_width), float(image.px_height)
         g = self.geo
-        bleed = spec.get("bleed", "left" if self.kind == "cover" else "right")
+        default_bleed = "left" if self.kind == "cover" else "right"
+        bleed = spec.get("bleed", default_bleed)
+        # Parte del ancho que sale por el borde (lado del inicio, regla 9).
+        out = float(spec.get("bleed_share", 0.1 if self.kind == "cover" else 0.2))
 
         if self.kind == "cover":
+            # Centrado en el alto libre entre título y pie, 32 de aire; hasta
+            # ≈2/3 del ancho de la página contando lo que sale por el borde.
             zone_top = self.y + CRYSTAL_AIR_PX
             zone_bottom = self.bottom_group_top - CRYSTAL_AIR_PX
             zone_h = max(1.0, zone_bottom - zone_top)
             scale = min(1.0, zone_h / file_h, (g["page_w"] * 2 / 3) / file_w)
-        else:
+        elif self.kind == "closing":
+            # De 1/3 a 1/2 del alto de la página, saliendo por la derecha, con
+            # 64 de aire con el titular y con el texto.
             zone_top = (self.title_bottom or self.y) + CLOSING_CRYSTAL_AIR_PX
             zone_bottom = g["page_h"] - g["bottom"]
             zone_h = max(1.0, zone_bottom - zone_top)
-            # Regla 4: entre 1/3 y 1/2 de la pieza; en el cierre, al mínimo
-            # (1/3 del alto) para dejar el texto como protagonista.
-            scale = min(1.0, zone_h / file_h, (g["page_h"] / 3) / file_h)
-
+            scale = min(1.0, zone_h / file_h, (g["page_h"] / 2) / file_h)
+            if file_h * scale < g["page_h"] / 3 - 0.5:
+                self.note(f"cristal {ref}: queda por debajo de 1/3 del alto (archivo o zona chicos)")
+        else:  # divider
+            # Rule 4: 1/3 a 1/2 de la pieza en el ancho; se toma 1/2 visible.
+            scale = min(1.0, (g["page_w"] / 2) / ((1 - out) * file_w))
         if "width_px" in spec:
             scale = float(spec["width_px"]) / file_w
         if scale > 1.0:
             # Regla 11: nunca más grande que su archivo.
-            self.warnings.append(f"crystal {ref} capped at its file size")
+            self.note(f"crystal {ref} capped at its file size")
             scale = 1.0
         w, h = file_w * scale, file_h * scale
 
         if bleed == "left":
-            x = -0.1 * w
+            x = -out * w
         elif bleed == "right":
-            x = g["page_w"] - 0.75 * w
+            x = g["page_w"] - (1 - out) * w
             x_min = g["left"] + self.text_right + CLOSING_CRYSTAL_AIR_PX
             if x < x_min:
                 x = x_min
@@ -942,11 +1085,15 @@ class OsaPlanBuilder:
         x = float(spec.get("x_px", x))
         if self.kind == "cover":
             y = zone_top + (zone_h - h) / 2
-        else:
+        elif self.kind == "closing":
             y = zone_top
+        else:
+            y = self.divider_center - h / 2
         y = float(spec.get("y_px", y))
+        default_flip = self.kind == "divider"
         self.page_canvas.image(self.doc.part, path, x, y, w, h,
-                               flip_h=bool(spec.get("flip", False)), name="OSA cristal")
+                               flip_h=bool(spec.get("flip", default_flip)), name="OSA cristal")
+        self.crystal_box = (x, y, w, h)
 
     # ------------------------------------------------------------------
     # Build
@@ -964,8 +1111,8 @@ class OsaPlanBuilder:
         if kind == "cover":
             sello = self.token_px("sello", "sello-a4-portada")
             top = self.token_px("spacing", "a4-margen") + sello + COVER_TITLE_GAP_PX
-        elif kind in {"content", "closing"}:
-            top = CONTENT_TOP_PX
+        elif kind in INTERNAL_KINDS:
+            top = self.content_top
         else:
             top = self.geo["top"]
         if kind != "free":
@@ -974,6 +1121,12 @@ class OsaPlanBuilder:
             self.geo = self.page_geometry(section)
 
         self.y = self.geo["top"]
+        self.page_number = index + 1
+        self.navy_on_page = 0
+        self.crystal_box = None
+        self.crystal_planned = bool(page.get("crystal"))
+        self.divider_center = None
+        self.last_block = False
         self.first_on_page = True
         self.pending_after = 0.0
         self.page_paragraphs = []
@@ -987,28 +1140,41 @@ class OsaPlanBuilder:
             margin = self.token_px("spacing", "a4-margen")
             self.page_canvas.image(self.doc.part, self._sello_path(), self.geo["left"],
                                    margin, sello, sello, name="OSA sello")
-        if kind in {"content", "closing"}:
+        # Páginas internas (contenido, índice, divisor y cierre): header y
+        # "n de N". Solo la portada (y el one-pager) van sin número.
+        if kind in INTERNAL_KINDS:
             self.add_internal_header(section, page.get("section"))
-        else:
-            self._tight_paragraph(section.header.paragraphs[0]._p)
-        if kind == "content":
             self.add_page_number(section, index + 1, total)
         else:
+            self._tight_paragraph(section.header.paragraphs[0]._p)
             self._tight_paragraph(section.footer.paragraphs[0]._p)
 
+        if kind == "divider":
+            self.build_divider(page)
         blocks = page.get("blocks", []) or []
+        if kind == "divider" and blocks:
+            raise ValueError("divider pages take number and title, not blocks")
         deferred = [b for b in blocks if isinstance(b, dict) and b.get("type") == "prepared_for"]
-        for block in blocks:
-            if block in deferred:
-                continue
+        flow = [b for b in blocks if b not in deferred]
+        for position, block in enumerate(flow):
+            self.last_block = position == len(flow) - 1
             self.add_block(block)
+        self.last_block = False
         for block in deferred:
             self.add_block(block)
         if kind == "closing" and self.text_right == 0.0:
             self.text_right = self.span(6)
 
+        if kind != "free" and self.y > self.geo["page_h"] - self.geo["bottom"] + 0.5:
+            self.note(
+                f"página {index + 1}: el contenido pasa el margen inferior "
+                f"({self.y:.0f} > {self.geo['page_h'] - self.geo['bottom']:.0f} px); "
+                "Word lo llevaría a otra página"
+            )
         if page.get("crystal"):
             self.place_crystal(page["crystal"])
+        elif kind == "cover":
+            self.note("portada sin cristal: todas las portadas A4 llevan cristal (14_Documentos_A4.md)")
         if kind in {"cover", "closing"} and page.get("eje_line", True):
             self.add_eje_line(self.page_canvas)
 
@@ -1040,6 +1206,7 @@ class OsaPlanBuilder:
 
         set_document_defaults(self.doc, self.config, self.style("cuerpo"))
 
+        self.check_document_rules(pages)
         for index, page in enumerate(pages):
             self.build_page(index, page, len(pages))
 

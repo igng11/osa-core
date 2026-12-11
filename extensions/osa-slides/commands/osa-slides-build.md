@@ -16,6 +16,8 @@ $ARGUMENTS
   firmas 12, posts/banners/imagen para compartir 16, cristales 18).
 - Si el paquete trae una carpeta `archived/`, es historial: no se usa para
   generar.
+- El contacto de OSA (nombre, cargo, mail, teléfono, web) sale de
+  `design-system/osa-config.yml#contact` salvo que el pedido traiga otro.
 - Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
   faltante va como `[dato]` (texto visible y editable), nunca como
   `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
@@ -77,7 +79,11 @@ nunca asumir valores de una corrida anterior):
   `18_Cristales.md`, y `02_Logo.md`, `03_Color.md`, `04_Tipografia.md`;
 - las piezas de referencia `design-system/osa-revops/components/Slide*/`;
 - `design-system/slides/SLIDES-GUIDE.md` (mecanismo de autoría para
-  `html-dom` y limitaciones del conversor).
+  `html-dom` y limitaciones del conversor);
+- el catálogo de patrones `design-system/slides/patrones/`
+  (`patrones.css` y `patrones.html`): tipos de slide del paquete ya
+  resueltos y probados contra el conversor (ver "Catálogo de patrones" en
+  `SLIDES-GUIDE.md`).
 
 La especificación de la presentación define QUÉ construir.
 El paquete OSA RevOps define CÓMO debe verse y qué assets pueden utilizarse.
@@ -95,7 +101,10 @@ Context" arriba. Fuera de eso:
   smoke tests (`docs/osa-slides/*-fixture/`, `tests/fixtures/`, o
   cualquier HTML/PPTX generado por una corrida de test) como fuente de
   composición para una presentación nueva.
-- La única excepción es que el usuario pida explícitamente reutilizar o
+- El catálogo `design-system/slides/patrones/` no es un deck previo: es
+  parte del Required Context y se consulta siempre (estructura, no
+  contenido).
+- La única otra excepción es que el usuario pida explícitamente reutilizar o
   partir de una presentación anterior concreta — en ese caso sí, y solo
   con esa fuente nombrada, nunca eligiéndola por su cuenta.
 
@@ -138,6 +147,13 @@ Para cada slide de `presentation-spec.md`, crear una sección
   cristales en `18_Cristales.md`. Las piezas `components/Slide*/` son
   referencia de cómo el paquete resuelve cada tipo de slide; se leen, no se
   copian a ciegas.
+- **Consultar el catálogo al elegir la composición.** Si la slide es de un
+  tipo que `design-system/slides/patrones/patrones.html` ya resuelve (divisor
+  con posición, R1, M4, M5, M6, M7, M8, M10, G2, entre otros), enlazar
+  `patrones.css` después de `tokens.css` y partir de esa estructura,
+  adaptándola al contenido de la spec. Lo marcado `PROVISORIO` en el
+  catálogo se usa solo si la slide lo necesita, y se informa en el
+  Completion Report como decisión pendiente del paquete.
 - **Valores solo desde `osa-revops/tokens.css`**: color, tipografía, radios
   y espaciados por variable CSS del paquete — nunca un hex o tamaño literal
   que ya tenga token. Si un valor necesario no está en los tokens ni en los

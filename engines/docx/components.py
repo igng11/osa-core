@@ -727,23 +727,34 @@ def _gradient_xml(stops: list[str]) -> str:
     return f'<a:gradFill rotWithShape="1"><a:gsLst>{gs}</a:gsLst><a:lin ang="0" scaled="1"/></a:gradFill>'
 
 
-def _line_xml(stroke: str | None, stroke_px: float) -> str:
+def _line_xml(stroke: str | None, stroke_px: float, dash_px: float | None = None,
+              alpha: float | None = None) -> str:
     if stroke is None:
         return "<a:ln><a:noFill/></a:ln>"
+    dash = ""
+    if dash_px:
+        # Punteado d/d en px, expresado en milésimas de % del grosor (custDash).
+        ratio = round(float(dash_px) / max(float(stroke_px), 0.1) * 100000)
+        dash = f'<a:custDash><a:ds d="{ratio}" sp="{ratio}"/></a:custDash>'
+    alpha_xml = f'<a:alpha val="{round(alpha * 100000)}"/>' if alpha is not None else ""
     return (
-        f'<a:ln w="{px_to_emu(stroke_px)}"><a:solidFill><a:srgbClr val="{_hex(stroke)}"/>'
-        f"</a:solidFill></a:ln>"
+        f'<a:ln w="{px_to_emu(stroke_px)}" cap="flat"><a:solidFill><a:srgbClr val="{_hex(stroke)}">'
+        f"{alpha_xml}</a:srgbClr></a:solidFill>{dash}<a:miter lim=\"800000\"/></a:ln>"
     )
 
 
-def _geometry_xml(w_px: float, h_px: float, radius_px: float) -> str:
+def _geometry_xml(w_px: float, h_px: float, radius_px: float, geom: str | None = None,
+                  adj: dict[str, int] | None = None) -> str:
+    if geom:
+        gds = "".join(f'<a:gd name="{k}" fmla="val {int(v)}"/>' for k, v in (adj or {}).items())
+        return f'<a:prstGeom prst="{geom}"><a:avLst>{gds}</a:avLst></a:prstGeom>'
     if radius_px <= 0:
         return '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
     short = max(1e-6, min(w_px, h_px))
-    adj = min(50000, round(radius_px / short * 100000))
+    adj_val = min(50000, round(radius_px / short * 100000))
     return (
         '<a:prstGeom prst="roundRect"><a:avLst>'
-        f'<a:gd name="adj" fmla="val {adj}"/></a:avLst></a:prstGeom>'
+        f'<a:gd name="adj" fmla="val {adj_val}"/></a:avLst></a:prstGeom>'
     )
 
 
@@ -786,18 +797,24 @@ class Canvas:
         insets_px: tuple[float, float, float, float] = (0, 0, 0, 0),
         v_anchor: str = "t",
         name: str = "OSA forma",
+        geom: str | None = None,
+        adj: dict[str, int] | None = None,
+        dash_px: float | None = None,
+        flip_h: bool = False,
+        flip_v: bool = False,
     ):
         fill_xml = _gradient_xml(gradient) if gradient else _fill_xml(fill, alpha)
         txbx = ""
         if paragraphs:
             txbx = "<wps:txbx><w:txbxContent>" + "".join(paragraphs) + "</w:txbxContent></wps:txbx>"
         left, top, right, bottom = (px_to_emu(v) for v in insets_px)
+        flips = (' flipH="1"' if flip_h else "") + (' flipV="1"' if flip_v else "")
         graphic = (
             f'<a:graphicData uri="{_WPS_URI}"><wps:wsp>'
             f"<wps:cNvSpPr/>"
             f"<wps:spPr>"
-            f'<a:xfrm><a:off x="0" y="0"/><a:ext cx="{px_to_emu(w)}" cy="{px_to_emu(h)}"/></a:xfrm>'
-            f"{_geometry_xml(w, h, radius_px)}{fill_xml}{_line_xml(stroke, stroke_px)}"
+            f'<a:xfrm{flips}><a:off x="0" y="0"/><a:ext cx="{px_to_emu(w)}" cy="{px_to_emu(h)}"/></a:xfrm>'
+            f"{_geometry_xml(w, h, radius_px, geom, adj)}{fill_xml}{_line_xml(stroke, stroke_px, dash_px)}"
             f"</wps:spPr>"
             f"{txbx}"
             f'<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="{left}" tIns="{top}" '
@@ -806,6 +823,24 @@ class Canvas:
             f"</wps:wsp></a:graphicData>"
         )
         self._add(graphic, x, y, w, h, name)
+
+    def rect(self, x, y, w, h, color: str, *, name: str = "OSA trazo"):
+        """Solid axis-aligned stroke drawn as a filled rectangle (crisper
+        than a line shape for 1-3 px rules)."""
+        self.shape(x, y, max(w, 0.01), max(h, 0.01), fill=color, name=name)
+
+    def line(self, x1, y1, x2, y2, color: str, *, width_px: float = 1,
+             dash_px: float | None = None, name: str = "OSA línea"):
+        """Straight line from (x1, y1) to (x2, y2); dashed if ``dash_px``."""
+        x, y = min(x1, x2), min(y1, y2)
+        w, h = abs(x2 - x1), abs(y2 - y1)
+        flip_v = (x2 >= x1) != (y2 >= y1)
+        self.shape(x, y, w, h, stroke=color, stroke_px=width_px, geom="line",
+                   dash_px=dash_px, flip_v=flip_v, name=name)
+
+    def ellipse(self, x, y, w, h, *, fill=None, stroke=None, stroke_px=1, name="OSA nodo"):
+        self.shape(x, y, w, h, fill=fill, stroke=stroke, stroke_px=stroke_px,
+                   geom="ellipse", name=name)
 
     def text(self, x, y, w, h, paragraphs: list[str], *, v_anchor="t", name="OSA texto"):
         self.shape(x, y, w, h, paragraphs=paragraphs, v_anchor=v_anchor, name=name)

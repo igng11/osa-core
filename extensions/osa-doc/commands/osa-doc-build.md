@@ -9,6 +9,8 @@ description: "Construir un DOCX final a partir de una especificación OSA Doc."
   firmas 12, posts/banners/imagen para compartir 16, cristales 18).
 - Si el paquete trae una carpeta `archived/`, es historial: no se usa para
   generar.
+- El contacto de OSA (nombre, cargo, mail, teléfono, web) sale de
+  `design-system/osa-config.yml#contact` salvo que el pedido traiga otro.
 - Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
   faltante va como `[dato]` (texto visible y editable), nunca como
   `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
@@ -79,27 +81,47 @@ jerarquía y color. Sus medidas están en px a 96 dpi; el engine trabaja en
 puntos, así que los tamaños de la escala se convierten con pt = px × 0,75,
 sin redondear hacia otro valor de marca.
 
-Qué resuelve el engine DOCX (contrato A4 v2) y qué no:
+Qué resuelve el engine DOCX (contrato A4 v3) y qué no:
 
 - **Tipografía:** Inter embebida en el DOCX (Light, Regular y Medium, cada
   peso como su propia familia: `Inter Light` / `Inter` / `Inter Medium`, los
   nombres reales de la tabla `name` de cada TTF). Word la usa aunque Inter no
   esté instalada. Escala, interlineado y tracking por estilo salen de
   `tokens.json#type` (grupo "Documento A4") más `typography.style_overrides`
-  de `osa-config.yml`. Nunca negrita: el peso es la familia.
-- **Lo resuelve el engine:** titular en dos tonos, header de páginas internas
-  (pill de sección + sello Ø40 al margen derecho), pie "n de N", sello Ø48 de
-  portada, cristal posicionado, "Preparado para" anclado al margen inferior,
-  línea del eje, tarjetas P4 en fila, proceso P8, cifras P6, contactos con
-  chips, texto corrido en 8 columnas y marca de `[dato]`.
+  de `osa-config.yml` (hoy vacío). Nunca negrita: el peso es la familia.
+- **Medidas desde tokens:** titular desde `a4-titular-desde`, aire titular →
+  contenido `a4-titular-a-contenido`, pill `a4-pill-alto`/`a4-pill-padding`,
+  chip `a4-chip`, padding P8 `a4-p8-padding`, texto corrido
+  `a4-texto-corrido`, línea del eje `linea-eje-alto-a4` (reparto 40/30/30
+  leído de la nota del token), cifra en serie `a4-cifra-serie`, sellos,
+  radios, márgenes y gutter.
+- **Lo resuelve el engine:** titular en dos tonos (juntos si entran en una
+  línea; si no, cada tono en su línea, y avisa si un tono corta), header de
+  páginas internas (pill + sello Ø40) y pie "n de N" en contenido, índice,
+  divisor y **cierre** (solo la portada va sin número), sello Ø48 de portada,
+  cristales de portada (hasta ≈2/3 del ancho contando lo que sale), divisor
+  (espejado, saliendo por la derecha, 64 de aire) y cierre (1/3–1/2 del alto,
+  saliendo por la derecha, 64 de aire), nunca más grandes que su archivo;
+  "Preparado para" al pie, línea del eje, tarjetas P4 con la regla del 60%
+  en toda tarjeta, proceso P8 (modos secuencia y etapa actual), cifras P6
+  (una cifra sin confirmar omite el bloque entero), pasos, índice, divisor,
+  tabla, botón CTA, contactos con chips, gráficos G1–G5 y G7, diagramas
+  D1–D6, texto corrido de 450 y marca de `[dato]` al tamaño del texto.
+- **Avisos del build** (`builder.warnings`, van al reporte): más de un navy
+  por página, contenido que pasa el margen inferior, tono de titular que
+  corta línea, cifra P6 omitida, divisor en documentos de menos de 12
+  páginas, propuesta con índice en 6 páginas o menos, portada sin cristal.
 - **Aproximaciones sobrias (informar en el reporte):** la marca de `[dato]`
   es un sombreado de texto sin radio 4; las cifras van sin cifras tabulares;
-  las alturas de tarjeta se calculan midiendo el texto con las mismas TTF,
-  así que un texto editado después en Word puede desbordar su caja.
-- **Se omite** y se informa como `[OUTPUT LIMITATION: ...]`: gráficos G,
-  diagramas D, tablas con la grilla 3/5/4, índice con números en bloques,
-  divisor, botón CTA y cualquier composición que no esté en el contrato.
-  No inventar features del engine.
+  las alturas de tarjetas y piezas se calculan midiendo el texto con las
+  mismas TTF, así que un texto editado después en Word puede desbordar su
+  caja; los gráficos y diagramas son formas editables, no gráficos de datos
+  vinculados (cambiar una cifra no redibuja la barra).
+- **Se omite** y se informa como `[OUTPUT LIMITATION: ...]`: la banda de
+  rango de G1 y de D4 (si no hay rango, va "[rango]" en la nota), íconos
+  dentro de tarjetas (M2/M4; el paquete trae los íconos en SVG y el engine
+  no los rasteriza), M5–M9 como módulos propios y cualquier composición que
+  no esté en el contrato. No inventar features del engine.
 
 **Nombres de archivo del paquete:** el paquete está en construcción y sus
 docs pueden citar un nombre de archivo de una versión anterior o posterior a
@@ -117,64 +139,103 @@ Antes de invocar el engine, traducir la especificación seleccionada a:
 
 El plan debe ser YAML declarativo, trazable a `document-spec.md` y compatible con `OsaPlanBuilder`: debe declarar el documento, sus páginas, el background y los blocks de cada página. No incluir rutas absolutas ni valores de color: los colores se nombran y el engine los resuelve desde `tokens.json`.
 
-### Contrato de `document-plan.yml` (A4 v2)
+### Contrato de `document-plan.yml` (A4 v3)
 
 ```yaml
 document:
   size: A4                 # opcional; solo formats.document.allowed_sizes
   orientation: portrait    # opcional; solo formats.document.allowed_orientations
-  # margins_mm: {top, right, bottom, left}  # opcional; default formats.document.default_margins_mm
+  format: propuesta        # opcional: guia | informe | propuesta | ... (activa los avisos del formato)
 pages:
-  - kind: cover            # cover | content | closing | free (default free = contrato anterior)
-    section: "Diagnóstico" # label de la pill del header (content y closing)
-    background:            # opcional; default formats.document.rules.default_background
-      type: color
-      value: page          # único valor admitido (allowed_backgrounds)
-    crystal:               # opcional; solo portada y cierre (18_Cristales.md)
+  - kind: cover            # cover | content | divider | closing | free (default free = contrato anterior)
+    section: "Diagnóstico" # label de la pill del header (content, divider y closing)
+    background: {type: color, value: page}   # opcional; único valor admitido
+    crystal:               # solo portada, divisor y cierre (18_Cristales.md)
       asset: cristales.diagonal_claro   # category.key de osa-config.yml#assets.cristales
-      bleed: left          # left | right | none (default: left en portada, right en cierre)
-      flip: false          # espejado horizontal (regla 6)
-      # width_px / x_px / y_px: opcionales; nunca más grande que el archivo (regla 11)
+      bleed: left          # left | right | none (default: left en portada, right en divisor y cierre)
+      flip: false          # espejado (default true en el divisor); se elige para que el corte
+                           # caiga del lado de la placa transparente (regla 9)
+      # width_px / x_px / y_px / bleed_share: opcionales; nunca más grande que el archivo
     eje_line: true         # default en portada y cierre
-    blocks:
-      - type: title        # titular en dos tonos; cada tono en su párrafo, sin hueco
-        style: display     # display | h1 | h2 | h3 (default: display en portada/cierre, h1 en contenido)
-        text: "Primer tono"            # rol title
-        second_tone: "segundo tono"    # rol title_second_tone (opcional)
-      - type: heading      # subtítulo de un tono
-        style: h3          # display | h1 | h2 | h3 (default h3; h2 en páginas free)
-        text: "..."
-        color: title
-      - type: body         # texto corrido; admite [dato] y **énfasis en Medium**
-        text: "..."
-        style: cuerpo      # cuerpo | lead (18, párrafo del cierre) | dato
-        color: body        # o secondary
-        width: text        # text (8 columnas, default) | full | 1-12 columnas
-      - type: cards        # P4: fila de 2-4 columnas, mismo alto, radio de bloque
-        variant: parallel  # parallel (superficie; máx. una highlight en navy) | sequence
-        columns: 2         # default min(4, ítems); más ítems = más filas
-        numbered: false    # número en label arriba a la izquierda (o item.number)
-        items:
-          - {title: "...", body: "...", highlight: false}
-      - type: process      # P8: 2-4 etapas, pills de 24 sobre línea de 2 px con degradé
-        # columns: 2        # 2×2 cuando un título no entra entero en su columna (el build lo rechaza)
-        deliverable_label: "Entregable"
-        current: null      # índice de la etapa actual (pill rellena)
-        items:
-          - {title: "...", body: "...", deliverable: "...", stage: "label de la pill (default title)"}
-      - type: figures      # P6: 1-4 cifras Light + descriptor en cuerpo
-        items:
-          - {value: "[dato]", label: "...", highlight: false}   # highlight: bloque navy, cifra celeste
-      - type: contacts     # cierre: hasta 2 contactos en fila con chips; web una sola vez
-        items:
-          - {name: "[dato]", role: "[dato]", email: "[dato]", phone: "[dato]"}
-        web: "osarevops.com"
-      - type: prepared_for # portada: anclado al margen inferior
-        text: "Preparado para ..."     # 18
-        date: "..."                    # 14, secundario
-      # Bloques del contrato anterior (siguen funcionando):
-      - type: logo         # solo en páginas free; en páginas con kind se ignora
-      - type: card         # tarjeta suelta VML (width_pt, height_pt, radius_percent...)
+    blocks: [...]
+
+  - kind: divider          # número en Display 72 y, a 32, el nombre en H1; grupo centrado
+    section: "Diagnóstico"
+    number: "02"
+    title: "Diagnóstico"
+    crystal: {asset: cristales.dispersos_claro}   # sin blocks
+```
+
+Bloques:
+
+```yaml
+- type: title        # dos tonos; style display | h1 | h2 | h3 (default display en portada, h1 en el resto)
+  text: "Primer tono"
+  second_tone: "segundo tono"
+- type: heading      # subtítulo de un tono (default h3)
+  text: "..."
+- type: body         # admite [dato] y **énfasis en Medium**
+  text: "..."
+  style: cuerpo      # cuerpo | lead (18, párrafo del cierre) | dato
+  color: body        # o secondary
+  width: text        # text (a4-texto-corrido, default) | full | 1-12 columnas
+- type: cards        # P4: 1-4 columnas, mismo alto, regla del 60% en todas
+  variant: parallel  # parallel (superficie; máx. una highlight en navy) | sequence
+  columns: 2
+  numbered: false
+  items: [{title: "...", body: "...", highlight: false}]
+- type: process      # P8: 2-4 etapas; en 4 columnas si cada título entra (si no: columns: 2)
+  mode: sequence     # sequence (progresión; borde línea solo en la blanca) |
+                     # current (todas blancas con borde navy; la actual rellena)
+  current: 2         # solo con mode current: índice 0-based de la etapa actual
+  deliverable_label: "Entregable"
+  items: [{title: "...", body: "...", deliverable: "...", stage: "pill (default title)"}]
+- type: figures      # P6: 1-4 cifras; una cifra con [dato] se omite (y si no queda ninguna, el bloque)
+  items: [{value: "23%", label: "...", highlight: false}]
+- type: steps        # lista en filas con número en bloque de 32 (próximos pasos)
+  width: text
+  items: [{title: "...", text: "Responsable: [dato] · Fecha: [dato]"}]
+- type: index        # filas de 56, número en bloque de 32, página a la derecha en dato 12
+  items: [{title: "Diagnóstico", page: 4}]   # sin page: la primera página con section igual
+- type: table        # variante A4 de G6: columnas en límites de grilla
+  columns: [3, 5, 4] # spans; suman 12 (o width)
+  header: ["Etapa", "Hallazgo", "Evidencia"]
+  rows: [["...", "...", "[dato]"]]           # hasta 6 columnas y 8 filas
+- type: button       # CTA navy, alto 44, pill; cuenta como el navy de la página
+  text: "Agendar una reunión"
+  url: "https://..." # opcional; default osa-config.yml#email.defaults.cta.url
+- type: chart        # 07_Datos.md; título en label suelto con la unidad una vez
+  kind: G2           # G1 líneas | G2 barras verticales | G3 barras horizontales |
+                     # G4 apiladas | G5 donut | G7 línea de tiempo
+  title: "Conversión por etapa, en %"
+  note: "Datos ilustrativos"   # marca de ejemplo, a la derecha del título
+  width: 7           # columnas; default 7 con explanation (5/7), 12 sin ella
+  explanation: {title: "...", text: "...", side: left}
+  variant: highlight # G2/G3: progression (la final navy) | highlight (serie celeste + highlight navy)
+  highlight: 4
+  items: [{label: "Lead a MQL", value: 62, display: "62"}]   # cifras numéricas; nunca [dato]
+  # G1: categories: [...], mode: progression | highlight,
+  #     series: [{name, role: main | secondary | reference, values: [...], projection_from: i}]
+  # G4: segments: [hasta 3], items: [{label, values: [...]}]
+  # G5: items con value y label; highlight: índice del segmento navy
+  # G7: items: [{period: "T1", value: 120, label: "..."}]
+- type: diagram      # 09: panel de superficie sin borde, kit escalado ×0,57, texto escala A4
+  kind: D2           # D1 hub | D2 proceso | D3 ciclo | D4 embudo | D5 matriz | D6 cronograma
+  note: "Estado ilustrativo"
+  center: true       # default: centrado en el alto libre si es el último bloque
+  # D1: core: {title, fields}, items: [{side: left|right, title, fields: [{name, value}]}]
+  # D2: items: [{title, state: done|current|pending|result, fields: [...]}]
+  # D3: stages: [...], items: [{name, status, states: [...]}]
+  # D4: title, items: [{label, value, display}], highlight, annotation: {index, text}
+  # D5: axes: {x: [bajo, alto], y: [bajo, alto]}, quadrants: [4], items: [{text, x, y, selected}]
+  # D6: weeks, today, items: [{name, start, end, deliverable}]
+  # fields: [{name: "Entregable", value: "...", failed: false}]  # failed: chip punteado
+- type: contacts     # hasta 2 contactos con chips; web una sola vez
+  # sin items: sale de osa-config.yml#contact.default y contact.web; lo que falte, [dato]
+- type: prepared_for # portada, anclado al margen inferior
+  text: "Preparado para ..."
+  date: "..."
+# Contrato anterior (solo páginas free): logo, card.
 ```
 
 Reglas del contrato:
@@ -182,25 +243,25 @@ Reglas del contrato:
 - `kind` decide el mobiliario de la página, que pone el engine (no el plan):
   - `cover`: sello Ø48 en (56, 56), título a 32 del sello, cristal, línea del
     eje, sin header ni número.
-  - `content`: header (pill `section` + sello Ø40 tocando el margen derecho),
-    titular desde y=120 y pie "n de N".
-  - `closing`: header sin número, cristal y línea del eje.
+  - `content`, `divider` y `closing`: header (pill `section` + sello Ø40
+    tocando el margen derecho), titular desde `a4-titular-desde` y "n de N".
+    El cierre suma cristal y línea del eje; el divisor, su grupo centrado y
+    su cristal.
   - `free`: contrato anterior, sin mobiliario (compatibilidad).
-- El sello va una vez por página y lo pone el engine; no declarar `logo` en
-  páginas con `kind`.
-- `color` acepta un rol de `identity.color_roles` (`title`,
-  `title_second_tone`, `body`, `secondary`, `page`, `base`, `card`, `line`,
-  `block`, `on_block`, `data`, `pending`) o un nombre de token de
-  `tokens.json`. Nunca HEX: el engine los rechaza. Los colores de tarjetas,
-  proceso y cifras salen de la variante (lista paralela, secuencia,
-  destacada), no del plan.
+- El sello va una vez por página y lo pone el engine.
+- `color` acepta un rol de `identity.color_roles` o un nombre de token de
+  `tokens.json`. Nunca HEX. Los colores de tarjetas, proceso, cifras,
+  gráficos y diagramas salen de la variante o del estado, no del plan.
 - Tamaños, interlineados, tracking, padding, radios y diámetros no van en el
-  plan: los resuelve el engine desde `tokens.json`. `size`/`line_height` (pt)
-  quedan solo por compatibilidad con planes `free`.
-- Todo `[dato]` en cualquier texto se marca solo con fondo `pending`.
-- Navy: como máximo un bloque `block` por página (una `highlight` o la última
-  etapa de una secuencia o proceso). La secuencia/proceso va una sola vez por
-  documento.
+  plan: los resuelve el engine desde `tokens.json`.
+- `[dato]` solo en texto, al tamaño del texto que lo rodea, con fondo
+  `pending`. Nunca en lugar de una cifra P6, de una barra ni de un punto de
+  gráfico (el build lo rechaza o lo omite).
+- Navy: como máximo un elemento por página (avisa si hay más). La secuencia
+  o el proceso van una sola vez por documento. Diagrama y cristal nunca en
+  la misma página (el build lo rechaza).
+- Datos de ejemplo en gráficos y diagramas: siempre con su `note`
+  ("Datos ilustrativos", "Estado ilustrativo"...).
 - Bloques admitidos: los de arriba. Cualquier otro tipo es un error.
 
 Construir el DOCX importando `OsaPlanBuilder` desde el engine oficial y pasándole la raíz del proyecto, la ruta del plan y `design-system/osa-config.yml`.
@@ -211,7 +272,7 @@ Resolver primero el runtime oficial desde la raíz del proyecto:
 
 - engine: `.osa/engines/docx/`;
 - Python obligatorio: `.osa/engines/docx/.venv/Scripts/python.exe`;
-- módulos reutilizables: `engine.py`, `components.py`, `plan_builder.py` y `builder.py`.
+- módulos reutilizables: `engine.py`, `components.py`, `plan_builder.py`, `a4_pieces.py` y `builder.py`.
 
 Si ese engine y su Python existen, usarlos obligatoriamente y ejecutar toda lógica DOCX con ese intérprete. Importar y reutilizar las APIs del engine instalado; no buscar, seleccionar, crear ni ejecutar builders específicos bajo `docs/osa-docs/` u otra carpeta del documento.
 

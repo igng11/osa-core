@@ -1,8 +1,9 @@
 # PortadaA4
 
-Portada A4 tipográfica (794×1123), sobre #FFFFFF.
+Portada A4 (794×1123), sobre #FFFFFF.
 
-- Arriba: sello navy Ø48 en (56, 56) como primer elemento del bloque y, 32 debajo, el título en Display 72 Light en dos tonos, con cada tono en su línea.
+- Arriba: sello navy Ø48 en (56, 56) y, 32 debajo, el título en Display 72 Regular en dos tonos.
+- Cristal en el alto libre entre el título y el pie (`18_Cristales.md`).
 - Abajo, anclados al margen inferior: "Preparado para" + cliente y la fecha completa.
 - Con co-branding, el sello va solo en la fila de logos.
 - Línea del eje a todo el ancho, al pie (alto 4).

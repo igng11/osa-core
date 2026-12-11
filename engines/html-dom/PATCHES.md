@@ -49,6 +49,75 @@ converter's own measurement step.
 twice in `src/index.js` (once for the plain-text-node path, once for the
 element-level text-container path) — keep them in sync if tuning either.
 
+## 0002 — mirrored images export as flipH/flipV
+
+**File**: `patches/0002-mirror-flip-images.patch` (touches `src/utils.js`
+and `src/index.js`).
+
+**Problem it fixes**: `getRotation()` read only the first column of the
+computed CSS transform matrix (`atan2(b, a)`), so a reflection such as
+`transform: scaleX(-1)` (matrix `-1, 0, 0, 1`) came out as a 180-degree
+rotation: the image landed in the PPTX as `rot="10800000"`, upside down
+instead of mirrored. Mirroring a crystal is a valid authoring move in the
+OSA package (rule 6 of `18_Cristales.md`).
+
+**What the patch does**:
+- New `getTransformParts()` in `src/utils.js` decomposes the 2D part of
+  the matrix (`matrix(...)` or `matrix3d(...)`): a negative determinant
+  is a reflection. A pure `scaleY(-1)` becomes `flipV`; any other
+  reflection becomes `flipH` plus the remaining rotation
+  (`atan2(-b, -a)`, since PowerPoint applies the flip before `rot`).
+  `getRotation()` now returns that rotation, so a mirrored element is no
+  longer reported as rotated 180 degrees anywhere (text included).
+- `getTransformFlip()` returns only the flags that are set; `src/index.js`
+  spreads it into the PptxGenJS options of `<img>`, inline `<svg>` and
+  `<canvas>` picture items, which PptxGenJS already writes as
+  `flipH="1"` / `flipV="1"` on the picture's `<a:xfrm>`.
+- `svgToSvg()` drops an inline `transform` from the serialized SVG root,
+  so the mirror/rotation is not applied twice.
+- Not applied to text boxes (PowerPoint does not mirror text), to icon
+  elements rasterized through html2canvas, nor to CSS backgrounds: mirror
+  only `<img>` / `<svg>` / `<canvas>`. The transform is read per element
+  (a mirrored parent does not mirror its children), same as rotation.
+
+**dist/**: this vendored copy ships no build tooling (see `UPSTREAM.md`),
+so the same code was applied textually to `dist/dom-to-pptx.bundle.js`
+(the bundle injected into the page, the one that actually runs),
+`dist/dom-to-pptx.mjs` and `dist/dom-to-pptx.cjs` — the functions are the
+patched `src/` ones verbatim, re-indented to each file's scope. The `.map`
+files were not regenerated. The next upstream update must rebuild `dist/`
+from the patched `src/` as `UPSTREAM.md` describes.
+
+**Validated by**: `tests/osa-slides-html-dom-mirror.tests.ps1` (real export
+of five images: plain, `scaleX(-1)`, `scaleY(-1)`, `rotate(180deg)` and
+`rotate(30deg) scaleX(-1)`; checks `flipH`/`flipV`/`rot` in the slide XML).
+
+## 0003 — text boxes anchored by alignment
+
+**File**: `patches/0003-text-box-anchor-by-alignment.patch` (touches
+`src/index.js` only).
+
+**Problem it fixes**: patch 0001 grows every text-only box by 8% and
+re-centers it. For left-aligned text that moves the first glyph left by
+half the growth: a full-width H1 authored at x=64 (1792 wide) landed at
+x≈-8px, partly outside the slide, and every left-aligned paragraph started a
+few px to the left of the shapes it is aligned with (cards, pills, sello).
+Found rendering an OSA deck in PowerPoint (`<a:off x="-36576" ...>` on the
+headline).
+
+**What the patch does**: new `anchorTextSafeBox()` in `src/index.js`. When
+the text item is a *bare* text box (no fill, no line, no shadow, no custom
+shape: a headline, a paragraph, a label), the grown box keeps the edge the
+text is aligned to: left-aligned grows to the right, right-aligned to the
+left, centered (or justified) on both sides; vertically, top-anchored grows
+down, bottom up, middle both. Rotated boxes keep the original re-centering.
+A text box that is also a visible shape (a pill with contour, a filled
+card) keeps patch 0001's centering, so its geometry is the same as before.
+The plain-text-node path already kept its left/top edge.
+
+**dist/**: applied textually to the same three files as patch 0002, same
+caveats.
+
 ## Residual case investigated, no second patch needed
 
 The two smallest/rotated pill badges in the first fixture ("Nuevo", "CASO

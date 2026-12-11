@@ -1,0 +1,198 @@
+/* OSA Slides · patrones de composición (html-dom)
+ *
+ * Hoja compartida del catálogo `patrones.html` y de los decks que usan sus
+ * patrones. Se enlaza DESPUÉS de `osa-revops/tokens.css`:
+ *   <link rel="stylesheet" href="../../../../design-system/osa-revops/tokens.css">
+ *   <link rel="stylesheet" href="../../../../design-system/slides/patrones/patrones.css">
+ *
+ * - Colores, márgenes, gutter, padding, radios, bordes y escala de texto salen
+ *   de las variables y clases `.slides-*` de tokens.css. Acá no hay ningún hex.
+ * - Las medidas que el paquete define en sus docs pero que no tienen token
+ *   están abajo, en `:root`, con el doc y la regla de donde salen. Si el
+ *   paquete cambia una, se cambia acá y en ningún otro lado.
+ * - El peso se elige por familia (menu_name: 'Inter Light', 'Inter',
+ *   'Inter Medium'), nunca por font-weight (SLIDES-GUIDE.md, "Fuentes").
+ *   Nunca negrita.
+ */
+
+:root {
+  /* 05 · 12 columnas de ≈127 con gutter 24 en 1792 útiles */
+  --col: calc((1920px - 2 * var(--slides-margen) - 11 * var(--slides-gutter)) / 12);
+  --paso: calc(var(--col) + var(--slides-gutter));
+  /* 01 / 05 · zona útil de 160 a 1016 y aire titular → contenido */
+  --zona-fin: calc(1080px - var(--slides-margen));
+  --titular-a-contenido: 48px;
+  /* 06 P5 · nodo del conector Ø18; línea de pills de 3 px */
+  --nodo-p5: 18px;
+  --linea-pills: 3px;
+  /* 08 · marcador de lista: nodo Ø12, a 24 del texto */
+  --marcador: 12px;
+  --marcador-aire: 24px;
+  /* 09 · ícono 48 en título de bloque; 32 junto a texto, a 16 */
+  --icono-bloque: 48px;
+  --icono-texto: 32px;
+  --icono-aire: 16px;
+  /* 07 G6 · filas de 72; pills de encabezado de 48 (= --slides-header) */
+  --fila-tabla: 72px;
+  /* 10 R1 · caja de número de 80 con radio 12; nombre a 32 */
+  --caja-numero: 80px;
+  --caja-numero-radio: 12px;
+  --fila-nombre-aire: 32px;
+  /* 07 G2 · la barra ocupa el 56% de su columna; cifra a 16 del borde */
+  --g2-barra: 56%;
+  --g2-cifra-aire: 16px;
+}
+
+/* ---------- Lienzo ---------- */
+html, body { margin: 0; padding: 0; background: var(--base); }
+* { box-sizing: border-box; }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--base); color: var(--navy); font-family: 'Inter'; font-weight: normal; }
+.slide.navy { background: var(--navy); color: var(--blanco); }
+.slide h1, .slide h2, .slide h3, .slide p, .slide span, .slide li, .slide div { font-weight: normal; }
+
+/* ---------- Escala de texto (04): tamaños de tokens.css, familia por peso ---------- */
+.slide .slides-display, .slide .slides-h1, .slide .slides-h2,
+.slide .slides-titulo-tarjeta, .slide .slides-cuerpo, .slide .slides-dato-eje { font-family: 'Inter'; font-weight: normal; margin: 0; }
+.slide .slides-label { font-family: 'Inter Medium'; font-weight: normal; text-transform: uppercase; white-space: nowrap; margin: 0; }
+.slide .slides-cifra, .slide .slides-cifra-serie { font-family: 'Inter Light'; font-weight: normal; font-variant-numeric: tabular-nums; margin: 0; }
+.slide .cifra-grafico { font-family: 'Inter Light'; font-weight: normal; font-size: 32px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } /* 07 G2: cifra 32 Light */
+
+/* P1 · titular en dos tonos (cada tono en su línea si corta) */
+.tono-1 { color: var(--navy); display: block; }
+.tono-2 { color: var(--eje-2); display: block; }
+.en-linea .tono-1, .en-linea .tono-2 { display: inline; } /* titular que entra en una línea */
+.navy .tono-1 { color: var(--blanco); }
+.navy .tono-2 { color: var(--celeste); }
+.secundario { color: var(--texto-secundario); }
+
+/* "[dato]": al tamaño del texto que lo rodea, fondo superficie (14 "Dato pendiente") */
+.dato { background: var(--superficie); color: var(--navy); border-radius: var(--slides-interno); padding: 0 0.15em; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+/* PROVISORIO: sobre una tarjeta de nivel 2 (fondo superficie) el fondo superficie no se ve; ahí va blanco. */
+.tarjeta.nivel-2 .dato { background: var(--blanco); }
+
+/* ---------- P7 · header fijo ---------- */
+.p7-izq { position: absolute; left: var(--slides-margen); top: var(--slides-margen); height: var(--slides-header); display: flex; align-items: center; gap: var(--slides-gutter); }
+.p7-pill { height: var(--slides-header); padding: 0 24px; border: var(--borde-activo); border-radius: var(--pill); display: flex; align-items: center; }
+.p7-sello { position: absolute; right: var(--slides-margen); top: var(--slides-margen); width: var(--sello-slides); height: var(--sello-slides); }
+.sello-grande { position: absolute; left: var(--slides-margen); top: var(--slides-margen); width: var(--sello-portada); height: var(--sello-portada); }
+.p7-sello svg, .sello-grande svg { display: block; }
+/* 08 "Continuidad": marcador "n de N" en label 22. Ubicación PROVISORIA: dentro de
+   .p7-izq, a un gutter de la pill de sección, en la misma línea (el paquete no la fija). */
+
+/* Titular de contenido, fijo en y=160 */
+.titular { position: absolute; left: var(--slides-margen); right: var(--slides-margen); top: var(--slides-contenido-desde); }
+
+/* Línea del eje (portada y cierre): 40 · 30 · 30 */
+.eje { position: absolute; left: 0; right: 0; bottom: 0; height: var(--linea-eje-alto-slides); display: flex; }
+.eje span:nth-child(1) { flex: 40; background: var(--navy); }
+.eje span:nth-child(2) { flex: 30; background: var(--eje-2); }
+.eje span:nth-child(3) { flex: 30; background: var(--celeste); }
+
+/* ---------- Divisor (10 "03 · Divisor") con línea de posición P5 ---------- */
+/* La línea ocupa 5 columnas, como la pieza de referencia components/SlideDivisor. */
+.posicion { position: absolute; left: var(--slides-margen); top: var(--slides-margen); width: calc(5 * var(--col) + 4 * var(--slides-gutter)); height: var(--slides-header); }
+.posicion .linea { position: absolute; left: calc(var(--nodo-p5) / 2); right: calc(var(--nodo-p5) / 2); top: calc(var(--slides-header) / 2); height: 1px; background: var(--linea); }
+.posicion .nodos { position: absolute; left: 0; right: 0; top: calc((var(--slides-header) - var(--nodo-p5)) / 2); display: flex; justify-content: space-between; }
+.posicion .nodo { position: relative; width: var(--nodo-p5); height: var(--nodo-p5); border-radius: var(--circulo); background: var(--celeste); }
+.posicion .nodo.actual { background: var(--navy); }
+/* Rótulos de la línea de posición: PROVISORIO (el paquete no dice si van).
+   Label 22 debajo de cada nodo, a 8 (base 8), con el borde izquierdo del nodo:
+   así el primero no sale del margen y todos comparten arranque. */
+.posicion .rotulo { position: absolute; top: calc(var(--nodo-p5) + 8px); left: 0; }
+.zona-centrada { position: absolute; left: var(--slides-margen); right: var(--slides-margen); top: var(--slides-contenido-desde); bottom: var(--slides-margen); display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- P3 · pills ---------- */
+.pill { height: var(--slides-header); padding: 0 24px; border: var(--borde-activo); border-radius: var(--pill); background: var(--blanco); display: inline-flex; align-items: center; white-space: nowrap; }
+.pill.celeste { background: var(--celeste); border-color: var(--celeste); }   /* P3b rellena / metadatos M7 */
+.pill.navy { background: var(--navy); border-color: var(--navy); }           /* recomendado M8 */
+.pill.navy .slides-label { color: var(--blanco); }
+
+/* P5 · pills sobre conector (P8, continuaciones de M4): línea de 3 px con degradado */
+.linea-pills { position: relative; display: flex; gap: var(--slides-gutter); }
+.linea-pills .conector { position: absolute; left: 0; right: 0; top: calc((var(--slides-header) - var(--linea-pills)) / 2); height: var(--linea-pills); background: var(--degradado-linea-proceso); }
+.linea-pills .slot { flex: 1; position: relative; display: flex; } /* la pill tiene que ser ítem flex: una pill inline se exporta como texto suelto, sin su forma */
+
+/* ---------- P4 · tarjetas ---------- */
+.tarjeta { border-radius: var(--slides-bloque); padding: var(--slides-padding-tarjeta); display: flex; flex-direction: column; justify-content: space-between; }
+.tarjeta.p4a, .tarjeta.nivel-1 { background: var(--blanco); border: var(--borde-contorno); }
+.tarjeta.nivel-2 { background: var(--superficie); }
+.tarjeta.nivel-3 { background: var(--celeste); }
+.tarjeta.nivel-4, .bloque-navy { background: var(--navy); color: var(--blanco); }
+.tarjeta .descripcion { color: var(--texto-secundario); }
+.tarjeta.nivel-4 .slides-titulo-tarjeta, .bloque-navy .slides-titulo-tarjeta { color: var(--blanco); }
+.tarjeta.nivel-4 .descripcion, .bloque-navy .descripcion { color: var(--linea); }
+.tarjeta.nivel-4 .slides-label { color: var(--celeste); }
+.bloque-navy .slides-label { color: var(--blanco); }
+.bloque-navy { border-radius: var(--slides-bloque); padding: var(--slides-padding-tarjeta); display: flex; flex-direction: column; justify-content: space-between; }
+.contorno { border: var(--borde-contorno); border-radius: var(--slides-bloque); padding: var(--slides-padding-tarjeta); background: var(--blanco); }
+
+/* ---------- M1 · lista con marcador (08: nodo Ø12 navy a 24 del texto) ----------
+   Con <div>, no <ul>/<li>: el conversor pasa las listas HTML a viñetas de texto y
+   pierde el nodo. El marcador es un elemento real (los ::before no se exportan). */
+.lista .item { display: flex; align-items: flex-start; gap: var(--marcador-aire); }
+.lista .item + .item { margin-top: 16px; }
+.lista .marcador { flex: none; width: var(--marcador); height: var(--marcador); margin-top: calc(0.7em - var(--marcador) / 2); border-radius: var(--circulo); background: var(--navy); }
+
+/* ---------- R1 · lista en filas ---------- */
+.filas { position: absolute; left: var(--slides-margen); right: var(--slides-margen); bottom: var(--slides-margen); display: flex; flex-direction: column; }
+.filas .encabezado { padding-left: calc(4 * var(--paso)); margin-bottom: 16px; color: var(--texto-secundario); }
+.filas .fila { flex: 1; display: flex; align-items: center; border-top: var(--borde-contorno); }
+.filas .fila:last-child { border-bottom: var(--borde-contorno); }
+.filas .numero { width: var(--caja-numero); height: var(--caja-numero); flex: none; border: var(--borde-contorno); border-radius: var(--caja-numero-radio); background: var(--blanco); display: flex; align-items: center; justify-content: center; }
+.filas .nombre { flex: none; margin-left: var(--fila-nombre-aire); width: calc(4 * var(--col) + 3 * var(--slides-gutter) - var(--caja-numero) - var(--fila-nombre-aire)); }
+.filas .descripcion { flex: none; margin-left: var(--slides-gutter); width: calc(8 * var(--col) + 7 * var(--slides-gutter)); color: var(--texto-secundario); }
+
+/* ---------- M8 · matriz comparativa (G6: contenedor 1 px navy, radio 24, filas de 72) ---------- */
+.matriz { position: absolute; left: var(--slides-margen); right: var(--slides-margen); border: var(--borde-activo); border-radius: var(--slides-bloque); padding: 32px var(--slides-padding-tarjeta); }
+.matriz .fila { display: flex; align-items: center; height: var(--fila-tabla); }
+.matriz .fila + .fila { border-top: var(--borde-contorno); }
+.matriz .fila.cabecera { height: var(--slides-header); margin-bottom: 16px; }
+.matriz .fila.cabecera + .fila { border-top: none; }
+.matriz .fila.grupo { height: 56px; align-items: flex-end; padding-bottom: 12px; }
+.matriz .criterio { flex: 1; }
+.matriz .producto { width: calc(2 * var(--col) + var(--slides-gutter)); flex: none; display: flex; justify-content: center; align-items: center; }
+.matriz .producto + .producto { margin-left: var(--slides-gutter); }
+.matriz .producto svg { display: block; }
+.matriz .no-incluido { color: var(--texto-secundario); }
+
+/* ---------- G2 · barras verticales con cifra arriba ---------- */
+.g2 { display: flex; flex-direction: column; }
+.g2 .area { flex: 1; display: flex; align-items: flex-end; border-bottom: var(--borde-contorno); }
+.g2 .columna { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.g2 .barra { width: var(--g2-barra); background: var(--celeste); border-radius: var(--slides-bloque) var(--slides-bloque) 0 0; }
+.g2 .barra.final { background: var(--navy); }
+.g2 .cifra { margin-bottom: var(--g2-cifra-aire); }
+.g2 .ejes { display: flex; margin-top: 16px; }
+.g2 .ejes span { flex: 1; text-align: center; }
+
+/* ---------- M10 · bloque de contacto ---------- */
+.contacto-dato { display: flex; align-items: center; gap: var(--icono-aire); white-space: nowrap; }
+.contacto-dato svg { display: block; flex: none; }
+/* M10 con 4 contactos (2×2): nombre y cargo a la izquierda, datos a la derecha, con el
+   mismo arranque en las cuatro tarjetas (P4: estructura única). */
+.tarjeta.contacto-fila { display: grid; grid-template-columns: 42% 1fr; column-gap: var(--slides-gutter); align-items: center; }
+
+/* ---------- Ubicación en la grilla (05) ----------
+   Arranque del contenido: 48 debajo del titular (01 "Composición").
+   H1 = 120 × 1.05 = 126 por línea; H2 = 80 × 1.1 = 88. */
+:root {
+  --tras-h1-1: calc(var(--slides-contenido-desde) + 126px + var(--titular-a-contenido));      /* 334 */
+  --tras-h1-2: calc(var(--slides-contenido-desde) + 2 * 126px + var(--titular-a-contenido));  /* 460 */
+  --tras-h2-2: calc(var(--slides-contenido-desde) + 2 * 88px + var(--titular-a-contenido));   /* 384 */
+}
+.contenido { position: absolute; top: var(--tras-h1-2); bottom: var(--slides-margen); }
+.contenido.tras-h1-1 { top: var(--tras-h1-1); }
+.contenido.tras-h2-2 { top: var(--tras-h2-2); }
+.ancho-3 { width: calc(3 * var(--col) + 2 * var(--slides-gutter)); }
+.ancho-4 { width: calc(4 * var(--col) + 3 * var(--slides-gutter)); }
+.ancho-5 { width: calc(5 * var(--col) + 4 * var(--slides-gutter)); }
+.ancho-6 { width: calc(6 * var(--col) + 5 * var(--slides-gutter)); }
+.ancho-7 { width: calc(7 * var(--col) + 6 * var(--slides-gutter)); }
+.ancho-8 { width: calc(8 * var(--col) + 7 * var(--slides-gutter)); }
+.ancho-12 { width: calc(12 * var(--col) + 11 * var(--slides-gutter)); }
+.desde-col-1 { left: var(--slides-margen); }
+.desde-col-5 { left: calc(var(--slides-margen) + 4 * var(--paso)); }
+.desde-col-6 { left: calc(var(--slides-margen) + 5 * var(--paso)); }
+.desde-col-7 { left: calc(var(--slides-margen) + 6 * var(--paso)); }
+.desde-col-8 { left: calc(var(--slides-margen) + 7 * var(--paso)); }
+.desde-col-9 { left: calc(var(--slides-margen) + 8 * var(--paso)); }

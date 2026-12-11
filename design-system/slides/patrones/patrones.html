@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo de patrones de slide — OSA RevOps</title>
+<link rel="stylesheet" href="../../osa-revops/tokens.css">
+<link rel="stylesheet" href="patrones.css">
+<!--OSA_TOKENS_FONTS-->
+</head>
+<body>
+<!--
+  Catálogo de patrones de slide (OSA Core).
+
+  Una sección por patrón, cada una con el comentario que cita la regla del paquete
+  que la define. Sirve para elegir composición y copiar estructura: los valores de
+  marca salen de tokens.css del paquete y los assets van por clave (osa-asset:// y
+  osa-inline-svg), nunca copiados. Los textos son de ejemplo; cifras, precios,
+  plazos y personas van como [dato]. Lo marcado PROVISORIO en patrones.css no está
+  definido por el paquete: no se presenta como regla.
+
+  Es una excepción explícita a la prohibición de reutilizar decks previos: se
+  consulta la estructura, no se copia contenido.
+-->
+
+<!-- 1 · Divisor con línea de posición rotulada (10 "03 · Divisor"; P5) -->
+<section class="slide">
+  <div class="posicion">
+    <div class="linea"></div>
+    <div class="nodos">
+      <div class="nodo actual"><span class="slides-label rotulo">01</span></div>
+      <div class="nodo"><span class="slides-label rotulo">02</span></div>
+      <div class="nodo"><span class="slides-label rotulo">03</span></div>
+      <div class="nodo"><span class="slides-label rotulo">04</span></div>
+    </div>
+  </div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="zona-centrada">
+    <p class="slides-display">01</p>
+    <h1 class="slides-h1" style="margin-top:32px; white-space:nowrap;">Formas de trabajar</h1>
+  </div>
+  <img src="osa-asset://cristales.2x2_claro" alt="" style="position:absolute; right:160px; top:185px; width:538px; height:710px;">
+</section>
+
+<!-- 2 · Lista en filas (R1) -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Cuatro formas de empezar</span><span class="tono-2">según dónde está hoy</span></h1>
+  </div>
+  <div class="filas" style="top:var(--tras-h1-2);">
+    <p class="slides-label encabezado">Conviene cuando</p>
+    <div class="fila">
+      <div class="numero"><span class="slides-label">01</span></div>
+      <p class="slides-titulo-tarjeta nombre">Diagnóstico</p>
+      <p class="slides-cuerpo descripcion">No está claro dónde se pierden las oportunidades.</p>
+    </div>
+    <div class="fila">
+      <div class="numero"><span class="slides-label">02</span></div>
+      <p class="slides-titulo-tarjeta nombre">Implementación</p>
+      <p class="slides-cuerpo descripcion">El proceso ya está acordado y falta llevarlo al CRM.</p>
+    </div>
+    <div class="fila">
+      <div class="numero"><span class="slides-label">03</span></div>
+      <p class="slides-titulo-tarjeta nombre">Acompañamiento</p>
+      <p class="slides-cuerpo descripcion">El equipo necesita sostener el cambio en el día a día.</p>
+    </div>
+    <div class="fila">
+      <div class="numero"><span class="slides-label">04</span></div>
+      <p class="slides-titulo-tarjeta nombre">Soporte</p>
+      <p class="slides-cuerpo descripcion">La operación ya funciona y hay que mantenerla al día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Matriz comparativa (M8; G6) -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1 en-linea"><span class="tono-1">Tres servicios,</span> <span class="tono-2">lado a lado</span></h1>
+  </div>
+  <div class="matriz" style="top:var(--tras-h1-1); bottom:var(--slides-margen);">
+    <div class="fila cabecera">
+      <div class="criterio"></div>
+      <div class="producto"><span class="pill"><span class="slides-label">Esencial</span></span></div>
+      <div class="producto"><span class="pill navy"><span class="slides-label">Integral</span></span></div>
+      <div class="producto"><span class="pill"><span class="slides-label">Continuo</span></span></div>
+    </div>
+    <div class="fila grupo"><span class="slides-label criterio">Diagnóstico</span></div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Relevamiento del proceso comercial</p>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><span class="slides-cuerpo no-incluido">—</span></div>
+    </div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Revisión del uso del CRM</p>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+    </div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Informe con prioridades</p>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><span class="slides-cuerpo no-incluido">—</span></div>
+    </div>
+    <div class="fila grupo"><span class="slides-label criterio">Implementación</span></div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Configuración del CRM</p>
+      <div class="producto"><span class="slides-cuerpo no-incluido">—</span></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+    </div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Tableros de seguimiento</p>
+      <div class="producto"><span class="slides-cuerpo no-incluido">—</span></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+    </div>
+    <div class="fila">
+      <p class="slides-cuerpo criterio">Capacitación del equipo</p>
+      <div class="producto"><span class="slides-cuerpo no-incluido">—</span></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+      <div class="producto"><!--osa-inline-svg:icons.check;width=32;height=32;stroke-width=3--></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Ficha de producto 1 de 2 (M7): metadatos, descripción, formato, requisito -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div><span class="slides-label">1 de 2</span></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Diagnóstico comercial</span><span class="tono-2">para ordenar antes de invertir</span></h1>
+  </div>
+  <div style="position:absolute; left:var(--slides-margen); top:var(--tras-h1-2); display:flex; gap:var(--slides-gutter);">
+    <span class="pill celeste"><span class="slides-label">Modalidad remota</span></span>
+    <span class="pill celeste"><span class="slides-label">Equipo comercial</span></span>
+    <span class="pill celeste"><span class="slides-label">Duración <span class="dato">[dato]</span></span></span>
+  </div>
+  <p class="slides-cuerpo ancho-7" style="position:absolute; left:var(--slides-margen); top:calc(var(--tras-h1-2) + var(--slides-header) + var(--titular-a-contenido));">Un relevamiento de cómo vende hoy el equipo: etapas del embudo, uso del CRM y reportes. Sirve para decidir qué ordenar primero, antes de invertir en herramientas.</p>
+  <div class="ancho-5" style="position:absolute; left:var(--slides-margen); bottom:var(--slides-margen); height:216px; padding-top:var(--slides-padding-tarjeta);">
+    <p class="slides-label">Formato</p>
+    <p class="slides-cuerpo secundario" style="margin-top:16px;">Talleres con el equipo y la dirección.</p>
+  </div>
+  <div class="contorno ancho-7 desde-col-6" style="position:absolute; bottom:var(--slides-margen); height:216px;">
+    <p class="slides-label">Requisito</p>
+    <p class="slides-cuerpo secundario" style="margin-top:16px;">Acceso de lectura al CRM y a los reportes actuales.</p>
+  </div>
+</section>
+
+<!-- 5 · Ficha de producto 2 de 2 (M7): incluye en dos columnas, resultado en navy -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div><span class="slides-label">2 de 2</span></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Diagnóstico comercial</span><span class="tono-2">para ordenar antes de invertir</span></h1>
+  </div>
+  <div class="contenido desde-col-1 ancho-7">
+    <p class="slides-label">Incluye</p>
+    <div style="display:flex; gap:var(--slides-gutter); margin-top:24px;">
+      <div class="lista slides-cuerpo" style="flex:1;">
+        <div class="item"><div class="marcador"></div><span>Relevamiento del embudo y sus etapas</span></div>
+        <div class="item"><div class="marcador"></div><span>Revisión del uso del CRM</span></div>
+        <div class="item"><div class="marcador"></div><span>Análisis de los reportes actuales</span></div>
+      </div>
+      <div class="lista slides-cuerpo" style="flex:1;">
+        <div class="item"><div class="marcador"></div><span>Entrevistas con el equipo comercial</span></div>
+        <div class="item"><div class="marcador"></div><span>Mapa del proceso comercial</span></div>
+        <div class="item"><div class="marcador"></div><span>Prioridades para la etapa siguiente</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="contenido desde-col-8 ancho-5 bloque-navy">
+    <p class="slides-label">Resultado</p>
+    <p class="slides-titulo-tarjeta">Un mapa del proceso comercial con las prioridades ordenadas para decidir la etapa siguiente.</p>
+  </div>
+</section>
+
+<!-- 6 · Bloque temático, introducción 1 de 3 (M4): 5/7 con índice de 4 P4b -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div><span class="slides-label">1 de 3</span></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Implementación del CRM</span><span class="tono-2">en cuatro preguntas</span></h1>
+  </div>
+  <p class="slides-cuerpo secundario ancho-5" style="position:absolute; left:var(--slides-margen); top:var(--tras-h1-2);">Configuramos el CRM sobre el proceso ya acordado, conectamos las herramientas del equipo y dejamos los tableros listos para seguir el avance.</p>
+  <div class="contenido desde-col-6 ancho-7" style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:var(--slides-gutter);">
+    <div class="tarjeta nivel-1">
+      <span class="slides-label">01</span>
+      <div><p class="slides-titulo-tarjeta">Para quién</p><p class="slides-cuerpo descripcion" style="margin-top:8px;">Equipos en marcha</p></div>
+    </div>
+    <div class="tarjeta nivel-2">
+      <span class="slides-label">02</span>
+      <div><p class="slides-titulo-tarjeta">Alcance</p><p class="slides-cuerpo descripcion" style="margin-top:8px;">CRM y tableros</p></div>
+    </div>
+    <div class="tarjeta nivel-3">
+      <span class="slides-label">03</span>
+      <div><p class="slides-titulo-tarjeta">Beneficios</p><p class="slides-cuerpo descripcion" style="margin-top:8px;">Datos confiables</p></div>
+    </div>
+    <div class="tarjeta nivel-4">
+      <span class="slides-label">04</span>
+      <div><p class="slides-titulo-tarjeta">Duración</p><p class="slides-cuerpo descripcion" style="margin-top:8px;"><span class="dato">[dato]</span> semanas</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Bloque temático, continuación 2 de 3 (M4): pills numeradas sobre P5 -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Servicios</span></div><span class="slides-label">2 de 3</span></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Implementación del CRM</span><span class="tono-2">en cuatro preguntas</span></h1>
+  </div>
+  <div class="linea-pills" style="position:absolute; left:var(--slides-margen); right:var(--slides-margen); top:var(--tras-h1-2);">
+    <div class="conector"></div>
+    <div class="slot"><span class="pill celeste"><span class="slides-label">01 Para quién</span></span></div>
+    <div class="slot"><span class="pill celeste"><span class="slides-label">02 Alcance</span></span></div>
+    <div class="slot"><span class="pill"><span class="slides-label">03 Beneficios</span></span></div>
+    <div class="slot"><span class="pill"><span class="slides-label">04 Duración</span></span></div>
+  </div>
+  <div style="position:absolute; left:var(--slides-margen); right:var(--slides-margen); top:calc(var(--tras-h1-2) + var(--slides-header) + var(--titular-a-contenido)); bottom:var(--slides-margen); display:flex; gap:var(--slides-gutter);">
+    <div class="tarjeta p4a" style="flex:1;">
+      <span class="slides-label">01</span>
+      <div>
+        <div style="display:flex; align-items:center; gap:var(--icono-aire);"><!--osa-inline-svg:icons.persona;width=48;height=48--><p class="slides-titulo-tarjeta">Para quién</p></div>
+        <p class="slides-cuerpo descripcion" style="margin-top:16px;">Equipos comerciales que ya acordaron su proceso y necesitan que el CRM lo refleje, con una persona responsable de la operación.</p>
+      </div>
+    </div>
+    <div class="tarjeta p4a" style="flex:1;">
+      <span class="slides-label">02</span>
+      <div>
+        <div style="display:flex; align-items:center; gap:var(--icono-aire);"><!--osa-inline-svg:icons.objetivo;width=48;height=48--><p class="slides-titulo-tarjeta">Alcance</p></div>
+        <p class="slides-cuerpo descripcion" style="margin-top:16px;">Etapas y campos del CRM, integración con las herramientas que el equipo ya usa y tableros de seguimiento para la dirección.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · G2 en progresión (07 G2), composición 5/7 -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Resultados</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Oportunidades ganadas</span><span class="tono-2">trimestre a trimestre</span></h1>
+  </div>
+  <div class="contenido desde-col-1 ancho-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+    <p class="slides-cuerpo secundario">La serie crece a medida que el proceso se ordena. La última barra es el trimestre en curso.</p>
+    <p class="slides-dato-eje secundario">Datos ilustrativos</p>
+  </div>
+  <div class="contenido desde-col-6 ancho-7 g2">
+    <p class="slides-label">Oportunidades ganadas por trimestre</p>
+    <div class="area" style="margin-top:32px;">
+      <div class="columna"><span class="cifra-grafico cifra"><span class="dato">[dato]</span></span><div class="barra" style="height:170px;"></div></div>
+      <div class="columna"><span class="cifra-grafico cifra"><span class="dato">[dato]</span></span><div class="barra" style="height:230px;"></div></div>
+      <div class="columna"><span class="cifra-grafico cifra"><span class="dato">[dato]</span></span><div class="barra" style="height:300px;"></div></div>
+      <div class="columna"><span class="cifra-grafico cifra"><span class="dato">[dato]</span></span><div class="barra final" style="height:380px;"></div></div>
+    </div>
+    <div class="ejes slides-dato-eje"><span>T1</span><span>T2</span><span>T3</span><span>T4</span></div>
+  </div>
+</section>
+
+<!-- 9 · Precio por tramo (M5), composición 5/7; H2 porque con H1 no entra -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Inversión</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h2 class="slides-h2"><span class="tono-1">Precio por tramo</span><span class="tono-2">según el tamaño del equipo</span></h2>
+  </div>
+  <p class="slides-cuerpo secundario ancho-5" style="position:absolute; left:var(--slides-margen); top:var(--tras-h2-2);">El precio mensual depende de la cantidad de usuarios del CRM e incluye la operación y el soporte del período.</p>
+  <div class="desde-col-6 ancho-7" style="position:absolute; top:var(--tras-h2-2); bottom:var(--slides-margen); display:flex; flex-direction:column;">
+    <p class="slides-label">Precio mensual por tramo, en US$</p>
+    <div style="flex:1; margin-top:24px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:var(--slides-gutter);">
+      <div class="tarjeta nivel-1"><span class="slides-label">01</span><div><p class="slides-cuerpo"><span class="dato">[dato]</span></p><p class="slides-titulo-tarjeta" style="margin-top:4px;">Inicial</p><p class="slides-cuerpo descripcion" style="margin-top:4px;">Hasta <span class="dato">[dato]</span> usuarios</p></div></div>
+      <div class="tarjeta nivel-2"><span class="slides-label">02</span><div><p class="slides-cuerpo"><span class="dato">[dato]</span></p><p class="slides-titulo-tarjeta" style="margin-top:4px;">Crecimiento</p><p class="slides-cuerpo descripcion" style="margin-top:4px;">Hasta <span class="dato">[dato]</span> usuarios</p></div></div>
+      <div class="tarjeta nivel-3"><span class="slides-label">03</span><div><p class="slides-cuerpo"><span class="dato">[dato]</span></p><p class="slides-titulo-tarjeta" style="margin-top:4px;">Escala</p><p class="slides-cuerpo descripcion" style="margin-top:4px;">Hasta <span class="dato">[dato]</span> usuarios</p></div></div>
+      <div class="tarjeta nivel-4"><span class="slides-label">04</span><div><p class="slides-cuerpo"><span class="dato">[dato]</span></p><p class="slides-titulo-tarjeta" style="margin-top:4px;">Corporativo</p><p class="slides-cuerpo descripcion" style="margin-top:4px;">Más de <span class="dato">[dato]</span> usuarios</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Resumen de inversión (M6), composición 5/7 -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Inversión</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Resumen de la inversión</span><span class="tono-2">para la primera etapa</span></h1>
+  </div>
+  <div class="contenido desde-col-1 ancho-5 bloque-navy" style="justify-content:flex-end;">
+    <p class="slides-cuerpo"><span class="dato">[dato]</span></p>
+    <p class="slides-cuerpo descripcion" style="margin-top:16px;">US$, sin impuestos</p>
+  </div>
+  <div class="contenido desde-col-6 ancho-7" style="display:flex; gap:var(--slides-gutter);">
+    <div style="flex:1;">
+      <p class="slides-label">Modalidad de pago</p>
+      <div class="lista slides-cuerpo" style="margin-top:24px;">
+        <div class="item"><div class="marcador"></div><span>Anticipo: <span class="dato">[dato]</span></span></div>
+        <div class="item"><div class="marcador"></div><span>Saldo: <span class="dato">[dato]</span></span></div>
+        <div class="item"><div class="marcador"></div><span>Por transferencia</span></div>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <p class="slides-label">Condiciones</p>
+      <div class="lista slides-cuerpo" style="margin-top:24px;">
+        <div class="item"><div class="marcador"></div><span>Validez: <span class="dato">[dato]</span> días</span></div>
+        <div class="item"><div class="marcador"></div><span>Inicio: <span class="dato">[dato]</span></span></div>
+        <div class="item"><div class="marcador"></div><span>Facturación mensual</span></div>
+        <div class="item"><div class="marcador"></div><span>Ajuste: <span class="dato">[dato]</span></span></div>
+        <div class="item"><div class="marcador"></div><span>Cambios con aviso previo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Bloque de contacto con 3 personas (M10): columnas; el web una vez, debajo de la fila -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Equipo</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Quiénes los acompañan</span><span class="tono-2">en cada etapa</span></h1>
+  </div>
+  <div class="contenido desde-col-1 ancho-12" style="display:flex; flex-direction:column;">
+    <div style="flex:1; display:flex; gap:var(--slides-gutter);">
+      <div class="tarjeta p4a" style="flex:1;">
+        <div><p class="slides-titulo-tarjeta">Pilar Dubiau</p><p class="slides-label" style="margin-top:12px;">Co-founder</p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span>pilar@osarevops.com</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span>12345678</span></div>
+        </div>
+      </div>
+      <div class="tarjeta p4a" style="flex:1;">
+        <div><p class="slides-titulo-tarjeta"><span class="dato">[dato]</span></p><p class="slides-label" style="margin-top:12px;"><span class="dato">[dato]</span></p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+        </div>
+      </div>
+      <div class="tarjeta p4a" style="flex:1;">
+        <div><p class="slides-titulo-tarjeta"><span class="dato">[dato]</span></p><p class="slides-label" style="margin-top:12px;"><span class="dato">[dato]</span></p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-dato slides-cuerpo" style="margin-top:var(--titular-a-contenido);"><!--osa-inline-svg:icons.web;width=32;height=32;stroke-width=3--><span>osarevops.com</span></div>
+  </div>
+</section>
+
+<!-- 12 · Bloque de contacto con 4 personas (M10): 2×2; cada tarjeta, nombre y cargo a la izquierda y datos a la derecha -->
+<section class="slide">
+  <div class="p7-izq"><div class="p7-pill"><span class="slides-label">Equipo</span></div></div>
+  <div class="p7-sello"><!--osa-inline-svg:logo.sello_navy_svg;width=48;height=48--></div>
+  <div class="titular">
+    <h1 class="slides-h1"><span class="tono-1">Quiénes los acompañan</span><span class="tono-2">en cada etapa</span></h1>
+  </div>
+  <div class="contenido desde-col-1 ancho-12" style="display:flex; flex-direction:column;">
+    <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:var(--slides-gutter);">
+      <div class="tarjeta p4a contacto-fila">
+        <div><p class="slides-titulo-tarjeta">Pilar Dubiau</p><p class="slides-label" style="margin-top:12px;">Co-founder</p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span>pilar@osarevops.com</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span>12345678</span></div>
+        </div>
+      </div>
+      <div class="tarjeta p4a contacto-fila">
+        <div><p class="slides-titulo-tarjeta"><span class="dato">[dato]</span></p><p class="slides-label" style="margin-top:12px;"><span class="dato">[dato]</span></p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+        </div>
+      </div>
+      <div class="tarjeta p4a contacto-fila">
+        <div><p class="slides-titulo-tarjeta"><span class="dato">[dato]</span></p><p class="slides-label" style="margin-top:12px;"><span class="dato">[dato]</span></p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+        </div>
+      </div>
+      <div class="tarjeta p4a contacto-fila">
+        <div><p class="slides-titulo-tarjeta"><span class="dato">[dato]</span></p><p class="slides-label" style="margin-top:12px;"><span class="dato">[dato]</span></p></div>
+        <div>
+          <div class="contacto-dato slides-cuerpo"><!--osa-inline-svg:icons.mail;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+          <div class="contacto-dato slides-cuerpo" style="margin-top:16px;"><!--osa-inline-svg:icons.telefono;width=32;height=32;stroke-width=3--><span class="dato">[dato]</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-dato slides-cuerpo" style="margin-top:var(--titular-a-contenido);"><!--osa-inline-svg:icons.web;width=32;height=32;stroke-width=3--><span>osarevops.com</span></div>
+  </div>
+</section>
+
+</body>
+</html>

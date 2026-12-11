@@ -726,8 +726,8 @@ def full_v2_plan() -> dict:
                 ]},
                 {"type": "heading", "style": "h3", "text": "Subtítulo"},
                 {"type": "figures", "items": [
-                    {"value": "[dato]", "label": "descriptor"},
-                    {"value": "[dato]", "label": "descriptor", "highlight": True},
+                    {"value": "41%", "label": "descriptor"},
+                    {"value": "23%", "label": "descriptor", "highlight": True},
                 ]},
             ],
         },
@@ -856,10 +856,11 @@ class FontEmbeddingTests(unittest.TestCase):
 
 class TypeScaleTests(unittest.TestCase):
     def test_tracking_comes_from_tokens_and_approved_overrides(self):
-        overrides = load_config()["typography"]["style_overrides"]
-        self.assertEqual(overrides["a4-display"]["letterSpacing"], "-0.03em")
-        self.assertEqual(overrides["a4-h1"]["letterSpacing"], "-0.025em")
-        self.assertEqual(overrides["a4-h2"]["letterSpacing"], "-0.022em")
+        # El tracking de titulares ya está publicado en tokens.json: sin overrides.
+        self.assertEqual(load_config()["typography"]["style_overrides"] or {}, {})
+        self.assertEqual(token_style("a4-display")["letterSpacing"], "-0.03em")
+        self.assertEqual(token_style("a4-h1")["letterSpacing"], "-0.025em")
+        self.assertEqual(token_style("a4-h2")["letterSpacing"], "-0.022em")
         styles = load_type_styles(load_osa_config(CONFIG))
         self.assertAlmostEqual(styles["display"].tracking_em, -0.03)
         self.assertAlmostEqual(styles["h1"].tracking_em, -0.025)
@@ -977,9 +978,12 @@ class PageFurnitureTests(unittest.TestCase):
             # El sello ya no va en el flujo.
             self.assertFalse(xp(self.document.element.body, ".//wp:inline"))
 
-    def test_cover_and_closing_have_no_page_number(self):
-        for index in (0, 3):
-            self.assertEqual(self.instr(self.document.sections[index].footer._element), "")
+    def test_cover_has_no_page_number_and_closing_does(self):
+        # Solo la portada (y el one-pager) van sin número; el cierre es interno.
+        self.assertEqual(self.instr(self.document.sections[0].footer._element), "")
+        closing = self.document.sections[3]
+        self.assertEqual(self.instr(closing.footer._element), "PAGE NUMPAGES")
+        self.assertIn("Contacto", text_of(closing.header._element))
 
     def test_cover_sello_eje_line_and_bottom_group(self):
         sellos = {t["name"]: float(t["value"].rstrip("px")) for t in tokens_json()["sello"]["tokens"]}
@@ -1019,9 +1023,12 @@ class PageFurnitureTests(unittest.TestCase):
 
 class A4ModuleTests(unittest.TestCase):
     def test_two_tone_title_is_two_paragraphs_without_gap(self):
-        document = make_builder(full_v2_plan()).build()
-        paragraphs = [p for p in document.paragraphs if p.text in ("Tono uno", "tono dos")]
-        self.assertEqual([p.text for p in paragraphs], ["Tono uno", "tono dos"])
+        first, second = "Plan de ingresos", "listo para escalar"
+        document = make_builder(v2_plan({"kind": "cover", "crystal": "cristales.diagonal_claro",
+                                         "blocks": [{"type": "title", "text": first,
+                                                     "second_tone": second}]})).build()
+        paragraphs = [p for p in document.paragraphs if p.text in (first, second)]
+        self.assertEqual([p.text for p in paragraphs], [first, second])
         self.assertEqual(hex6(str(paragraphs[0].runs[0].font.color.rgb)), hex6(role_value("title")))
         self.assertEqual(hex6(str(paragraphs[1].runs[0].font.color.rgb)),
                          hex6(role_value("title_second_tone")))
@@ -1036,7 +1043,9 @@ class A4ModuleTests(unittest.TestCase):
         document = builder.build()
         by_text = {p.text: p for p in document.paragraphs}
         g = builder.geo
-        expected = g["content_w"] - (8 * g["col"] + 7 * g["gutter"])
+        expected = g["content_w"] - float(
+            next(t["value"] for t in tokens_json()["spacing"]["tokens"]
+                 if t["name"] == "a4-texto-corrido").rstrip("px"))
         self.assertAlmostEqual(by_text["Ocho columnas"].paragraph_format.right_indent.pt,
                                expected * 0.75, delta=0.1)
         self.assertIn(by_text["Ancho completo"].paragraph_format.right_indent, (None, 0))
@@ -1110,13 +1119,14 @@ if __name__ == "__main__":
 
 
 def test_process_rejects_word_that_does_not_fit_and_accepts_2x2():
-    """Una palabra que no entra entera en la columna no come el padding: el
-    plan se rechaza con la indicación de pasar a 2×2, y el 2×2 se arma."""
+    """Una palabra que no entra entera en la columna (ni tomando hasta la
+    mitad del padding) no achica el título: el plan se rechaza con la
+    indicación de pasar a 2×2, y el 2×2 se arma."""
     import pytest
     stages = [
         {"stage": "Diagnóstico", "title": "Diagnóstico", "body": "Relevamos.", "deliverable": "mapa"},
         {"stage": "Diseño", "title": "Diseño", "body": "Definimos.", "deliverable": "playbook"},
-        {"stage": "Implementación", "title": "Implementación", "body": "Configuramos.", "deliverable": "CRM"},
+        {"stage": "Reimplementaciones", "title": "Reimplementaciones", "body": "Configuramos.", "deliverable": "CRM"},
         {"stage": "Adopción", "title": "Adopción", "body": "Acompañamos.", "deliverable": "forecast"},
     ]
 
@@ -1126,3 +1136,366 @@ def test_process_rejects_word_that_does_not_fit_and_accepts_2x2():
     with pytest.raises(ValueError, match="2×2"):
         make_builder(plan({"type": "process", "items": stages})).build()
     make_builder(plan({"type": "process", "columns": 2, "items": stages})).build()
+
+
+# ---------------------------------------------------------------------------
+# Respuestas del sistema de diseño (11/12/2026) y piezas nuevas
+# ---------------------------------------------------------------------------
+
+import pytest
+
+
+def spacing_token(name: str) -> float:
+    return float(next(t["value"] for t in tokens_json()["spacing"]["tokens"]
+                      if t["name"] == name).rstrip("px"))
+
+
+def anchors(document, name: str, root=None) -> list:
+    root = document.element.body if root is None else root
+    return [a for a in xp(root, ".//wp:anchor")
+            if a.find("wp:docPr", NS).get("name").startswith(name)]
+
+
+def ext(anchor) -> tuple[float, float]:
+    e = anchor.find("wp:extent", NS)
+    return int(e.get("cx")) / EMU_PER_PX, int(e.get("cy")) / EMU_PER_PX
+
+
+def pos(anchor) -> tuple[float, float]:
+    return (int(anchor.find("wp:positionH/wp:posOffset", NS).text) / EMU_PER_PX,
+            int(anchor.find("wp:positionV/wp:posOffset", NS).text) / EMU_PER_PX)
+
+
+def fill_of(anchor) -> str | None:
+    vals = xp(anchor, "./wp:docPr/../a:graphic//wps:spPr/a:solidFill/a:srgbClr/@val")
+    return vals[0] if vals else None
+
+
+def stroke_of(anchor) -> str | None:
+    vals = xp(anchor, ".//wps:spPr/a:ln/a:solidFill/a:srgbClr/@val")
+    return vals[0] if vals else None
+
+
+def content(*blocks, section="Sección") -> dict:
+    return {"kind": "content", "section": section, "blocks": list(blocks)}
+
+
+STAGES = [
+    {"title": "Diagnóstico", "body": "a", "deliverable": "x"},
+    {"title": "Diseño", "body": "b", "deliverable": "y"},
+    {"title": "Implementación", "body": "c", "deliverable": "z"},
+    {"title": "Adopción", "body": "d", "deliverable": "w"},
+]
+
+
+class DesignAnswersTests(unittest.TestCase):
+    def test_layout_values_come_from_tokens(self):
+        builder = make_builder(v2_plan(content({"type": "title", "text": "T"})))
+        document = builder.build()
+        section = document.sections[0]
+        self.assertAlmostEqual(int(section.top_margin) / EMU_PER_PX,
+                               spacing_token("a4-titular-desde"), places=1)
+        self.assertEqual(builder.title_gap, spacing_token("a4-titular-a-contenido"))
+        pill = anchors(document, "OSA pill", section.header._element)[0]
+        self.assertAlmostEqual(ext(pill)[1], spacing_token("a4-pill-alto"), places=1)
+        self.assertEqual(builder.pill_pad, spacing_token("a4-pill-padding"))
+        self.assertEqual(builder.chip_px, spacing_token("a4-chip"))
+        self.assertEqual(builder.process_pad, spacing_token("a4-p8-padding"))
+        self.assertEqual(builder.running_text_w, spacing_token("a4-texto-corrido"))
+        self.assertEqual(builder.style("cifra_serie").token, "a4-cifra-serie")
+
+    def test_eje_line_height_and_split_come_from_token(self):
+        document = make_builder(full_v2_plan()).build()
+        eje = anchors(document, "OSA línea del eje")[:3]
+        h = spacing_token("linea-eje-alto-a4")
+        widths = [ext(a)[0] for a in eje]
+        self.assertTrue(all(abs(ext(a)[1] - h) < 0.01 for a in eje))
+        total = sum(widths)
+        self.assertEqual([round(w / total * 100) for w in widths], [40, 30, 30])
+
+    def test_p8_implementacion_fits_four_columns(self):
+        builder = make_builder(v2_plan(content({"type": "process", "items": STAGES})))
+        document = builder.build()
+        cards = anchors(document, "OSA etapa")
+        self.assertEqual(len(cards), 4)
+        self.assertEqual(len({pos(c)[1] for c in cards}), 1)  # una sola fila
+
+    def test_p8_sequence_mode_borders(self):
+        document = make_builder(v2_plan(content({"type": "process", "items": STAGES}))).build()
+        cards = anchors(document, "OSA etapa")
+        self.assertEqual([stroke_of(c) for c in cards], [hex6(role_value("line")), None, None, None])
+        self.assertEqual([fill_of(c) for c in cards],
+                         [hex6(role_value(r)) for r in ("page", "card", "data", "block")])
+
+    def test_p8_current_mode_all_navy_borders_and_current_filled(self):
+        document = make_builder(v2_plan(content(
+            {"type": "process", "mode": "current", "current": 1, "items": STAGES}))).build()
+        cards = anchors(document, "OSA etapa")
+        self.assertEqual([fill_of(c) for c in cards],
+                         [hex6(role_value(r)) for r in ("page", "block", "page", "page")])
+        for i, c in enumerate(cards):
+            if i != 1:
+                self.assertEqual(stroke_of(c), hex6(role_value("title")))
+        pills = anchors(document, "OSA pill")
+        pill_fills = [fill_of(p) for p in pills]
+        self.assertEqual(pill_fills.count(hex6(role_value("block"))), 1)
+
+    def test_sixty_percent_rule_on_every_p4_card(self):
+        for numbered in (False, True):
+            builder = make_builder(v2_plan(content({"type": "cards", "numbered": numbered, "items": [
+                {"title": "Título de tarjeta", "body": "Un texto de varias palabras para medir el bloque."},
+                {"title": "Otro", "body": "Corto."}]})))
+            document = builder.build()
+            card = anchors(document, "OSA tarjeta")[0]
+            card_h = ext(card)[1]
+            card_x = pos(card)[0]
+            texts = [a for a in anchors(document, "OSA texto")
+                     if card_x < pos(a)[0] < card_x + ext(card)[0]]
+            title_body = sorted(texts, key=lambda a: pos(a)[1])[-2:]
+            top = pos(title_body[0])[1]
+            bottom = pos(title_body[1])[1] + ext(title_body[1])[1] - 2
+            self.assertLessEqual(bottom - top, 0.6 * card_h + 0.5, f"numbered={numbered}")
+
+    def test_unconfirmed_p6_figure_is_omitted(self):
+        builder = make_builder(v2_plan(content({"type": "figures", "items": [
+            {"value": "[dato]", "label": "descriptor", "highlight": True}]})))
+        document = builder.build()
+        self.assertFalse(anchors(document, "OSA cifra destacada"))
+        self.assertNotIn("[dato]", text_of(document.element.body))
+        self.assertTrue(any("sin confirmar" in w for w in builder.warnings))
+
+    def test_dato_in_text_has_surrounding_size(self):
+        document = make_builder(v2_plan(content(
+            {"type": "body", "style": "lead", "text": "Inversión: [dato]."}))).build()
+        runs = document.paragraphs[0].runs
+        sizes = {r.font.size.pt for r in runs}
+        self.assertEqual(len(sizes), 1)
+
+    def test_closing_is_internal_with_h1_header_and_number(self):
+        builder = make_builder(v2_plan(
+            content({"type": "title", "text": "x"}),
+            {"kind": "closing", "section": "Contacto", "blocks": [
+                {"type": "title", "text": "Empecemos", "second_tone": "por un proceso concreto"},
+                {"type": "contacts"}]}))
+        document = builder.build()
+        closing = document.sections[1]
+        self.assertIn("Contacto", text_of(closing.header._element))
+        self.assertIn("NUMPAGES", " ".join(t.text for t in closing.footer._element.iter(qn("w:instrText"))))
+        para = next(p for p in document.paragraphs if p.text.startswith("Empecemos"))
+        self.assertAlmostEqual(para.runs[0].font.size.pt,
+                               float(token_style("a4-h1")["fontSize"].rstrip("px")) * 0.75)
+
+    def test_two_tones_join_when_they_fit_in_one_line(self):
+        document = make_builder(v2_plan(content(
+            {"type": "title", "text": "Cronograma", "second_tone": "de ejemplo"}))).build()
+        para = next(p for p in document.paragraphs if "Cronograma" in p.text)
+        self.assertEqual(para.text, "Cronograma de ejemplo")
+        colors = [hex6(str(r.font.color.rgb)) for r in para.runs]
+        self.assertEqual(colors, [hex6(role_value("title")), hex6(role_value("title_second_tone"))])
+
+    def test_contacts_default_from_config(self):
+        cfg = load_config()["contact"]
+        document = make_builder(v2_plan({"kind": "closing", "section": "C", "blocks": [
+            {"type": "contacts"}]})).build()
+        body = text_of(document.element.body)
+        for key in ("name", "role", "email", "phone"):
+            self.assertIn(str(cfg["default"][key]), body)
+        self.assertIn(cfg["web"], body)
+
+    def test_cover_crystal_up_to_two_thirds_of_width(self):
+        builder = make_builder(v2_plan({"kind": "cover", "crystal": "cristales.diagonal_claro",
+                                        "blocks": [{"type": "title", "text": "T"}]}))
+        document = builder.build()
+        crystal = anchors(document, "OSA cristal")[0]
+        self.assertLessEqual(ext(crystal)[0], builder.geo["page_w"] * 2 / 3 + 0.5)
+
+    def test_closing_crystal_between_third_and_half_and_64_from_text(self):
+        from docx.image.image import Image
+
+        builder = make_builder(v2_plan({"kind": "closing", "section": "C",
+                                        "crystal": {"asset": "cristales.uno_celeste_claro"},
+                                        "blocks": [{"type": "title", "text": "Empecemos"},
+                                                   {"type": "body", "style": "lead", "width": 6,
+                                                    "text": "Texto."}]}))
+        document = builder.build()
+        crystal = anchors(document, "OSA cristal")[0]
+        page_h = builder.geo["page_h"]
+        w, h = ext(crystal)
+        self.assertGreaterEqual(h, page_h / 3 - 0.5)
+        self.assertLessEqual(h, page_h / 2 + 0.5)
+        x, _ = pos(crystal)
+        self.assertGreaterEqual(x, builder.geo["left"] + builder.span(6) + 64 - 0.5)
+        self.assertGreater(x + w, builder.geo["page_w"])  # sale por el borde derecho
+        source = CONFIG.parent / load_config()["assets"]["cristales"]["uno_celeste_claro"]
+        self.assertLessEqual(w, Image.from_file(str(source)).px_width)
+
+
+class NewPiecesTests(unittest.TestCase):
+    def test_table_grid_header_and_separators(self):
+        builder = make_builder(v2_plan(content({"type": "table", "columns": [3, 5, 4],
+                                                "header": ["Etapa", "Hallazgo", "Evidencia"],
+                                                "rows": [["A", "B", "[dato]"], ["C", "D", "E"]]})))
+        document = builder.build()
+        tbl = document.element.body.find(qn("w:tbl"))
+        self.assertIsNotNone(tbl)
+        cols = [int(c.get(qn("w:w"))) / 20 / 0.75 for c in tbl.iter(qn("w:gridCol"))]
+        g = builder.geo
+        self.assertAlmostEqual(cols[0], builder.span(3) + g["gutter"], delta=0.2)
+        self.assertAlmostEqual(cols[2], builder.span(4), delta=0.2)
+        self.assertAlmostEqual(sum(cols), g["content_w"], delta=0.5)
+        rows = tbl.findall(qn("w:tr"))
+        self.assertEqual(len(rows), 3)
+        head = rows[0]
+        self.assertIsNotNone(head.find(f"{qn('w:trPr')}/{qn('w:tblHeader')}"))
+        label_rpr = head.find(f".//{qn('w:rPr')}")
+        self.assertIsNotNone(label_rpr.find(qn("w:caps")))
+        for tr in rows:
+            for tc in tr.findall(qn("w:tc")):
+                bottom = tc.find(f"{qn('w:tcPr')}/{qn('w:tcBorders')}/{qn('w:bottom')}")
+                self.assertEqual(bottom.get(qn("w:color")), hex6(role_value("line")))
+                self.assertEqual(bottom.get(qn("w:sz")), "6")  # 1 px = 0,75 pt
+                self.assertIsNone(tc.find(f"{qn('w:tcPr')}/{qn('w:shd')}"))
+        top = rows[1].find(f".//{qn('w:tcMar')}/{qn('w:top')}")
+        self.assertEqual(int(top.get(qn("w:w"))), round(10 * 0.75 * 20))
+        with pytest.raises(ValueError, match="add up"):
+            make_builder(v2_plan(content({"type": "table", "columns": [3, 5],
+                                          "header": ["a", "b"], "rows": [["1", "2"]]}))).build()
+
+    def test_index_rows_number_boxes_and_auto_pages(self):
+        document = make_builder(v2_plan(
+            content({"type": "index", "items": [{"title": "Diagnóstico"}, {"title": "Propuesta"}]},
+                    section="Índice"),
+            content({"type": "title", "text": "a"}, section="Diagnóstico"),
+            content({"type": "title", "text": "b"}, section="Propuesta"))).build()
+        boxes = anchors(document, "OSA índice número")
+        self.assertEqual(len(boxes), 2)
+        for b in boxes:
+            self.assertEqual(ext(b), (32.0, 32.0))
+            self.assertEqual(fill_of(b), hex6(role_value("page")))
+            self.assertEqual(stroke_of(b), hex6(role_value("line")))
+        ys = [pos(b)[1] for b in boxes]
+        self.assertAlmostEqual(ys[1] - ys[0], 56, places=1)
+        self.assertEqual(len(anchors(document, "OSA índice separador")), 1)
+        body = text_of(document.element.body)
+        self.assertIn("01", body)
+        self.assertIn("2", body)
+        self.assertIn("3", body)
+
+    def test_divider_page(self):
+        builder = make_builder(v2_plan(
+            content({"type": "title", "text": "a"}),
+            {"kind": "divider", "section": "Diagnóstico", "number": "02", "title": "Diagnóstico",
+             "crystal": {"asset": "cristales.dispersos_claro"}}))
+        document = builder.build()
+        section = document.sections[1]
+        self.assertIn("Diagnóstico", text_of(section.header._element))
+        self.assertIn("NUMPAGES", " ".join(t.text for t in section.footer._element.iter(qn("w:instrText"))))
+        number = anchors(document, "OSA divisor número")[0]
+        title = anchors(document, "OSA divisor título")[0]
+        self.assertAlmostEqual(pos(title)[1] - pos(number)[1],
+                               builder.style("display").line_px + 32, places=1)
+        crystal = anchors(document, "OSA cristal")[0]
+        self.assertTrue(xp(crystal, ".//a:xfrm[@flipH='1']"))  # espejado
+        self.assertGreater(pos(crystal)[0] + ext(crystal)[0], builder.geo["page_w"])
+        self.assertTrue(any("12 páginas" in w for w in builder.warnings))
+
+    def test_button_is_navy_pill_44_with_link(self):
+        document = make_builder(v2_plan({"kind": "closing", "section": "C", "blocks": [
+            {"type": "title", "text": "T"},
+            {"type": "button", "text": "Agendá una reunión", "url": "https://example.com"}]})).build()
+        button = anchors(document, "OSA botón")[0]
+        self.assertEqual(ext(button)[1], 44)
+        self.assertEqual(fill_of(button), hex6(role_value("block")))
+        self.assertTrue(xp(button, ".//w:hyperlink"))
+        color = xp(button, ".//w:r/w:rPr/w:color/@w:val")[0]
+        self.assertEqual(color, hex6(role_value("on_block")))
+
+    def chart(self, **block):
+        block = {"type": "chart", "title": "Título, en %", **block}
+        builder = make_builder(v2_plan(content(block)))
+        return builder, builder.build()
+
+    def test_g2_bars_series_and_highlight(self):
+        items = [{"label": "A", "value": 62}, {"label": "B", "value": 41}, {"label": "C", "value": 23}]
+        builder, document = self.chart(kind="G2", highlight=2, items=items, width=12)
+        bars = anchors(document, "OSA barra")
+        self.assertEqual([fill_of(b) for b in bars],
+                         [hex6(role_value("data"))] * 2 + [hex6(role_value("block"))])
+        col = builder.geo["content_w"] / 3
+        self.assertAlmostEqual(ext(bars[0])[0], col * 0.56, places=1)
+        self.assertTrue(all(xp(b, ".//a:prstGeom[@prst='round2SameRect']") for b in bars))
+        title = anchors(document, "OSA gráfico título")[0]
+        self.assertTrue(xp(title, ".//w:caps"))  # label suelto, sin pill
+        self.assertFalse(anchors(document, "OSA pill"))
+        with pytest.raises(ValueError, match="dato"):
+            self.chart(kind="G2", items=[{"label": "A", "value": "[dato]"}])
+
+    def test_other_charts_build(self):
+        cases = [
+            dict(kind="G1", categories=["a", "b", "c"], series=[
+                {"name": "x", "values": [1, 2, 3], "projection_from": 1},
+                {"name": "y", "role": "secondary", "values": [1, 1, 2]}]),
+            dict(kind="G3", items=[{"label": "a", "value": 4}, {"label": "b", "value": 9}]),
+            dict(kind="G4", segments=["a", "b", "c"], items=[{"label": "T1", "values": [1, 2, 3]}]),
+            dict(kind="G5", highlight=0, items=[{"label": "a", "value": 60}, {"label": "b", "value": 40}]),
+            dict(kind="G7", items=[{"period": "T1", "value": 1}, {"period": "T2", "value": 2}]),
+        ]
+        for case in cases:
+            with self.subTest(kind=case["kind"]):
+                _, document = self.chart(**case)
+                self.assertTrue(anchors(document, "OSA gráfico título"))
+        _, document = self.chart(**cases[0])
+        dashed = [a for a in anchors(document, "OSA línea de dato") if xp(a, ".//a:custDash")]
+        self.assertEqual(len(dashed), 1)
+        self.assertTrue(anchors(document, "OSA leyenda"))
+
+    def test_diagrams_build_on_base_panel(self):
+        fields = [{"name": "Entregable", "value": "[dato]"}]
+        cases = [
+            dict(kind="D1", core={"title": "Núcleo", "fields": fields},
+                 items=[{"title": "A", "fields": fields}, {"side": "right", "title": "B", "fields": fields}]),
+            dict(kind="D2", items=[{"title": "A", "state": "done", "fields": fields},
+                                   {"title": "B", "state": "current", "fields": fields},
+                                   {"title": "C", "state": "pending", "fields": fields}]),
+            dict(kind="D3", stages=["a", "b"], items=[{"name": "P", "states": ["done", "current"]}]),
+            dict(kind="D4", items=[{"label": "a", "value": 60}, {"label": "b", "value": 20}],
+                 highlight=1, annotation={"index": 1, "text": "nota"}),
+            dict(kind="D5", items=[{"text": "A", "x": 0.2, "y": 0.8, "selected": True}]),
+            dict(kind="D6", weeks=4, today=2, items=[{"name": "A", "start": 1, "end": 2},
+                                                     {"name": "B", "start": 3, "end": 4}]),
+        ]
+        for case in cases:
+            with self.subTest(kind=case["kind"]):
+                document = make_builder(v2_plan(content(
+                    {"type": "diagram", "note": "Estado ilustrativo", **case}))).build()
+                panel = anchors(document, "OSA panel")[0]
+                self.assertEqual(fill_of(panel), hex6(role_value("base")))
+                self.assertIsNone(stroke_of(panel))
+                self.assertTrue(anchors(document, "OSA ilustrativo"))
+        document = make_builder(v2_plan(content({"type": "diagram", **cases[1]}))).build()
+        self.assertTrue(anchors(document, "OSA nodo completado"))
+        self.assertTrue(anchors(document, "OSA nodo en proceso"))
+        self.assertTrue(anchors(document, "OSA nodo pendiente"))
+
+    def test_diagram_never_with_crystal(self):
+        with pytest.raises(ValueError, match="cristal"):
+            make_builder(v2_plan({"kind": "closing", "section": "C",
+                                  "crystal": "cristales.uno_celeste_claro", "blocks": [
+                                      {"type": "diagram", "kind": "D5", "items": [{"text": "A"}]}]})).build()
+
+    def test_proposal_rules_warn_about_index(self):
+        plan = v2_plan(
+            {"kind": "cover", "crystal": "cristales.diagonal_claro", "blocks": [{"type": "title", "text": "T"}]},
+            content({"type": "index", "items": [{"title": "x", "page": 3}]}),
+            {"kind": "closing", "section": "C", "blocks": [{"type": "title", "text": "x"}]})
+        plan["document"]["format"] = "propuesta"
+        builder = make_builder(plan)
+        builder.build()
+        self.assertTrue(any("sin índice" in w for w in builder.warnings))
+
+    def test_more_than_one_navy_per_page_warns(self):
+        builder = make_builder(v2_plan(content(
+            {"type": "cards", "items": [{"title": "a", "highlight": True}, {"title": "b"}]},
+            {"type": "button", "text": "CTA"})))
+        builder.build()
+        self.assertTrue(any("navy" in w for w in builder.warnings))

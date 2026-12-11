@@ -1,6 +1,6 @@
 # 13 · Reserva (fuera del estándar)
 
-Es un banco de alternativas para emergencias. **Se usa solo si se pide explícitamente por código.** Cada pieza respeta las decisiones cerradas (sin degradados ni brillos, logo con círculo, nada reiterado), salvo la regla que reemplaza. Las piezas sobre #1E2B35 (R-16 a R-19 y R-21) son la única forma válida de usar oscuro a sangre, y en ellas el sello va en su versión blanca.
+Es un banco de alternativas para emergencias. **Se usa solo si se pide explícitamente por código.** Cada pieza respeta las reglas del sistema (sin degradados en superficies ni brillos, logo con círculo, nada reiterado), salvo la regla que reemplaza. En las piezas sobre #1E2B35 (R-16 a R-19 y R-21) el sello va en su versión blanca. Fuera de la Reserva, el navy a sangre solo va donde lo permite el principio 1 de `01_Sistema.md`.
 
 | Código | Pieza | Cuándo te salva | Reemplaza a |
 |---|---|---|---|
@@ -9,7 +9,6 @@ Es un banco de alternativas para emergencias. **Se usa solo si se pide explícit
 | R-03 | Agenda repetida antes de cada divisor, con la sección actual destacada | Presentaciones largas o con interrupciones | Agenda solo al inicio |
 | R-04 | Segmento #FFFFFF con contorno dentro de una superficie blanca | Gráfico de 4 niveles dentro de #FFFFFF | Escala de 3 niveles |
 | R-05 | G3 con todas las cifras fuera de la barra | Cifras largas o que cambian entre versiones | G3 con cifra dentro |
-| R-06 | Bloque centrado en la zona útil | Bloque de poco alto pegado al pie | Anclaje inferior |
 | R-07 | Texto corrido anclado abajo | Lista o párrafo junto a un bloque anclado | Texto centrado |
 | R-08 | Ficha en 3 slides fijas | Catálogo comparable en paralelo | M7 de 2 o 3 slides |
 | R-09 | Check con nodo relleno en M8 | Baja resolución (videollamada) | Ícono Check |
@@ -30,7 +29,7 @@ Es un banco de alternativas para emergencias. **Se usa solo si se pide explícit
 
 **Por decisión de marca**
 
-- Degradados de cualquier tipo: luz de marca, panel teñido, "Atmósfera", degradado lineal, degradado a sangre.
+- Degradados en superficies: luz de marca, panel teñido, "Atmósfera", degradado a sangre. (En líneas sí se permiten, `03_Color.md`.)
 - Brillos en botones u otros elementos.
 - Logo sin círculo, en versión horizontal, recoloreado o con efectos.
 - Datos reiterados en una pieza.
@@ -41,7 +40,7 @@ Es un banco de alternativas para emergencias. **Se usa solo si se pide explícit
 - Dato clave #A9C6DA sobre fondo claro.
 - Filete #A9C6DA sobre claro.
 - #6A8DA4 por debajo de 24 px.
-- Segundo tono #6A8DA4 sobre #1E2B35 (≈2,2:1).
+- Segundo tono #6A8DA4 sobre #1E2B35: sobre navy, el segundo tono es #A9C6DA.
 - Pills #6A8DA4 con label.
 - Hitos sobre la fila de su fase.
 - Íconos ambiguos.

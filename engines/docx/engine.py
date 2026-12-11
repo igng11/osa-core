@@ -292,6 +292,7 @@ A4_TYPE_STYLES = {
     "label": "a4-label",
     "dato": "a4-dato-eje",
     "cifra": "a4-cifra",
+    "cifra_serie": "a4-cifra-serie",
     "numero": "tarjeta-numero-a4",
 }
 
@@ -475,6 +476,34 @@ def get_token_group(config: dict[str, Any], group: str) -> dict[str, str]:
     }
 
 
+def get_token_entry(config: dict[str, Any], group: str, name: str) -> dict[str, Any]:
+    """Full token (value, usage...) of a tokens.json group with a ``tokens`` list."""
+    tokens = load_identity_tokens(config)
+    for t in tokens.get(group, {}).get("tokens", []):
+        if isinstance(t, dict) and t.get("name") == name:
+            return t
+    raise KeyError(f"tokens.json#{group} has no token '{name}'")
+
+
+def get_token_shares(config: dict[str, Any], group: str, name: str) -> list[float]:
+    """Split published in a token note as 'NN/NN/NN' (e.g. the eje line
+    '40/30/30'), as fractions. Falls back to the note of the slides token of
+    the same family when the A4 one only says 'mismo reparto'."""
+    import re
+
+    entry = get_token_entry(config, group, name)
+    match = re.search(r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)", str(entry.get("usage", "")))
+    if not match:
+        match = re.findall(r"(\d+)\s*%", str(entry.get("usage", "")))
+        parts = [float(m) for m in match]
+    else:
+        parts = [float(m) for m in match.groups()]
+    if len(parts) < 2:
+        raise ValueError(f"Token '{name}' does not publish a split (NN/NN/NN)")
+    total = sum(parts)
+    return [p / total for p in parts]
+
+
 def get_token_px(config: dict[str, Any], group: str, name: str) -> float:
     values = get_token_group(config, group)
     if name not in values:
@@ -554,17 +583,31 @@ def wrap_lines(text: str, style: TypeStyle, width_px: float) -> list[str]:
 
 def box_width_px(text: str, style: TypeStyle, width_px: float) -> float:
     """Width for a text box: ``width_px`` unless one word is longer than
-    that, in which case Word would split the word; the box then grows into
-    the padding just enough to keep the word whole."""
-    longest = max((text_width_px(w, style) for w in str(text).split()), default=0.0)
-    return max(float(width_px), longest / _WRAP_SAFETY + 2)
+    that, in which case Word would split the word; the box then grows just
+    enough to keep the word whole (exact advance, see ``overflowing_word``)."""
+    longest = max((word_width_px(w, style) for w in str(text).split()), default=0.0)
+    return max(float(width_px), longest + 2)
 
 
-def overflowing_word(text: str, style: TypeStyle, width_px: float) -> str | None:
-    """First word that does not fit whole in ``width_px`` (None if all fit).
-    Used to reject layouts where a box would have to eat its padding."""
+def word_width_px(word: str, style: TypeStyle) -> float:
+    """Advance of a single word without the tracking after its last letter
+    (it is space after the word, not ink). A lone word is never wrapped by
+    Word unless it is wider than the line, so it is measured exactly, without
+    the safety factor used for multi-word wrapping."""
+    word = str(word)
+    if not word:
+        return 0.0
+    return text_width_px(word, style) - style.tracking_px
+
+
+def overflowing_word(
+    text: str, style: TypeStyle, width_px: float, allowance_px: float = 0.0
+) -> str | None:
+    """First word that does not fit whole in ``width_px`` + ``allowance_px``
+    (None if all fit). ``allowance_px`` is the part of the padding a long
+    word may take (see plan_builder.WORD_PADDING_SHARE)."""
     for word in str(text).split():
-        if text_width_px(word, style) / _WRAP_SAFETY > float(width_px):
+        if word_width_px(word, style) + 2 > float(width_px) + float(allowance_px):
             return word
     return None
 

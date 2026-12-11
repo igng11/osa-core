@@ -45,7 +45,3 @@ Sin esos archivos online, el sello y los chips se ven rotos en el correo.
 - Firma armada como una sola imagen.
 - Datos repetidos.
 - Avisos legales largos.
-
-## Base v3
-
-Nombre #1E2B35 y apellido #6A8DA4, datos #1E2B35, línea del eje #1E2B35 · #6A8DA4 · #A9C6DA y sello navy #1E2B35 (decisiones 36 y 37). **Pendiente:** los chips PNG siguen en la paleta anterior (#A5D1ED con ícono #304A5B) hasta que se rehagan junto con los cristales.

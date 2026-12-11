@@ -1,8 +1,8 @@
 # PostVertical
 
-Post de LinkedIn de 1200×1500, tipo pasos: H1 Light en dos tonos y, a 64, cuatro filas con bloques numerados en secuencia del eje. Todo forma un grupo centrado verticalmente.
+Post de LinkedIn de 1200×1500, tipo pasos: H1 en dos tonos y cuatro filas con su número en una caja, en la progresión de la secuencia (#FFFFFF con contorno → #D9DFE6 → #A9C6DA → #1E2B35).
 
-- Secuencia: #FFFFFF con contorno → #A5D1ED → #6A8DA4 → #304A5B. La cifra va en 32 Light (#FFFFFF sobre los dos niveles oscuros: ≥32 px).
 - Título de fila en H3 44 y cuerpo 32.
+- Filas con separadores de 1 px #B9C4CE.
 - Sirve como página de un carrusel.
 - Exportación completa: `exports/post-1200x1500.html`.

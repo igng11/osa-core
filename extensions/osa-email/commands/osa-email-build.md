@@ -16,6 +16,8 @@ $ARGUMENTS
   firmas 12, posts/banners/imagen para compartir 16, cristales 18).
 - Si el paquete trae una carpeta `archived/`, es historial: no se usa para
   generar.
+- El contacto de OSA (nombre, cargo, mail, teléfono, web) sale de
+  `design-system/osa-config.yml#contact` salvo que el pedido traiga otro.
 - Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
   faltante va como `[dato]` (texto visible y editable), nunca como
   `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
@@ -103,9 +105,10 @@ archivo y mencionarlo en el reporte final, sin bloquear. `[NEEDS ASSET: ...]`
 queda solo para cuando no existe ningún equivalente. Lo mismo con conteos o
 listas que no coinciden entre docs: seguir lo que realmente hay en el paquete.
 
-Ejemplo: si 15 pide `osa-cristal-uno-celeste-34der-claro-mail.png` y en
-`assets/Email/` está `osa-cristal-uno-celeste-mail-derecha.png`, usar este
-último. Si no hay ningún equivalente, omitir la imagen (en el cristal, el
+Cristales de mail (`assets/Email/`): `osa-cristal-uno-celeste-mail-hero.png`
+en el hero y `osa-cristal-uno-celeste-mail-derecha.png` en el cierre, a los
+tamaños que indican 15 y 17. Si un nombre citado no existe y no hay ningún
+equivalente, omitir la imagen (en el cristal, el
 hero queda en una columna) y reportar `[NEEDS ASSET: ...]` fuera del HTML.
 Nunca inventar URLs ni nombres de archivos que no existen.
 

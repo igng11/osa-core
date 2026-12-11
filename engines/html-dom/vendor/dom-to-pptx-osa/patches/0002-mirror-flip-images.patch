@@ -1,0 +1,113 @@
+diff --git a/src/index.js b/src/index.js
+index 79e82c8..44f6aa7 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -15,6 +15,7 @@ import {
+   getVisibleShadow,
+   generateGradientSVG,
+   getRotation,
++  getTransformFlip,
+   getWritingModeVert,
+   mapVertToTextDirection,
+   svgToPng,
+@@ -1239,6 +1240,8 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+ 
+   const parentSortKey = effectiveZIndex;
+   const rotation = getRotation(style.transform);
++  // OSA patch 0002: mirrors (scaleX(-1)/scaleY(-1)) export as flipH/flipV on images
++  const imageFlip = getTransformFlip(style.transform);
+   const writingModeVert = getWritingModeVert(style.writingMode, style.textOrientation);
+   const elementOpacity = parseFloat(style.opacity);
+   const localOpacity = isNaN(elementOpacity) ? 1 : elementOpacity;
+@@ -1565,7 +1568,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+       type: 'image',
+       zIndex: parentSortKey.concat([0, -1]),
+       domOrder,
+-      options: { x, y, w, h, rotate: rotation, data: null },
++      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
+     };
+ 
+     const job = async () => {
+@@ -1591,7 +1594,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+       type: 'image',
+       zIndex: parentSortKey.concat([0, -1]),
+       domOrder,
+-      options: { data: null, x, y, w, h, rotate: rotation },
++      options: { data: null, x, y, w, h, rotate: rotation, ...imageFlip },
+     };
+ 
+     const job = async () => {
+@@ -1638,7 +1641,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
+       type: 'image',
+       zIndex: parentSortKey.concat([0, -1]),
+       domOrder,
+-      options: { x, y, w, h, rotate: rotation, data: null },
++      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
+     };
+ 
+     const job = async () => {
+diff --git a/src/utils.js b/src/utils.js
+index a632ccf..9ba2a68 100644
+--- a/src/utils.js
++++ b/src/utils.js
+@@ -691,13 +691,43 @@ export function isTextContainer(node) {
+   return children.every(isSafeInline);
+ }
+ 
++// OSA patch 0002: decompose the computed CSS transform matrix into a
++// rotation plus an optional mirror. A reflection (negative determinant, e.g.
++// `scaleX(-1)` or `scaleY(-1)`) used to be read as a 180-degree rotation,
++// which exports a mirrored image upside down. PowerPoint applies flipH/flipV
++// before rotation, so: M = R(theta) * S(-1, 1)  =>  theta = atan2(-b, -a).
++// Only the 2D part of `matrix(...)` / `matrix3d(...)` is considered.
++export function getTransformParts(transformStr) {
++  const none = { rotation: 0, flipH: false, flipV: false };
++  if (!transformStr || transformStr === 'none') return none;
++  const is3d = transformStr.startsWith('matrix3d');
++  const values = transformStr.split('(')[1].split(')')[0].split(',').map(parseFloat);
++  if (values.length < 4 || values.some((v) => Number.isNaN(v))) return none;
++  const a = values[0];
++  const b = values[1];
++  const c = is3d ? values[4] : values[2];
++  const d = is3d ? values[5] : values[3];
++  const det = a * d - b * c;
++  const EPS = 1e-6;
++  if (det >= 0) {
++    return { rotation: Math.round(Math.atan2(b, a) * (180 / Math.PI)), flipH: false, flipV: false };
++  }
++  // Pure vertical mirror (scaleY(-1)): report it as flipV, not flipH + 180deg.
++  if (Math.abs(b) < EPS && Math.abs(c) < EPS && a > 0 && d < 0) {
++    return { rotation: 0, flipH: false, flipV: true };
++  }
++  return { rotation: Math.round(Math.atan2(-b, -a) * (180 / Math.PI)), flipH: true, flipV: false };
++}
++
++// Only the flags that are set, ready to spread into a PptxGenJS image's
++// options (`{ flipH: true }`, `{ flipV: true }` or `{}`).
++export function getTransformFlip(transformStr) {
++  const { flipH, flipV } = getTransformParts(transformStr);
++  return { ...(flipH && { flipH: true }), ...(flipV && { flipV: true }) };
++}
++
+ export function getRotation(transformStr) {
+-  if (!transformStr || transformStr === 'none') return 0;
+-  const values = transformStr.split('(')[1].split(')')[0].split(',');
+-  if (values.length < 4) return 0;
+-  const a = parseFloat(values[0]);
+-  const b = parseFloat(values[1]);
+-  return Math.round(Math.atan2(b, a) * (180 / Math.PI));
++  return getTransformParts(transformStr).rotation;
+ }
+ 
+ export function getWritingModeVert(writingMode, textOrientation) {
+@@ -772,6 +802,10 @@ export function svgToSvg(node) {
+       const height = rect.height || 150;
+ 
+       inlineSvgStyles(node, clone);
++      // OSA patch 0002: the element's own rotation/mirror is carried by the
++      // PPTX picture (rot/flipH/flipV); an inline CSS transform left on the
++      // serialized root would apply it a second time.
++      if (clone.style) clone.style.removeProperty('transform');
+       clone.setAttribute('width', width);
+       clone.setAttribute('height', height);
+       clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');

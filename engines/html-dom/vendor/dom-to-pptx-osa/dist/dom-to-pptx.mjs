@@ -2750,13 +2750,43 @@ function isTextContainer(node) {
   return children.every(isSafeInline);
 }
 
+// OSA patch 0002: decompose the computed CSS transform matrix into a
+// rotation plus an optional mirror. A reflection (negative determinant, e.g.
+// `scaleX(-1)` or `scaleY(-1)`) used to be read as a 180-degree rotation,
+// which exports a mirrored image upside down. PowerPoint applies flipH/flipV
+// before rotation, so: M = R(theta) * S(-1, 1)  =>  theta = atan2(-b, -a).
+// Only the 2D part of `matrix(...)` / `matrix3d(...)` is considered.
+function getTransformParts(transformStr) {
+  const none = { rotation: 0, flipH: false, flipV: false };
+  if (!transformStr || transformStr === 'none') return none;
+  const is3d = transformStr.startsWith('matrix3d');
+  const values = transformStr.split('(')[1].split(')')[0].split(',').map(parseFloat);
+  if (values.length < 4 || values.some((v) => Number.isNaN(v))) return none;
+  const a = values[0];
+  const b = values[1];
+  const c = is3d ? values[4] : values[2];
+  const d = is3d ? values[5] : values[3];
+  const det = a * d - b * c;
+  const EPS = 1e-6;
+  if (det >= 0) {
+    return { rotation: Math.round(Math.atan2(b, a) * (180 / Math.PI)), flipH: false, flipV: false };
+  }
+  // Pure vertical mirror (scaleY(-1)): report it as flipV, not flipH + 180deg.
+  if (Math.abs(b) < EPS && Math.abs(c) < EPS && a > 0 && d < 0) {
+    return { rotation: 0, flipH: false, flipV: true };
+  }
+  return { rotation: Math.round(Math.atan2(-b, -a) * (180 / Math.PI)), flipH: true, flipV: false };
+}
+
+// Only the flags that are set, ready to spread into a PptxGenJS image's
+// options (`{ flipH: true }`, `{ flipV: true }` or `{}`).
+function getTransformFlip(transformStr) {
+  const { flipH, flipV } = getTransformParts(transformStr);
+  return { ...(flipH && { flipH: true }), ...(flipV && { flipV: true }) };
+}
+
 function getRotation(transformStr) {
-  if (!transformStr || transformStr === 'none') return 0;
-  const values = transformStr.split('(')[1].split(')')[0].split(',');
-  if (values.length < 4) return 0;
-  const a = parseFloat(values[0]);
-  const b = parseFloat(values[1]);
-  return Math.round(Math.atan2(b, a) * (180 / Math.PI));
+  return getTransformParts(transformStr).rotation;
 }
 
 function getWritingModeVert(writingMode, textOrientation) {
@@ -2795,6 +2825,10 @@ function svgToPng(node) {
     const height = rect.height || 150;
 
     inlineSvgStyles(node, clone);
+    // OSA patch 0002: the element's own rotation/mirror is carried by the
+    // PPTX picture (rot/flipH/flipV); an inline CSS transform left on the
+    // serialized root would apply it a second time.
+    if (clone.style) clone.style.removeProperty('transform');
     clone.setAttribute('width', width);
     clone.setAttribute('height', height);
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
@@ -5303,6 +5337,26 @@ function countParagraphs(node, scale) {
   return count;
 }
 
+// OSA patch 0003: patch 0001 grows a text box by a safety margin and
+// re-centers it. For a text-only box that is left- or right-aligned (a
+// headline, a paragraph) re-centering moves the first glyph off its
+// authored x: a full-width H1 at x=64 started at x<0, outside the slide.
+// Anchor the grown box on the side the text is aligned to instead (and
+// on the vertical side it is anchored to). Rotated boxes keep the
+// re-centering, since their x/y come from the rotation center.
+function anchorTextSafeBox(x, y, w, h, safeW, safeH, align, valign, rotation) {
+  const dx = safeW - w;
+  const dy = safeH - h;
+  if (rotation) return { x: x - dx / 2, y: y - dy / 2 };
+  let ax = x;
+  if (align === 'right') ax = x - dx;
+  else if (align === 'center' || align === 'justify') ax = x - dx / 2;
+  let ay = y;
+  if (valign === 'bottom') ay = y - dy;
+  else if (valign === 'middle') ay = y - dy / 2;
+  return { x: ax, y: ay };
+}
+
 function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, computedStyle, globalOptions = {}) {
   // 1. Text Node Handling
   if (node.nodeType === 3) {
@@ -5413,6 +5467,8 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
 
   const parentSortKey = effectiveZIndex;
   const rotation = getRotation(style.transform);
+  // OSA patch 0002: mirrors (scaleX(-1)/scaleY(-1)) export as flipH/flipV on images
+  const imageFlip = getTransformFlip(style.transform);
   const writingModeVert = getWritingModeVert(style.writingMode, style.textOrientation);
   const elementOpacity = parseFloat(style.opacity);
   const localOpacity = isNaN(elementOpacity) ? 1 : elementOpacity;
@@ -5739,7 +5795,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { x, y, w, h, rotate: rotation, data: null },
+      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
     };
 
     const job = async () => {
@@ -5765,7 +5821,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { data: null, x, y, w, h, rotate: rotation },
+      options: { data: null, x, y, w, h, rotate: rotation, ...imageFlip },
     };
 
     const job = async () => {
@@ -5812,7 +5868,7 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       type: 'image',
       zIndex: parentSortKey.concat([0, -1]),
       domOrder,
-      options: { x, y, w, h, rotate: rotation, data: null },
+      options: { x, y, w, h, rotate: rotation, ...imageFlip, data: null },
     };
 
     const job = async () => {
@@ -6057,8 +6113,8 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
         domOrder,
         textParts: textPayload.text,
         options: {
-          x: textSafeX,
-          y: textSafeY,
+          // OSA patch 0003: anchored by alignment, not re-centered
+          ...anchorTextSafeBox(x, y, w, h, textSafeW, textSafeH, textPayload.align, textPayload.valign, rotation),
           w: textSafeW,
           h: textSafeH,
           align: textPayload.align,
@@ -6152,11 +6208,17 @@ function prepareRenderItem(node, config, domOrder, pptx, effectiveZIndex, comput
       }
 
       if (textPayload) {
+        // OSA patch 0003: a bare text box (no fill, line, shadow or custom shape)
+        // keeps the edge its text is aligned to; a visible shape keeps 0001's centering.
+        const isBareText = !useSolidFill && !shapeOpts.line && !hasShadow && !customShapeName;
+        const textAnchor = isBareText
+          ? anchorTextSafeBox(x, y, w, h, textSafeW, textSafeH, textPayload.align, textPayload.valign, rotation)
+          : { x: textSafeX, y: textSafeY };
         const textOptions = {
           shape: shapeType,
           ...shapeOpts,
-          x: textSafeX,
-          y: textSafeY,
+          x: textAnchor.x,
+          y: textAnchor.y,
           w: textSafeW,
           h: textSafeH,
           rotate: rotation,

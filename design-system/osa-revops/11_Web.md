@@ -7,11 +7,10 @@ Lienzo de 1440 con contenedor de 1200. Estados: **CERRADO** (decidido, se aplica
 | Color | Rol |
 |---|---|
 | #1E2B35 | Todo el texto y el botón principal; como relleno, solo de acento |
-| #6A8DA4 | Relleno intermedio en series |
-| #A9C6DA | Regla del celeste (`03_Color.md`): indicador activo de la nav, anillo de foco, nodos, chips y series |
+| #6A8DA4 | Segunda parte de titulares (≥24 px) y relleno intermedio en series |
+| #A9C6DA | Indicador activo de la nav, anillo de foco, nodos, chips y series |
 | #FFFFFF | Tarjetas, nav, campos, celdas de logos |
 | #F3F5F9 | Fondo de página |
-| #6A8DA4 | Solo la segunda parte de titulares (≥24 px) |
 | #B9C4CE | Líneas de 1 px |
 
 Los logos de terceros van en su color original, dentro de superficies blancas.
@@ -20,7 +19,7 @@ Los logos de terceros van en su color original, dentro de superficies blancas.
 
 Escala en `04_Tipografia.md`. Cuerpo con interlineado 1,5 y medida de 45 a 75 caracteres.
 
-**La web publicada no se toca.** La regla de H1 y H2 en Light de la ampliación v2.1 (decisión 17 de `01_Sistema.md`) no se le aplica. Se mantienen el titular de 72 en Light y la sección de 48 en Regular.
+**La web publicada no se toca:** conserva el titular de 72 en Light y la sección de 48 en Regular.
 
 ## W3 · Material · CERRADO
 

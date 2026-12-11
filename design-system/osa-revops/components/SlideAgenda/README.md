@@ -1,8 +1,8 @@
 # SlideAgenda
 
-Agenda (1920×1080): header P7, titular H1 96 Light en dos tonos arriba y, a 64, el descriptor (5 columnas) y las filas numeradas (7 columnas), alineados arriba.
+Agenda (1920×1080): header P7, titular H1 120 en dos tonos y, a 48, el descriptor (5 columnas) y las filas numeradas (7 columnas).
 
-- Números en bloques de 64 (radio 8, cifra 32 Light) en secuencia #FFFFFF con contorno → #A5D1ED → #6A8DA4 → #304A5B.
-- El grupo va centrado verticalmente en la zona útil.
+- El número va en label dentro de una caja #FFFFFF con borde, la misma en todas: la agenda no es una secuencia.
+- Filas separadas por 1 px #B9C4CE.
 - Hasta 7 secciones. Se muestra una sola vez, al inicio.
 - Exportación: `exports/slide-agenda.html`.

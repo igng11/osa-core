@@ -13,14 +13,14 @@
 
 # Muestras
 
-Renders de referencia de cada formato, regenerados con la base v3 (paleta, sello #1E2B35, titulares en Regular), a tamaño real, más los PDF A4 impresos desde el HTML exportado.
+Renders de referencia de cada formato, a tamaño real, más los PDF A4 impresos desde el HTML exportado.
 
 - `presentacion-muestra.pdf`: portada, agenda, divisor, contenido y cierre; cinco páginas de 1920×1080.
 - `informe-muestra-a4.pdf`: portada y página de contenido, dos páginas A4 exactas, con Inter embebida.
 - `one-pager-a4.pdf`: una página A4, sin número.
 - `slide-proceso.png`: P8 · Proceso con entregables de ejemplo.
 
-Las slides de muestra usan la escala actual (Display 160 · H1 120 · H2 80 · 44 · 36 · label 22) y el header de `10_Estructura_presentacion.md` (pill y sello con top en 64, contenido desde 160). La portada del informe A4 lleva cristal (decisión 47).
+Las slides de muestra usan la escala actual (Display 160 · H1 120 · H2 80 · 44 · 36 · label 22) y el header de `10_Estructura_presentacion.md` (pill y sello con top en 64, contenido desde 160). La portada del informe A4 lleva cristal.
 
 - `post-seguimiento-1080x1080-claro.png`, `-1080x1080-navy.png`, `-1080x1350-claro.png`, `-1080x1350-navy.png`: post de LinkedIn con pills sobre el conector horizontal, frase de cierre en H3 y cristal celeste (`16_Marketing.md`). Textos de la guía, sin datos.
 
@@ -29,6 +29,9 @@ Las slides de muestra usan la escala actual (Display 160 · H1 120 · H2 80 · 4
 - `informe-diagnostico.pdf` y `informe-diagnostico-hoja.png`: informe A4 de 7 páginas (portada, índice, resumen, divisor, diagnóstico, propuesta y cierre) con Inter en TrueType, y su hoja de contacto (`14_Documentos_A4.md`).
 
 El HTML fuente de cada pieza está en `exports/` y en `components/<Muestra>/preview.html`. Los datos son ficticios.
+
+- `d1-d6-hoja.png`: los seis diagramas base con estructura y detalle (`09_Iconos_y_diagramas.md`).
+- Algunas muestras usan cristales anteriores al set actual; se actualizan cuando se vuelvan a exportar.
 
 ## Files
 
@@ -53,9 +56,9 @@ El HTML fuente de cada pieza está en `exports/` y en `components/<Muestra>/prev
 | `assets/Muestras/post-seguimiento-1080x1350-navy.png` | `read 4c08857e1eaccde8d5804bb428a9f657` |
 | `assets/Muestras/mail-seguimiento-escritorio.png` | `read bdaedb23a8f2a57efc70d6868c9de2aa` |
 | `assets/Muestras/mail-seguimiento-movil.png` | `read f3c6c8eaf11c07708e041d0e32babd9a` |
-| `assets/Muestras/informe-diagnostico-hoja.png` | `read 0a7e831dda709c65e4beaf67bb979330` |
+| `assets/Muestras/informe-diagnostico-hoja.png` | `read 363eeb3a48dfd3655b82b7f622380b2e` |
 | `assets/Muestras/d1-d6-hoja.png` | `read b2a0e7cb361a6370aeddc110859cdf23` |
 | `assets/Muestras/presentacion-muestra.pdf` | `read 4ffb05c8d53b300c1bf8fb52bba2c6ea` |
 | `assets/Muestras/informe-muestra-a4.pdf` | `read f44ebe2546d65bbadf2bd4f71e22b60d` |
 | `assets/Muestras/one-pager-a4.pdf` | `read c730f818d492c613db0622b060bf044e` |
-| `assets/Muestras/informe-diagnostico.pdf` | `read 99397cf79c56a3cff6c4689fc43423a9` |
+| `assets/Muestras/informe-diagnostico.pdf` | `read 878e4efb8086cb38b01be796ab699d7e` |

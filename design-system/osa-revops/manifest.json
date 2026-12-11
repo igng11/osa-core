@@ -26,6 +26,7 @@
     "assets/Iconos/README.md",
     "assets/Logo/README.md",
     "assets/Muestras/README.md",
+    "assets/Web/README.md",
     "components/ContenidoA4/README.md",
     "components/Firmas/README.md",
     "components/Newsletter/README.md",
@@ -80,7 +81,7 @@
     {
       "name": "ContenidoA4",
       "group": "Documentos",
-      "summary": "Página de contenido A4 con header P7, titular H1 48 en dos tonos, texto en 8 columnas, un gráfico G2 en composición 5/7 y un M2 de tres columnas con íconos."
+      "summary": "Página de contenido A4: header P7 de documento, titular H1 48 en dos tonos, texto en 8 columnas, un gráfico G2 en composición 5/7 y un M2 de tres columnas con…"
     },
     {
       "name": "Firmas",
@@ -95,52 +96,52 @@
     {
       "name": "OnePagerA4",
       "group": "Documentos",
-      "summary": "One-pager A4 de servicio: titular en dos tonos, proceso D2 de tres etapas en progresión, lista M1 en dos columnas y bloque navy de contacto."
+      "summary": "One-pager A4 de servicio: titular en dos tonos, proceso de tres etapas, lista M1 en dos columnas y bloque navy de contacto."
     },
     {
       "name": "PortadaA4",
       "group": "Documentos",
-      "summary": "Portada A4 tipográfica (794×1123), sobre #FFFFFF."
+      "summary": "Portada A4 (794×1123), sobre #FFFFFF."
     },
     {
       "name": "PostCuadrado",
       "group": "Marketing",
-      "summary": "Post de LinkedIn de 1200×1200, tipo cifra: header P7, H1 96 Light en dos tonos, cuerpo 32 y cifra P6 destacada (160 Light #A5D1ED) en un bloque plano #304A5B d…"
+      "summary": "Post de LinkedIn de 1200×1200, tipo cifra: header P7 de post, H1 96 en dos tonos, cuerpo 32 y cifra P6 destacada (160 Light #A9C6DA) en un bloque plano #1E2B35."
     },
     {
       "name": "PostVertical",
       "group": "Marketing",
-      "summary": "Post de LinkedIn de 1200×1500, tipo pasos: H1 Light en dos tonos y, a 64, cuatro filas con bloques numerados en secuencia del eje."
+      "summary": "Post de LinkedIn de 1200×1500, tipo pasos: H1 en dos tonos y cuatro filas con su número en una caja, en la progresión de la secuencia (#FFFFFF con contorno → #…"
     },
     {
       "name": "SlideAgenda",
       "group": "Slides",
-      "summary": "Agenda (1920×1080): header P7, titular H1 96 Light en dos tonos arriba y, a 64, el descriptor (5 columnas) y las filas numeradas (7 columnas), alineados arriba."
+      "summary": "Agenda (1920×1080): header P7, titular H1 120 en dos tonos y, a 48, el descriptor (5 columnas) y las filas numeradas (7 columnas)."
     },
     {
       "name": "SlideCierre",
       "group": "Slides",
-      "summary": "Cierre (1920×1080), sobre base clara: frase final en H1 96 Light en dos tonos y, a 64, hasta 2 contactos en fila."
+      "summary": "Cierre (1920×1080), sobre base clara: sello navy Ø96 en (64, 64), frase final en H1 120 en dos tonos y hasta 2 contactos en fila, con chips."
     },
     {
       "name": "SlideContenido",
       "group": "Slides",
-      "summary": "Slide de contenido en 5/7 (1920×1080): header P7, titular H1 96 Light en dos tonos arriba a todo el ancho y, a 64, el descriptor y un G2 destacado, alineados a…"
+      "summary": "Slide de contenido en 5/7 (1920×1080): header P7, titular H1 120 en dos tonos a todo el ancho y, a 48, el descriptor y un G2 destacado, alineados arriba."
     },
     {
       "name": "SlideDivisor",
       "group": "Slides",
-      "summary": "Divisor de sección (1920×1080): número en Display 144 Light #304A5B y, a 64, el nombre de la sección en H1 96 Light, como grupo centrado verticalmente."
+      "summary": "Divisor de sección (1920×1080): número en Display 160 Regular #1E2B35 y el nombre de la sección en H1 120, como grupo centrado en la zona útil."
     },
     {
       "name": "SlidePortada",
       "group": "Slides",
-      "summary": "Portada tipográfica (1920×1080), sobre base clara: título en Display 144 Light en dos tonos, con cada tono en su línea, y debajo, a 64, \"Preparado para\" + clie…"
+      "summary": "Portada (1920×1080), sobre base clara: sello navy Ø96 en (64, 64), título en Display 160 en dos tonos y, abajo, \"Preparado para\" + cliente y la fecha completa."
     },
     {
       "name": "SlideProceso",
       "group": "Slides",
-      "summary": "P8 · Proceso (base v3): pills de etapa sobre una línea de 3 px con degradado #A9C6DA → #6A8DA4 → #1E2B35 y una tarjeta por etapa con borde 1 px #1E2B35."
+      "summary": "P8 · Proceso en el modo \"etapa actual\": pills de etapa sobre una línea de 3 px con degradado #A9C6DA → #6A8DA4 → #1E2B35 y una tarjeta por etapa con borde 1 px…"
     }
   ],
   "assetGroups": [
@@ -288,107 +289,107 @@
       "files": [
         {
           "path": "assets/Iconos/01-equipo.svg",
-          "id": "114ac3e42b725d3b46c516384d7f7505"
+          "id": "3216bca98f2f1095e567a52515517ad5"
         },
         {
           "path": "assets/Iconos/02-persona.svg",
-          "id": "b0757d2dd1c6339eb11013f9b0b88529"
+          "id": "0820ec91a7ae7cbd507b5ce1eb6d24b6"
         },
         {
           "path": "assets/Iconos/03-cuenta.svg",
-          "id": "e0b9fd06523d7c1d9302592043b9b636"
+          "id": "b817c7d4a2b3e8e970f8058988162979"
         },
         {
           "path": "assets/Iconos/04-objetivo.svg",
-          "id": "8d932528b81c424584b01a73b78c2c84"
+          "id": "0a307c272674c5b5188c2adbd82ef07b"
         },
         {
           "path": "assets/Iconos/05-beneficio.svg",
-          "id": "a48e710d6f068527522731894ca4eec8"
+          "id": "4bde025a0941ded8638269f7d4e18d31"
         },
         {
           "path": "assets/Iconos/06-duracion.svg",
-          "id": "f117eccb47d37abaf8d5f8afcc4a5fd9"
+          "id": "00f41d480964fa991e6930a8b52defa8"
         },
         {
           "path": "assets/Iconos/07-calendario.svg",
-          "id": "64400fa6af7b1025a1b0106133dd5b62"
+          "id": "67e36c0099c809fcf256e729f2f30553"
         },
         {
           "path": "assets/Iconos/08-crm.svg",
-          "id": "80229bf384ee66e6face401bc7bc991f"
+          "id": "5b299463b607f0fe310653f43ae24489"
         },
         {
           "path": "assets/Iconos/09-integracion.svg",
-          "id": "ef5e27164c58f909b4e15cbdc9ea8904"
+          "id": "64ae87aadb44df9e45c82211a6b58445"
         },
         {
           "path": "assets/Iconos/10-automatizacion.svg",
-          "id": "78618ae1214913a0091d3414871904e5"
+          "id": "83aa149c2401f4cf8da78d5f9ceeaf12"
         },
         {
           "path": "assets/Iconos/11-tablero.svg",
-          "id": "67f2120a80607fc6828b8497069332f2"
+          "id": "ba4869596d05f9ec27352f86e80375ac"
         },
         {
           "path": "assets/Iconos/12-forecast.svg",
-          "id": "3d0aefcc95cdc7e55e40b0a7b9637e97"
+          "id": "1d203228d3d85063da7414a5b30354cb"
         },
         {
           "path": "assets/Iconos/13-embudo.svg",
-          "id": "ec85619fb7ac946956d020987a27155b"
+          "id": "6eadce7e5151f394c447783c774fda5d"
         },
         {
           "path": "assets/Iconos/14-proceso.svg",
-          "id": "57f58d1a08114f6a5883ae2585fc1e89"
+          "id": "af3f74d07a49e4c3a234706a02c7698d"
         },
         {
           "path": "assets/Iconos/15-ciclo.svg",
-          "id": "712e10ba2e9cfefd634e2a1c77c49c20"
+          "id": "37e1fa402375559beff801b5959c6a8b"
         },
         {
           "path": "assets/Iconos/16-soporte.svg",
-          "id": "a34d0d07a42a9134267ac9870895323d"
+          "id": "55d9b660ded883fcbaa75590175caee9"
         },
         {
           "path": "assets/Iconos/17-capacitacion.svg",
-          "id": "db0c6ec4eb2aa9518a8c954cdfa32479"
+          "id": "349e6979e42dbefdc7017e6bfb7706c9"
         },
         {
           "path": "assets/Iconos/18-documento.svg",
-          "id": "3d434c7ba5a73456b85a45e4d0ef8e9d"
+          "id": "cbf7b7ddf3ff38584060eb875171fe06"
         },
         {
           "path": "assets/Iconos/19-gobernanza.svg",
-          "id": "0086ccf90500840ba25933cc6437019c"
+          "id": "27f9c7b68a3668b9ecf8dd90f42f13cb"
         },
         {
           "path": "assets/Iconos/20-precio.svg",
-          "id": "c0f3434e21b4e7951ac1814cdffee899"
+          "id": "8576094ec8981d41ce052406adc5775d"
         },
         {
           "path": "assets/Iconos/21-alerta.svg",
-          "id": "1859715cc2ac01fb0a3ba4c022599766"
+          "id": "576d546788db9d68cf488aa72b486597"
         },
         {
           "path": "assets/Iconos/22-diagnostico.svg",
-          "id": "37ebbeee71cc320033e55e9cab72a228"
+          "id": "6bf2e6a66f5a666e00cdaf2a6aced01f"
         },
         {
           "path": "assets/Iconos/23-mail.svg",
-          "id": "97fec4957ded5d44fb7747ec7e8dd988"
+          "id": "ce4d4098527fe8e7a3b78a23317adf88"
         },
         {
           "path": "assets/Iconos/24-telefono.svg",
-          "id": "70fec5d0f7b46695c524a82adf50cf7d"
+          "id": "fe86cb88b73f5513e395e60e70dcd3f7"
         },
         {
           "path": "assets/Iconos/25-web.svg",
-          "id": "25d15a433bf78711e112652d300bcd24"
+          "id": "6955e1748172d6880258dfd3eefe5b71"
         },
         {
           "path": "assets/Iconos/26-check.svg",
-          "id": "d5f52b2b1a1b5dce11ba96f8c1067ccd"
+          "id": "b6d6ddb90d5e75f85a67634437b7d98e"
         }
       ]
     },
@@ -448,220 +449,225 @@
         "chip-celeste-tablero.png",
         "chip-celeste-telefono.png",
         "chip-celeste-web.png",
+        "osa-cristal-uno-celeste-mail-hero.png",
         "osa-cristal-uno-celeste-mail-derecha.png"
       ],
       "files": [
         {
           "path": "assets/Email/chip-blanco-alerta.png",
-          "id": "dc77d0541b2182656c5037ebb0e79a5a"
+          "id": "7b141359f09eb68b48f2e1ae316464b4"
         },
         {
           "path": "assets/Email/chip-blanco-automatizacion.png",
-          "id": "da0ff2865f511fa6c66659850ad91a58"
+          "id": "dad4161bcd18c489c63f4f6dbad99104"
         },
         {
           "path": "assets/Email/chip-blanco-beneficio.png",
-          "id": "9ab89a78281f7978a46faab7cb73671e"
+          "id": "198809ce0f0737d275a47cf1d2648620"
         },
         {
           "path": "assets/Email/chip-blanco-calendario.png",
-          "id": "f43be3ec7c67f2f67d28d278b4a03949"
+          "id": "0126bba58d4fa79f2efbb83bf3edef27"
         },
         {
           "path": "assets/Email/chip-blanco-capacitacion.png",
-          "id": "f58f673521a07b1682919a0e2e69ff6b"
+          "id": "e9d385a98da26a6017442c27462ba964"
         },
         {
           "path": "assets/Email/chip-blanco-check.png",
-          "id": "55cb51d5f6a875a449578d26b794edbb"
+          "id": "b88a8eaeaf5ad8b7cfa8af0645a6ff91"
         },
         {
           "path": "assets/Email/chip-blanco-ciclo.png",
-          "id": "324d385a25fe6e14a758915b0ed49124"
+          "id": "6d7737e283f1557b414864ebe62d2a22"
         },
         {
           "path": "assets/Email/chip-blanco-crm.png",
-          "id": "667020101d03c184c06fb865147dd2be"
+          "id": "db93923d2570485313f67ee07399faf7"
         },
         {
           "path": "assets/Email/chip-blanco-cuenta.png",
-          "id": "7f7e12d8a116b158030bd1d65f541415"
+          "id": "cc184330cd4ce4598d29cf3e50410252"
         },
         {
           "path": "assets/Email/chip-blanco-diagnostico.png",
-          "id": "e8d2eedb70214f353f81d5c0f7702bd6"
+          "id": "27e86b531c3e66401f66079d5d51aae6"
         },
         {
           "path": "assets/Email/chip-blanco-documento.png",
-          "id": "3752427bd4672ff6ec4c1ca1e1e18871"
+          "id": "2b589407ff75d11349b95ce33ac9bcc2"
         },
         {
           "path": "assets/Email/chip-blanco-duracion.png",
-          "id": "5322e3489438f6c43a29c38f7139e515"
+          "id": "1c021d6b2abac7c1c31573941a9a326b"
         },
         {
           "path": "assets/Email/chip-blanco-embudo.png",
-          "id": "a76ed31d0d4618b8f824d7a7a7025506"
+          "id": "d6fdf0d130d56d2a7d0bd6f3a54eb27f"
         },
         {
           "path": "assets/Email/chip-blanco-equipo.png",
-          "id": "e5ad072557daac8a82f7838dee5ea57e"
+          "id": "c64412904566279ed1b1f850df9e8509"
         },
         {
           "path": "assets/Email/chip-blanco-forecast.png",
-          "id": "13fb71012bdc42d2b9b3ce1817984156"
+          "id": "4d44705fb3914e31ddd4ef31190bb0da"
         },
         {
           "path": "assets/Email/chip-blanco-gobernanza.png",
-          "id": "5fc17e01e7099c775b1dfc14f482f878"
+          "id": "7e6f56fe7ba56ed3e1a00a48d7538ee1"
         },
         {
           "path": "assets/Email/chip-blanco-integracion.png",
-          "id": "9e7c4b36852e80005758f11d494ceb63"
+          "id": "aac9d1ed898bc57a39436c74f226323d"
         },
         {
           "path": "assets/Email/chip-blanco-mail.png",
-          "id": "730b669c6b202c1f65ab615e581e8bfc"
+          "id": "f5411e0f4621be2f1019d01dc0e146d3"
         },
         {
           "path": "assets/Email/chip-blanco-objetivo.png",
-          "id": "9b2f57a523f2da1adefe58ebdaf416c7"
+          "id": "f6602625f9e1d65663d4b7d4ce096112"
         },
         {
           "path": "assets/Email/chip-blanco-persona.png",
-          "id": "d22a4f7be2a09888c04b7411d6446412"
+          "id": "52db4290c0359ef0b8b4efe48a74ca23"
         },
         {
           "path": "assets/Email/chip-blanco-precio.png",
-          "id": "37b1bde9f410a2e030316084c477123c"
+          "id": "6d5e3e0559a69a6f93b6d70122e57b55"
         },
         {
           "path": "assets/Email/chip-blanco-proceso.png",
-          "id": "5f0a94ee2e4ff817467b62f27a29504f"
+          "id": "b503aa637a76d2b406dd6a6ec01b3d50"
         },
         {
           "path": "assets/Email/chip-blanco-soporte.png",
-          "id": "659ad75bdcfc9c1d4b5670eb9a250a86"
+          "id": "887885b3a63520c835b7a9f9d66a22c9"
         },
         {
           "path": "assets/Email/chip-blanco-tablero.png",
-          "id": "04697ee4b3cc8b7d6bd34090b78fb1d1"
+          "id": "6b419a6339b85a4a976ed17aa9848af8"
         },
         {
           "path": "assets/Email/chip-blanco-telefono.png",
-          "id": "391e0167c2b85a72770afdfba693423f"
+          "id": "4a55de20f6c26b1bc7deaf82e7ab08ef"
         },
         {
           "path": "assets/Email/chip-blanco-web.png",
-          "id": "000b843798c48784b4e93f4f62d9c28b"
+          "id": "d9088bd402f4348688914a74404f7701"
         },
         {
           "path": "assets/Email/chip-celeste-alerta.png",
-          "id": "19a63e54c3d7a80cf773e027c036c5f1"
+          "id": "e32530e50f4f0df863dde11d0e1f6ce1"
         },
         {
           "path": "assets/Email/chip-celeste-automatizacion.png",
-          "id": "e8f39e4cb527d09b6685d33c3324690b"
+          "id": "0d298ab7be6592778caaea200ac861d6"
         },
         {
           "path": "assets/Email/chip-celeste-beneficio.png",
-          "id": "f9727152ab39a5cdfb8ebda8dc0b2e7f"
+          "id": "9b10a23d3b7bc55f2d85d09170d4904b"
         },
         {
           "path": "assets/Email/chip-celeste-calendario.png",
-          "id": "ebb7b850dc33ccfdf6a66fb243a605a1"
+          "id": "f180bab109cdb0c892fd5d05bc698fbb"
         },
         {
           "path": "assets/Email/chip-celeste-capacitacion.png",
-          "id": "458528157924473d40ba5722321dfbd8"
+          "id": "efc65f906c66a69dfc9a893479a961c0"
         },
         {
           "path": "assets/Email/chip-celeste-check.png",
-          "id": "9eab3711dd3bd14e80571be2eddcf939"
+          "id": "c3d51a162a1388634a0790ab3a45115f"
         },
         {
           "path": "assets/Email/chip-celeste-ciclo.png",
-          "id": "0d46151486d1bfb6eb2708048f69a947"
+          "id": "56aaa24bdefda3649a4148dece19a299"
         },
         {
           "path": "assets/Email/chip-celeste-crm.png",
-          "id": "675ba86991b49511d5df2045e7800d20"
+          "id": "39c886617ec2203fc22876ff595d91a8"
         },
         {
           "path": "assets/Email/chip-celeste-cuenta.png",
-          "id": "5a871bc94af61543e941b2bd507ea5dc"
+          "id": "61c41e2d77fea68fbf170d0b2e2e66c1"
         },
         {
           "path": "assets/Email/chip-celeste-diagnostico.png",
-          "id": "b94d97c8e7ea2fb72f483046eb4c7679"
+          "id": "85a91a5640115e8a9197ce11992fbeb2"
         },
         {
           "path": "assets/Email/chip-celeste-documento.png",
-          "id": "d1ad779bc7180d9a5759148186e34723"
+          "id": "44d722ed193f25f7a2f07f029cd7a938"
         },
         {
           "path": "assets/Email/chip-celeste-duracion.png",
-          "id": "05e1179cce61bde8cd737b354a815eb2"
+          "id": "eadced0113aa9ae9a8b5c3eca636a351"
         },
         {
           "path": "assets/Email/chip-celeste-embudo.png",
-          "id": "9f8415bbdff728303cd2244aafb95d26"
+          "id": "d17b00725cc2fbb08064b4be9d15da11"
         },
         {
           "path": "assets/Email/chip-celeste-equipo.png",
-          "id": "cee053462661e44903d224d0176c33c9"
+          "id": "525c5cc5fd0707bcb8066c6b1fe877bd"
         },
         {
           "path": "assets/Email/chip-celeste-forecast.png",
-          "id": "ffcdf6202cd3bfb876a114dd5b509833"
+          "id": "7ef80ff29d950be66c0e7fa3707daff2"
         },
         {
           "path": "assets/Email/chip-celeste-gobernanza.png",
-          "id": "cbbfa16d0429a2c492fe2ac1d8c4d251"
+          "id": "5471ec90d91ef0368815588b225f36c7"
         },
         {
           "path": "assets/Email/chip-celeste-integracion.png",
-          "id": "d58002230a87557a3bfabf2ee1f2cb34"
+          "id": "db01a3d35a03bc2e0d8b861402f6c21a"
         },
         {
           "path": "assets/Email/chip-celeste-mail.png",
-          "id": "87ff293114bd23498259a5eeb3a5a98c"
+          "id": "b3c45bd4193f6e03049361fe73526f9f"
         },
         {
           "path": "assets/Email/chip-celeste-objetivo.png",
-          "id": "5bcbdd56406a7b95308d8b87e5cca0cd"
+          "id": "0ec0e4ea012aa7adc803b5150b746779"
         },
         {
           "path": "assets/Email/chip-celeste-persona.png",
-          "id": "c734fabef3e181676a5737a28edbdec3"
+          "id": "dd0e1ecba334c4550cd8d80ef22371ad"
         },
         {
           "path": "assets/Email/chip-celeste-precio.png",
-          "id": "973715e99d688882e0028dcbf6f1f4c8"
+          "id": "7751be24d60a866dc6eb29ea80977e36"
         },
         {
           "path": "assets/Email/chip-celeste-proceso.png",
-          "id": "de443d396b734bcd3d00d1307c79ba5e"
+          "id": "c4dcdc34da38dd2f2033a65060964f85"
         },
         {
           "path": "assets/Email/chip-celeste-soporte.png",
-          "id": "1169f5c76f09ecacddce4bc91ea2eb93"
+          "id": "72ef6b46d0a74b9960598b7f405b313b"
         },
         {
           "path": "assets/Email/chip-celeste-tablero.png",
-          "id": "feb2dbaf8f9535f3dba51f3c6302619b"
+          "id": "baba822b432e3ca90f4a5c1e945ca072"
         },
         {
           "path": "assets/Email/chip-celeste-telefono.png",
-          "id": "a1def01f5223194a8560e1d44ce761d2"
+          "id": "56913e5a809435917898cf1d593a71e2"
         },
         {
           "path": "assets/Email/chip-celeste-web.png",
-          "id": "f057af43c6f2a1a3c8d0cf63ebeeb044"
+          "id": "0e46a2e76c259dc8ee2ef9401745d6a8"
+        },
+        {
+          "path": "assets/Email/osa-cristal-uno-celeste-mail-hero.png",
+          "id": "8b1e24e4f591fe3b448890b7efba036f"
         },
         {
           "path": "assets/Email/osa-cristal-uno-celeste-mail-derecha.png",
-          "id": "216b109234d81b9932406df87624cca2"
+          "id": "64c8db10761580af1626ff79598f8550"
         }
       ]
     },
@@ -774,7 +780,7 @@
         },
         {
           "path": "assets/Muestras/informe-diagnostico-hoja.png",
-          "id": "0a7e831dda709c65e4beaf67bb979330"
+          "id": "363eeb3a48dfd3655b82b7f622380b2e"
         },
         {
           "path": "assets/Muestras/d1-d6-hoja.png",
@@ -794,7 +800,7 @@
         },
         {
           "path": "assets/Muestras/informe-diagnostico.pdf",
-          "id": "99397cf79c56a3cff6c4689fc43423a9"
+          "id": "878e4efb8086cb38b01be796ab699d7e"
         }
       ]
     },
@@ -911,475 +917,481 @@
       },
       "assets/Email/chip-blanco-alerta.png": {
         "store": "blob",
-        "id": "dc77d0541b2182656c5037ebb0e79a5a",
-        "bytes": 2109,
+        "id": "7b141359f09eb68b48f2e1ae316464b4",
+        "bytes": 2666,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-automatizacion.png": {
         "store": "blob",
-        "id": "da0ff2865f511fa6c66659850ad91a58",
-        "bytes": 2978,
+        "id": "dad4161bcd18c489c63f4f6dbad99104",
+        "bytes": 3490,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-beneficio.png": {
         "store": "blob",
-        "id": "9ab89a78281f7978a46faab7cb73671e",
-        "bytes": 2514,
+        "id": "198809ce0f0737d275a47cf1d2648620",
+        "bytes": 3004,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-calendario.png": {
         "store": "blob",
-        "id": "f43be3ec7c67f2f67d28d278b4a03949",
-        "bytes": 2198,
+        "id": "0126bba58d4fa79f2efbb83bf3edef27",
+        "bytes": 2656,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-capacitacion.png": {
         "store": "blob",
-        "id": "f58f673521a07b1682919a0e2e69ff6b",
-        "bytes": 1938,
+        "id": "e9d385a98da26a6017442c27462ba964",
+        "bytes": 2351,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-check.png": {
         "store": "blob",
-        "id": "55cb51d5f6a875a449578d26b794edbb",
-        "bytes": 2010,
+        "id": "b88a8eaeaf5ad8b7cfa8af0645a6ff91",
+        "bytes": 2473,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-ciclo.png": {
         "store": "blob",
-        "id": "324d385a25fe6e14a758915b0ed49124",
-        "bytes": 2708,
+        "id": "6d7737e283f1557b414864ebe62d2a22",
+        "bytes": 3281,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-crm.png": {
         "store": "blob",
-        "id": "667020101d03c184c06fb865147dd2be",
-        "bytes": 2574,
+        "id": "db93923d2570485313f67ee07399faf7",
+        "bytes": 3283,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-cuenta.png": {
         "store": "blob",
-        "id": "7f7e12d8a116b158030bd1d65f541415",
-        "bytes": 2099,
+        "id": "cc184330cd4ce4598d29cf3e50410252",
+        "bytes": 2502,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-diagnostico.png": {
         "store": "blob",
-        "id": "e8d2eedb70214f353f81d5c0f7702bd6",
-        "bytes": 2477,
+        "id": "27e86b531c3e66401f66079d5d51aae6",
+        "bytes": 2926,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-documento.png": {
         "store": "blob",
-        "id": "3752427bd4672ff6ec4c1ca1e1e18871",
-        "bytes": 1994,
+        "id": "2b589407ff75d11349b95ce33ac9bcc2",
+        "bytes": 2401,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-duracion.png": {
         "store": "blob",
-        "id": "5322e3489438f6c43a29c38f7139e515",
-        "bytes": 2736,
+        "id": "1c021d6b2abac7c1c31573941a9a326b",
+        "bytes": 3180,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-embudo.png": {
         "store": "blob",
-        "id": "a76ed31d0d4618b8f824d7a7a7025506",
-        "bytes": 2143,
+        "id": "d6fdf0d130d56d2a7d0bd6f3a54eb27f",
+        "bytes": 2566,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-equipo.png": {
         "store": "blob",
-        "id": "e5ad072557daac8a82f7838dee5ea57e",
-        "bytes": 3023,
+        "id": "c64412904566279ed1b1f850df9e8509",
+        "bytes": 3455,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-forecast.png": {
         "store": "blob",
-        "id": "13fb71012bdc42d2b9b3ce1817984156",
-        "bytes": 2220,
+        "id": "4d44705fb3914e31ddd4ef31190bb0da",
+        "bytes": 2591,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-gobernanza.png": {
         "store": "blob",
-        "id": "5fc17e01e7099c775b1dfc14f482f878",
-        "bytes": 2829,
+        "id": "7e6f56fe7ba56ed3e1a00a48d7538ee1",
+        "bytes": 3271,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-integracion.png": {
         "store": "blob",
-        "id": "9e7c4b36852e80005758f11d494ceb63",
-        "bytes": 1962,
+        "id": "aac9d1ed898bc57a39436c74f226323d",
+        "bytes": 2465,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-mail.png": {
         "store": "blob",
-        "id": "730b669c6b202c1f65ab615e581e8bfc",
-        "bytes": 2163,
+        "id": "f5411e0f4621be2f1019d01dc0e146d3",
+        "bytes": 2638,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-objetivo.png": {
         "store": "blob",
-        "id": "9b2f57a523f2da1adefe58ebdaf416c7",
-        "bytes": 3303,
+        "id": "f6602625f9e1d65663d4b7d4ce096112",
+        "bytes": 3707,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-persona.png": {
         "store": "blob",
-        "id": "d22a4f7be2a09888c04b7411d6446412",
-        "bytes": 2528,
+        "id": "52db4290c0359ef0b8b4efe48a74ca23",
+        "bytes": 3027,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-precio.png": {
         "store": "blob",
-        "id": "37b1bde9f410a2e030316084c477123c",
-        "bytes": 2022,
+        "id": "6d5e3e0559a69a6f93b6d70122e57b55",
+        "bytes": 2621,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-proceso.png": {
         "store": "blob",
-        "id": "5f0a94ee2e4ff817467b62f27a29504f",
-        "bytes": 2085,
+        "id": "b503aa637a76d2b406dd6a6ec01b3d50",
+        "bytes": 2625,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-soporte.png": {
         "store": "blob",
-        "id": "659ad75bdcfc9c1d4b5670eb9a250a86",
-        "bytes": 2471,
+        "id": "887885b3a63520c835b7a9f9d66a22c9",
+        "bytes": 3040,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-tablero.png": {
         "store": "blob",
-        "id": "04697ee4b3cc8b7d6bd34090b78fb1d1",
-        "bytes": 1820,
+        "id": "6b419a6339b85a4a976ed17aa9848af8",
+        "bytes": 2191,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-telefono.png": {
         "store": "blob",
-        "id": "391e0167c2b85a72770afdfba693423f",
-        "bytes": 2734,
+        "id": "4a55de20f6c26b1bc7deaf82e7ab08ef",
+        "bytes": 3009,
         "type": "image/png"
       },
       "assets/Email/chip-blanco-web.png": {
         "store": "blob",
-        "id": "000b843798c48784b4e93f4f62d9c28b",
-        "bytes": 2846,
+        "id": "d9088bd402f4348688914a74404f7701",
+        "bytes": 3407,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-alerta.png": {
         "store": "blob",
-        "id": "19a63e54c3d7a80cf773e027c036c5f1",
-        "bytes": 2545,
+        "id": "e32530e50f4f0df863dde11d0e1f6ce1",
+        "bytes": 3058,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-automatizacion.png": {
         "store": "blob",
-        "id": "e8f39e4cb527d09b6685d33c3324690b",
-        "bytes": 3506,
+        "id": "0d298ab7be6592778caaea200ac861d6",
+        "bytes": 3931,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-beneficio.png": {
         "store": "blob",
-        "id": "f9727152ab39a5cdfb8ebda8dc0b2e7f",
-        "bytes": 2943,
+        "id": "9b10a23d3b7bc55f2d85d09170d4904b",
+        "bytes": 3407,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-calendario.png": {
         "store": "blob",
-        "id": "ebb7b850dc33ccfdf6a66fb243a605a1",
-        "bytes": 2641,
+        "id": "f180bab109cdb0c892fd5d05bc698fbb",
+        "bytes": 3069,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-capacitacion.png": {
         "store": "blob",
-        "id": "458528157924473d40ba5722321dfbd8",
-        "bytes": 2370,
+        "id": "efc65f906c66a69dfc9a893479a961c0",
+        "bytes": 2746,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-check.png": {
         "store": "blob",
-        "id": "9eab3711dd3bd14e80571be2eddcf939",
-        "bytes": 2448,
+        "id": "c3d51a162a1388634a0790ab3a45115f",
+        "bytes": 2871,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-ciclo.png": {
         "store": "blob",
-        "id": "0d46151486d1bfb6eb2708048f69a947",
-        "bytes": 3150,
+        "id": "56aaa24bdefda3649a4148dece19a299",
+        "bytes": 3684,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-crm.png": {
         "store": "blob",
-        "id": "675ba86991b49511d5df2045e7800d20",
-        "bytes": 2976,
+        "id": "39c886617ec2203fc22876ff595d91a8",
+        "bytes": 3709,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-cuenta.png": {
         "store": "blob",
-        "id": "5a871bc94af61543e941b2bd507ea5dc",
-        "bytes": 2531,
+        "id": "61c41e2d77fea68fbf170d0b2e2e66c1",
+        "bytes": 2900,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-diagnostico.png": {
         "store": "blob",
-        "id": "b94d97c8e7ea2fb72f483046eb4c7679",
-        "bytes": 2930,
+        "id": "85a91a5640115e8a9197ce11992fbeb2",
+        "bytes": 3315,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-documento.png": {
         "store": "blob",
-        "id": "d1ad779bc7180d9a5759148186e34723",
-        "bytes": 2448,
+        "id": "44d722ed193f25f7a2f07f029cd7a938",
+        "bytes": 2782,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-duracion.png": {
         "store": "blob",
-        "id": "05e1179cce61bde8cd737b354a815eb2",
-        "bytes": 3168,
+        "id": "eadced0113aa9ae9a8b5c3eca636a351",
+        "bytes": 3583,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-embudo.png": {
         "store": "blob",
-        "id": "9f8415bbdff728303cd2244aafb95d26",
-        "bytes": 2571,
+        "id": "d17b00725cc2fbb08064b4be9d15da11",
+        "bytes": 2944,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-equipo.png": {
         "store": "blob",
-        "id": "cee053462661e44903d224d0176c33c9",
-        "bytes": 3496,
+        "id": "525c5cc5fd0707bcb8066c6b1fe877bd",
+        "bytes": 3911,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-forecast.png": {
         "store": "blob",
-        "id": "ffcdf6202cd3bfb876a114dd5b509833",
-        "bytes": 2624,
+        "id": "7ef80ff29d950be66c0e7fa3707daff2",
+        "bytes": 2989,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-gobernanza.png": {
         "store": "blob",
-        "id": "cbbfa16d0429a2c492fe2ac1d8c4d251",
-        "bytes": 3267,
+        "id": "5471ec90d91ef0368815588b225f36c7",
+        "bytes": 3678,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-integracion.png": {
         "store": "blob",
-        "id": "d58002230a87557a3bfabf2ee1f2cb34",
-        "bytes": 2396,
+        "id": "db01a3d35a03bc2e0d8b861402f6c21a",
+        "bytes": 2835,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-mail.png": {
         "store": "blob",
-        "id": "87ff293114bd23498259a5eeb3a5a98c",
-        "bytes": 2625,
+        "id": "b3c45bd4193f6e03049361fe73526f9f",
+        "bytes": 3007,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-objetivo.png": {
         "store": "blob",
-        "id": "5bcbdd56406a7b95308d8b87e5cca0cd",
-        "bytes": 3725,
+        "id": "0ec0e4ea012aa7adc803b5150b746779",
+        "bytes": 4144,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-persona.png": {
         "store": "blob",
-        "id": "c734fabef3e181676a5737a28edbdec3",
-        "bytes": 2991,
+        "id": "dd0e1ecba334c4550cd8d80ef22371ad",
+        "bytes": 3418,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-precio.png": {
         "store": "blob",
-        "id": "973715e99d688882e0028dcbf6f1f4c8",
-        "bytes": 2441,
+        "id": "7751be24d60a866dc6eb29ea80977e36",
+        "bytes": 3038,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-proceso.png": {
         "store": "blob",
-        "id": "de443d396b734bcd3d00d1307c79ba5e",
-        "bytes": 2542,
+        "id": "c4dcdc34da38dd2f2033a65060964f85",
+        "bytes": 3010,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-soporte.png": {
         "store": "blob",
-        "id": "1169f5c76f09ecacddce4bc91ea2eb93",
-        "bytes": 2926,
+        "id": "72ef6b46d0a74b9960598b7f405b313b",
+        "bytes": 3445,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-tablero.png": {
         "store": "blob",
-        "id": "feb2dbaf8f9535f3dba51f3c6302619b",
-        "bytes": 2274,
+        "id": "baba822b432e3ca90f4a5c1e945ca072",
+        "bytes": 2602,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-telefono.png": {
         "store": "blob",
-        "id": "a1def01f5223194a8560e1d44ce761d2",
-        "bytes": 3215,
+        "id": "56913e5a809435917898cf1d593a71e2",
+        "bytes": 3433,
         "type": "image/png"
       },
       "assets/Email/chip-celeste-web.png": {
         "store": "blob",
-        "id": "f057af43c6f2a1a3c8d0cf63ebeeb044",
-        "bytes": 3296,
+        "id": "0e46a2e76c259dc8ee2ef9401745d6a8",
+        "bytes": 3792,
         "type": "image/png"
       },
       "assets/Email/osa-cristal-uno-celeste-mail-derecha.png": {
         "store": "blob",
-        "id": "216b109234d81b9932406df87624cca2",
-        "bytes": 68862,
+        "id": "64c8db10761580af1626ff79598f8550",
+        "bytes": 56023,
+        "type": "image/png"
+      },
+      "assets/Email/osa-cristal-uno-celeste-mail-hero.png": {
+        "store": "blob",
+        "id": "8b1e24e4f591fe3b448890b7efba036f",
+        "bytes": 113130,
         "type": "image/png"
       },
       "assets/Iconos/01-equipo.svg": {
         "store": "blob",
-        "id": "114ac3e42b725d3b46c516384d7f7505",
+        "id": "3216bca98f2f1095e567a52515517ad5",
         "bytes": 355,
         "type": "image/svg+xml"
       },
       "assets/Iconos/02-persona.svg": {
         "store": "blob",
-        "id": "b0757d2dd1c6339eb11013f9b0b88529",
+        "id": "0820ec91a7ae7cbd507b5ce1eb6d24b6",
         "bytes": 266,
         "type": "image/svg+xml"
       },
       "assets/Iconos/03-cuenta.svg": {
         "store": "blob",
-        "id": "e0b9fd06523d7c1d9302592043b9b636",
+        "id": "b817c7d4a2b3e8e970f8058988162979",
         "bytes": 335,
         "type": "image/svg+xml"
       },
       "assets/Iconos/04-objetivo.svg": {
         "store": "blob",
-        "id": "8d932528b81c424584b01a73b78c2c84",
+        "id": "0a307c272674c5b5188c2adbd82ef07b",
         "bytes": 288,
         "type": "image/svg+xml"
       },
       "assets/Iconos/05-beneficio.svg": {
         "store": "blob",
-        "id": "a48e710d6f068527522731894ca4eec8",
+        "id": "4bde025a0941ded8638269f7d4e18d31",
         "bytes": 267,
         "type": "image/svg+xml"
       },
       "assets/Iconos/06-duracion.svg": {
         "store": "blob",
-        "id": "f117eccb47d37abaf8d5f8afcc4a5fd9",
+        "id": "00f41d480964fa991e6930a8b52defa8",
         "bytes": 253,
         "type": "image/svg+xml"
       },
       "assets/Iconos/07-calendario.svg": {
         "store": "blob",
-        "id": "64400fa6af7b1025a1b0106133dd5b62",
+        "id": "67e36c0099c809fcf256e729f2f30553",
         "bytes": 336,
         "type": "image/svg+xml"
       },
       "assets/Iconos/08-crm.svg": {
         "store": "blob",
-        "id": "80229bf384ee66e6face401bc7bc991f",
+        "id": "5b299463b607f0fe310653f43ae24489",
         "bytes": 342,
         "type": "image/svg+xml"
       },
       "assets/Iconos/09-integracion.svg": {
         "store": "blob",
-        "id": "ef5e27164c58f909b4e15cbdc9ea8904",
+        "id": "64ae87aadb44df9e45c82211a6b58445",
         "bytes": 324,
         "type": "image/svg+xml"
       },
       "assets/Iconos/10-automatizacion.svg": {
         "store": "blob",
-        "id": "78618ae1214913a0091d3414871904e5",
+        "id": "83aa149c2401f4cf8da78d5f9ceeaf12",
         "bytes": 853,
         "type": "image/svg+xml"
       },
       "assets/Iconos/11-tablero.svg": {
         "store": "blob",
-        "id": "67f2120a80607fc6828b8497069332f2",
+        "id": "ba4869596d05f9ec27352f86e80375ac",
         "bytes": 282,
         "type": "image/svg+xml"
       },
       "assets/Iconos/12-forecast.svg": {
         "store": "blob",
-        "id": "3d0aefcc95cdc7e55e40b0a7b9637e97",
+        "id": "1d203228d3d85063da7414a5b30354cb",
         "bytes": 288,
         "type": "image/svg+xml"
       },
       "assets/Iconos/13-embudo.svg": {
         "store": "blob",
-        "id": "ec85619fb7ac946956d020987a27155b",
+        "id": "6eadce7e5151f394c447783c774fda5d",
         "bytes": 226,
         "type": "image/svg+xml"
       },
       "assets/Iconos/14-proceso.svg": {
         "store": "blob",
-        "id": "57f58d1a08114f6a5883ae2585fc1e89",
+        "id": "af3f74d07a49e4c3a234706a02c7698d",
         "bytes": 332,
         "type": "image/svg+xml"
       },
       "assets/Iconos/15-ciclo.svg": {
         "store": "blob",
-        "id": "712e10ba2e9cfefd634e2a1c77c49c20",
+        "id": "37e1fa402375559beff801b5959c6a8b",
         "bytes": 427,
         "type": "image/svg+xml"
       },
       "assets/Iconos/16-soporte.svg": {
         "store": "blob",
-        "id": "a34d0d07a42a9134267ac9870895323d",
+        "id": "55d9b660ded883fcbaa75590175caee9",
         "bytes": 381,
         "type": "image/svg+xml"
       },
       "assets/Iconos/17-capacitacion.svg": {
         "store": "blob",
-        "id": "db0c6ec4eb2aa9518a8c954cdfa32479",
+        "id": "349e6979e42dbefdc7017e6bfb7706c9",
         "bytes": 291,
         "type": "image/svg+xml"
       },
       "assets/Iconos/18-documento.svg": {
         "store": "blob",
-        "id": "3d434c7ba5a73456b85a45e4d0ef8e9d",
+        "id": "cbf7b7ddf3ff38584060eb875171fe06",
         "bytes": 276,
         "type": "image/svg+xml"
       },
       "assets/Iconos/19-gobernanza.svg": {
         "store": "blob",
-        "id": "0086ccf90500840ba25933cc6437019c",
+        "id": "27f9c7b68a3668b9ecf8dd90f42f13cb",
         "bytes": 282,
         "type": "image/svg+xml"
       },
       "assets/Iconos/20-precio.svg": {
         "store": "blob",
-        "id": "c0f3434e21b4e7951ac1814cdffee899",
+        "id": "8576094ec8981d41ce052406adc5775d",
         "bytes": 251,
         "type": "image/svg+xml"
       },
       "assets/Iconos/21-alerta.svg": {
         "store": "blob",
-        "id": "1859715cc2ac01fb0a3ba4c022599766",
+        "id": "576d546788db9d68cf488aa72b486597",
         "bytes": 249,
         "type": "image/svg+xml"
       },
       "assets/Iconos/22-diagnostico.svg": {
         "store": "blob",
-        "id": "37ebbeee71cc320033e55e9cab72a228",
+        "id": "6bf2e6a66f5a666e00cdaf2a6aced01f",
         "bytes": 252,
         "type": "image/svg+xml"
       },
       "assets/Iconos/23-mail.svg": {
         "store": "blob",
-        "id": "97fec4957ded5d44fb7747ec7e8dd988",
+        "id": "ce4d4098527fe8e7a3b78a23317adf88",
         "bytes": 273,
         "type": "image/svg+xml"
       },
       "assets/Iconos/24-telefono.svg": {
         "store": "blob",
-        "id": "70fec5d0f7b46695c524a82adf50cf7d",
+        "id": "fe86cb88b73f5513e395e60e70dcd3f7",
         "bytes": 288,
         "type": "image/svg+xml"
       },
       "assets/Iconos/25-web.svg": {
         "store": "blob",
-        "id": "25d15a433bf78711e112652d300bcd24",
+        "id": "6955e1748172d6880258dfd3eefe5b71",
         "bytes": 287,
         "type": "image/svg+xml"
       },
       "assets/Iconos/26-check.svg": {
         "store": "blob",
-        "id": "d5f52b2b1a1b5dce11ba96f8c1067ccd",
+        "id": "b6d6ddb90d5e75f85a67634437b7d98e",
         "bytes": 217,
         "type": "image/svg+xml"
       },
@@ -1427,14 +1439,14 @@
       },
       "assets/Muestras/informe-diagnostico-hoja.png": {
         "store": "blob",
-        "id": "0a7e831dda709c65e4beaf67bb979330",
-        "bytes": 1089791,
+        "id": "363eeb3a48dfd3655b82b7f622380b2e",
+        "bytes": 854229,
         "type": "image/png"
       },
       "assets/Muestras/informe-diagnostico.pdf": {
         "store": "blob",
-        "id": "99397cf79c56a3cff6c4689fc43423a9",
-        "bytes": 1836011,
+        "id": "878e4efb8086cb38b01be796ab699d7e",
+        "bytes": 1836016,
         "type": "application/pdf"
       },
       "assets/Muestras/informe-muestra-a4.pdf": {
@@ -1570,6 +1582,6 @@
         "type": "image/png"
       }
     },
-    "blobBytesUsed": 20973897
+    "blobBytesUsed": 20862229
   }
 }
