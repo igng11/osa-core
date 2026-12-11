@@ -646,5 +646,483 @@ class OsaPlanBuilderTests(unittest.TestCase):
                     self.assertEqual(section_type.get(qn("w:val")), "nextPage")
 
 
+
+# ---------------------------------------------------------------------------
+# Contrato A4 v2: fuentes embebidas, escala, header/pie, módulos
+# ---------------------------------------------------------------------------
+
+import zipfile
+
+from lxml import etree
+
+from engine import load_osa_config, load_type_styles, obfuscate_font, read_ttf_info
+
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+NS = {
+    "w": W_NS,
+    "a": A_NS,
+    "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    "wps": "http://schemas.microsoft.com/office/word/2010/wordprocessingShape",
+}
+EMU_PER_PX = 9525
+
+
+def tokens_json() -> dict:
+    config = load_config()
+    with (CONFIG.parent / config["identity"]["tokens"]).open(encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def token_style(name: str) -> dict:
+    for group in tokens_json()["type"]["groups"]:
+        for style in group["styles"]:
+            if style["name"] == name:
+                merged = dict(style)
+                overrides = load_config()["typography"].get("style_overrides", {}) or {}
+                merged.update(overrides.get(name, {}) or {})
+                return merged
+    raise KeyError(name)
+
+
+def expected_tracking_twips(token: str) -> int:
+    style = token_style(token)
+    size_pt = float(style["fontSize"].rstrip("px")) * 0.75
+    em = float(str(style.get("letterSpacing", "0em")).rstrip("em") or 0)
+    return round(size_pt * em * 20)
+
+
+def family_for_weight(weight: int) -> str:
+    for entry in load_config()["typography"]["sans"]["files"]:
+        if int(entry["weight"]) == weight:
+            return entry["menu_name"]
+    raise KeyError(weight)
+
+
+def v2_plan(*pages: dict) -> dict:
+    return {"document": {"size": "A4", "orientation": "portrait"}, "pages": list(pages)}
+
+
+def full_v2_plan() -> dict:
+    return v2_plan(
+        {
+            "kind": "cover",
+            "crystal": {"asset": "cristales.diagonal_claro", "bleed": "left"},
+            "blocks": [
+                {"type": "title", "text": "Tono uno", "second_tone": "tono dos"},
+                {"type": "prepared_for", "text": "Preparado para [dato]", "date": "[dato]"},
+            ],
+        },
+        {
+            "kind": "content",
+            "section": "Diagnóstico",
+            "blocks": [
+                {"type": "title", "style": "h1", "text": "Titular", "second_tone": "segundo"},
+                {"type": "body", "text": "Texto con [dato] y **énfasis**."},
+                {"type": "cards", "variant": "parallel", "columns": 2, "items": [
+                    {"title": "Uno", "body": "Texto [dato]"},
+                    {"title": "Dos", "body": "Texto"},
+                ]},
+                {"type": "heading", "style": "h3", "text": "Subtítulo"},
+                {"type": "figures", "items": [
+                    {"value": "[dato]", "label": "descriptor"},
+                    {"value": "[dato]", "label": "descriptor", "highlight": True},
+                ]},
+            ],
+        },
+        {
+            "kind": "content",
+            "section": "Propuesta",
+            "blocks": [
+                {"type": "title", "style": "h2", "text": "Proceso"},
+                {"type": "process", "items": [
+                    {"title": "A", "body": "a", "deliverable": "x"},
+                    {"title": "B", "body": "b", "deliverable": "y"},
+                    {"title": "C", "body": "c", "deliverable": "z"},
+                    {"title": "D", "body": "d", "deliverable": "w"},
+                ]},
+                {"type": "cards", "variant": "sequence", "numbered": True, "items": [
+                    {"title": "1", "body": "a"}, {"title": "2", "body": "b"},
+                    {"title": "3", "body": "c"}, {"title": "4", "body": "d"},
+                ]},
+            ],
+        },
+        {
+            "kind": "closing",
+            "section": "Contacto",
+            "crystal": {"asset": "cristales.uno_celeste_claro"},
+            "blocks": [
+                {"type": "title", "text": "Cierre", "second_tone": "segundo tono"},
+                {"type": "body", "style": "lead", "width": 6, "color": "secondary", "text": "Bajada."},
+                {"type": "contacts", "items": [{"name": "[dato]", "email": "[dato]", "phone": "[dato]"}],
+                 "web": "osarevops.com"},
+            ],
+        },
+    )
+
+
+def all_parts_xml(document) -> list:
+    """document.xml plus every header and footer, as lxml roots."""
+    roots = [document.element]
+    for section in document.sections:
+        roots.append(section.header._element)
+        roots.append(section.footer._element)
+    return roots
+
+
+def text_of(element) -> str:
+    return "".join(t.text or "" for t in element.iter(qn("w:t")))
+
+
+def run_text(run) -> str:
+    """Text of a run's own w:t children (not of text boxes inside it)."""
+    return "".join(t.text or "" for t in run.findall(qn("w:t")))
+
+
+def xp(element, expr: str) -> list:
+    return etree._Element.xpath(element, expr, namespaces=NS)
+
+
+class FontEmbeddingTests(unittest.TestCase):
+    def build_and_save(self, directory: str) -> Path:
+        output = Path(directory) / "fonts.docx"
+        builder = make_builder(three_page_plan())
+        builder.build()
+        builder.save(output)
+        return output
+
+    def test_every_weight_is_embedded_obfuscated(self):
+        config = load_config()
+        with TemporaryDirectory() as directory:
+            output = self.build_and_save(directory)
+            with zipfile.ZipFile(output) as z:
+                names = z.namelist()
+                content_types = z.read("[Content_Types].xml").decode("utf-8")
+                settings = etree.fromstring(z.read("word/settings.xml"))
+                font_table = etree.fromstring(z.read("word/fontTable.xml"))
+                rels = etree.fromstring(z.read("word/_rels/fontTable.xml.rels"))
+                targets = {
+                    rel.get("Id"): "word/" + rel.get("Target")
+                    for rel in rels
+                    if rel.get("Type").endswith("/font")
+                }
+                self.assertIn("application/vnd.openxmlformats-officedocument.obfuscatedFont", content_types)
+                self.assertIsNotNone(settings.find(f"{{{W_NS}}}embedTrueTypeFonts"))
+
+                declared = config["typography"]["sans"]["files"]
+                self.assertEqual(len([n for n in names if n.endswith(".odttf")]), len(declared))
+                for entry in declared:
+                    fonts = [
+                        f for f in font_table.findall(f"{{{W_NS}}}font")
+                        if f.get(f"{{{W_NS}}}name") == entry["menu_name"]
+                    ]
+                    self.assertEqual(len(fonts), 1, entry["menu_name"])
+                    embed = fonts[0].find(f"{{{W_NS}}}embedRegular")
+                    self.assertIsNotNone(embed, entry["menu_name"])
+                    for slot in ("embedBold", "embedItalic", "embedBoldItalic"):
+                        self.assertIsNone(fonts[0].find(f"{{{W_NS}}}{slot}"))
+                    key = embed.get(f"{{{W_NS}}}fontKey")
+                    stored = z.read(targets[embed.get(f"{{{NS['r']}}}id")])
+                    original = (CONFIG.parent / entry["path"]).read_bytes()
+                    self.assertNotEqual(stored[:32], original[:32])
+                    # XOR is its own inverse: de-obfuscating gives the TTF back.
+                    self.assertEqual(obfuscate_font(stored, key), original)
+
+    def test_run_families_match_ttf_name_table(self):
+        with TemporaryDirectory() as directory:
+            builder = make_builder(full_v2_plan())
+            document = builder.build()
+            embedded = set()
+            for entry in load_config()["typography"]["sans"]["files"]:
+                info = read_ttf_info(CONFIG.parent / entry["path"])
+                self.assertEqual(info["family"], entry["menu_name"])
+                embedded.add(info["family"])
+            used = set()
+            for root in all_parts_xml(document):
+                for fonts in root.iter(qn("w:rFonts")):
+                    value = fonts.get(qn("w:ascii"))
+                    if value:
+                        used.add(value)
+            self.assertTrue(used)
+            self.assertLessEqual(used, embedded)
+
+    def test_family_mismatch_is_rejected(self):
+        builder = make_builder(three_page_plan())
+        builder.config["typography"]["sans"]["files"][0]["menu_name"] = "Inter Fantasma"
+        with self.assertRaisesRegex(ValueError, "name table"):
+            builder.build()
+
+
+class TypeScaleTests(unittest.TestCase):
+    def test_tracking_comes_from_tokens_and_approved_overrides(self):
+        overrides = load_config()["typography"]["style_overrides"]
+        self.assertEqual(overrides["a4-display"]["letterSpacing"], "-0.03em")
+        self.assertEqual(overrides["a4-h1"]["letterSpacing"], "-0.025em")
+        self.assertEqual(overrides["a4-h2"]["letterSpacing"], "-0.022em")
+        styles = load_type_styles(load_osa_config(CONFIG))
+        self.assertAlmostEqual(styles["display"].tracking_em, -0.03)
+        self.assertAlmostEqual(styles["h1"].tracking_em, -0.025)
+        self.assertAlmostEqual(styles["h2"].tracking_em, -0.022)
+        self.assertAlmostEqual(styles["h3"].tracking_em, -0.015)
+        self.assertAlmostEqual(styles["titulo_tarjeta"].tracking_em, -0.01)
+        self.assertAlmostEqual(styles["label"].tracking_em, 0.08)
+
+    def test_runs_carry_size_and_tracking_per_style(self):
+        builder = make_builder(v2_plan({"kind": "content", "blocks": [
+            {"type": "title", "style": "display", "text": "D"},
+            {"type": "title", "style": "h1", "text": "H1"},
+            {"type": "title", "style": "h2", "text": "H2"},
+            {"type": "heading", "style": "h3", "text": "H3"},
+            {"type": "body", "text": "Cuerpo"},
+        ]}))
+        document = builder.build()
+        by_text = {p.text: p for p in document.paragraphs if p.text}
+        for text, token in (("D", "a4-display"), ("H1", "a4-h1"), ("H2", "a4-h2"),
+                            ("H3", "a4-h3"), ("Cuerpo", "a4-cuerpo")):
+            with self.subTest(style=token):
+                run = by_text[text].runs[0]
+                style = token_style(token)
+                self.assertAlmostEqual(run.font.size.pt, float(style["fontSize"].rstrip("px")) * 0.75)
+                spacing = run._r.rPr.find(qn("w:spacing"))
+                expected = expected_tracking_twips(token)
+                if expected:
+                    self.assertEqual(int(spacing.get(qn("w:val"))), expected)
+                else:
+                    self.assertIsNone(spacing)
+                line = by_text[text].paragraph_format.line_spacing.pt
+                self.assertAlmostEqual(
+                    line, float(style["fontSize"].rstrip("px")) * 0.75 * style["lineHeight"], delta=0.05
+                )
+
+    def test_weights_come_from_families_never_bold(self):
+        document = make_builder(full_v2_plan()).build()
+        families = set()
+        for root in all_parts_xml(document):
+            for b in root.iter(qn("w:b")):
+                self.assertIn(b.get(qn("w:val")), ("0", "false"), "bold found")
+            for rpr in root.iter(qn("w:rPr")):
+                fonts = rpr.find(qn("w:rFonts"))
+                if fonts is not None and fonts.get(qn("w:ascii")):
+                    families.add(fonts.get(qn("w:ascii")))
+        self.assertIn(family_for_weight(500), families)   # labels / números
+        self.assertIn(family_for_weight(300), families)   # cifras
+        self.assertIn(family_for_weight(400), families)
+
+    def test_labels_are_caps_and_navy(self):
+        document = make_builder(full_v2_plan()).build()
+        header = document.sections[1].header._element
+        label_runs = [r for r in header.iter(qn("w:r")) if run_text(r) == "Diagnóstico"]
+        self.assertEqual(len(label_runs), 1)
+        rpr = label_runs[0].find(qn("w:rPr"))
+        self.assertIsNotNone(rpr.find(qn("w:caps")))
+        self.assertEqual(rpr.find(qn("w:color")).get(qn("w:val")), hex6(role_value("title")))
+        self.assertEqual(rpr.find(qn("w:rFonts")).get(qn("w:ascii")), family_for_weight(500))
+
+
+class PendingDataTests(unittest.TestCase):
+    def test_dato_is_marked_with_pending_fill(self):
+        document = make_builder(v2_plan({"kind": "content", "blocks": [
+            {"type": "body", "text": "Inicio: [dato]. Fin: [dato]."},
+        ]})).build()
+        runs = document.paragraphs[0].runs
+        self.assertEqual(document.paragraphs[0].text, "Inicio: [dato]. Fin: [dato].")
+        marked = [r for r in runs if r.text == "[dato]"]
+        self.assertEqual(len(marked), 2)
+        for run in marked:
+            shd = run._r.rPr.find(qn("w:shd"))
+            self.assertEqual(shd.get(qn("w:fill")), hex6(role_value("pending")))
+        for run in runs:
+            if run.text != "[dato]":
+                self.assertIsNone(run._r.rPr.find(qn("w:shd")))
+
+    def test_dato_on_pending_colored_card_stays_visible(self):
+        document = make_builder(v2_plan({"kind": "content", "blocks": [
+            {"type": "cards", "items": [{"title": "T", "body": "[dato]"}]},
+        ]})).build()
+        fills = [
+            shd.get(qn("w:fill"))
+            for r in document.element.iter(qn("w:r"))
+            if run_text(r) == "[dato]"
+            for shd in r.iter(qn("w:shd"))
+        ]
+        self.assertEqual(fills, [hex6(role_value("page"))])
+
+
+class PageFurnitureTests(unittest.TestCase):
+    def setUp(self):
+        self.builder = make_builder(full_v2_plan())
+        self.document = self.builder.build()
+
+    def instr(self, element) -> str:
+        return " ".join((t.text or "").strip() for t in element.iter(qn("w:instrText")))
+
+    def test_internal_pages_have_pill_sello_and_page_number(self):
+        sello_px = float(tokens_json()["sello"]["tokens"][[t["name"] for t in tokens_json()["sello"]["tokens"]].index("sello-a4")]["value"].rstrip("px"))
+        for index, label in ((1, "Diagnóstico"), (2, "Propuesta")):
+            section = self.document.sections[index]
+            header = section.header._element
+            self.assertIn(label, text_of(header))
+            extents = xp(header, ".//wp:anchor[.//a:blip]/wp:extent")
+            self.assertEqual(len(extents), 1, "one sello per page")
+            self.assertAlmostEqual(int(extents[0].get("cx")) / EMU_PER_PX, sello_px, places=1)
+            anchor = extents[0].getparent()
+            x = int(anchor.find("wp:positionH/wp:posOffset", NS).text) / EMU_PER_PX
+            page_w = int(section.page_width) / EMU_PER_PX
+            right = int(section.right_margin) / EMU_PER_PX
+            self.assertAlmostEqual(x + sello_px, page_w - right, places=0)
+            footer = section.footer._element
+            self.assertEqual(self.instr(footer), "PAGE NUMPAGES")
+            self.assertIn("de", text_of(footer))
+            # El sello ya no va en el flujo.
+            self.assertFalse(xp(self.document.element.body, ".//wp:inline"))
+
+    def test_cover_and_closing_have_no_page_number(self):
+        for index in (0, 3):
+            self.assertEqual(self.instr(self.document.sections[index].footer._element), "")
+
+    def test_cover_sello_eje_line_and_bottom_group(self):
+        sellos = {t["name"]: float(t["value"].rstrip("px")) for t in tokens_json()["sello"]["tokens"]}
+        body = self.document.element.body
+        page_anchors = xp(body, ".//wp:anchor[wp:positionV/@relativeFrom='page']")
+        blips = [a for a in page_anchors if xp(a, ".//a:blip")]
+        sello = [a for a in blips if a.find("wp:docPr", NS).get("name").startswith("OSA sello")]
+        self.assertEqual(len(sello), 1)
+        self.assertAlmostEqual(int(sello[0].find("wp:extent", NS).get("cx")) / EMU_PER_PX,
+                               sellos["sello-a4-portada"], places=1)
+        eje = [a for a in page_anchors if a.find("wp:docPr", NS).get("name").startswith("OSA línea del eje")]
+        self.assertEqual(len(eje), 6)  # portada y cierre, tres tramos cada una
+        fills = [xp(a, ".//a:srgbClr/@val")[0] for a in eje[:3]]
+        self.assertEqual(fills, [hex6(role_value(r)) for r in ("block", "title_second_tone", "data")])
+        prepared = [a for a in page_anchors if "preparado" in a.find("wp:docPr", NS).get("name")]
+        self.assertEqual(len(prepared), 1)
+        y = int(prepared[0].find("wp:positionV/wp:posOffset", NS).text)
+        h = int(prepared[0].find("wp:extent", NS).get("cy"))
+        section = self.document.sections[0]
+        bottom_edge = int(section.page_height) - int(section.bottom_margin)
+        self.assertLessEqual(abs((y + h - 2 * EMU_PER_PX) - bottom_edge), EMU_PER_PX)
+
+    def test_crystal_never_exceeds_file_size(self):
+        from docx.image.image import Image
+
+        builder = make_builder(v2_plan({"kind": "cover", "crystal": {
+            "asset": "cristales.par_claro", "width_px": 5000}, "blocks": [
+            {"type": "title", "text": "T"}]}))
+        document = builder.build()
+        anchor = [a for a in xp(document.element.body, ".//wp:anchor")
+                  if "cristal" in a.find("wp:docPr", NS).get("name")][0]
+        source = CONFIG.parent / load_config()["assets"]["cristales"]["par_claro"]
+        image = Image.from_file(str(source))
+        self.assertLessEqual(int(anchor.find("wp:extent", NS).get("cx")), image.px_width * EMU_PER_PX)
+        self.assertTrue(builder.warnings)
+
+
+class A4ModuleTests(unittest.TestCase):
+    def test_two_tone_title_is_two_paragraphs_without_gap(self):
+        document = make_builder(full_v2_plan()).build()
+        paragraphs = [p for p in document.paragraphs if p.text in ("Tono uno", "tono dos")]
+        self.assertEqual([p.text for p in paragraphs], ["Tono uno", "tono dos"])
+        self.assertEqual(hex6(str(paragraphs[0].runs[0].font.color.rgb)), hex6(role_value("title")))
+        self.assertEqual(hex6(str(paragraphs[1].runs[0].font.color.rgb)),
+                         hex6(role_value("title_second_tone")))
+        self.assertEqual(paragraphs[1].paragraph_format.space_before.pt, 0)
+        self.assertEqual(paragraphs[0].paragraph_format.space_after.pt, 0)
+
+    def test_running_text_uses_eight_columns_by_default(self):
+        builder = make_builder(v2_plan({"kind": "content", "blocks": [
+            {"type": "body", "text": "Ocho columnas"},
+            {"type": "body", "text": "Ancho completo", "width": "full"},
+        ]}))
+        document = builder.build()
+        by_text = {p.text: p for p in document.paragraphs}
+        g = builder.geo
+        expected = g["content_w"] - (8 * g["col"] + 7 * g["gutter"])
+        self.assertAlmostEqual(by_text["Ocho columnas"].paragraph_format.right_indent.pt,
+                               expected * 0.75, delta=0.1)
+        self.assertIn(by_text["Ancho completo"].paragraph_format.right_indent, (None, 0))
+
+    def shapes(self, document, name):
+        return [a for a in xp(document.element.body, ".//wp:anchor")
+                if a.find("wp:docPr", NS).get("name").startswith(name)]
+
+    def test_card_rows_share_height_and_sequence_progression(self):
+        document = make_builder(full_v2_plan()).build()
+        cards = self.shapes(document, "OSA tarjeta")
+        self.assertEqual(len(cards), 6)
+        parallel, sequence = cards[:2], cards[2:]
+        self.assertEqual({c.find("wp:extent", NS).get("cy") for c in parallel}.__len__(), 1)
+        self.assertEqual({c.find("wp:extent", NS).get("cy") for c in sequence}.__len__(), 1)
+        for card in parallel:
+            self.assertEqual(xp(card, ".//wps:spPr/a:solidFill/a:srgbClr/@val"),
+                             [hex6(role_value("card"))])
+            self.assertTrue(xp(card, ".//wps:spPr/a:ln/a:noFill"))
+        fills = [xp(c, ".//wps:spPr/a:solidFill/a:srgbClr/@val")[0] for c in sequence]
+        self.assertEqual(fills, [hex6(role_value(r)) for r in ("page", "card", "data", "block")])
+        # Borde solo en la tarjeta blanca.
+        bordered = [bool(xp(c, ".//wps:spPr/a:ln/a:solidFill")) for c in sequence]
+        self.assertEqual(bordered, [True, False, False, False])
+        radius = float(next(t["value"] for t in tokens_json()["radius"]["tokens"]
+                            if t["name"] == "a4-bloque").rstrip("px"))
+        card = parallel[0]
+        w = int(card.find("wp:extent", NS).get("cx")) / EMU_PER_PX
+        h = int(card.find("wp:extent", NS).get("cy")) / EMU_PER_PX
+        adj = int(xp(card, ".//a:gd/@fmla")[0].split()[-1])
+        self.assertAlmostEqual(adj / 100000 * min(w, h), radius, delta=0.1)
+
+    def test_process_has_line_pills_and_aligned_deliverables(self):
+        document = make_builder(full_v2_plan()).build()
+        line = self.shapes(document, "OSA línea de proceso")
+        self.assertEqual(len(line), 1)
+        self.assertTrue(xp(line[0], ".//a:gradFill"))
+        self.assertEqual(int(line[0].find("wp:extent", NS).get("cy")), 2 * EMU_PER_PX)
+        pills = [p for p in self.shapes(document, "OSA pill")]
+        self.assertEqual(len(pills), 4)
+        for pill in pills:
+            self.assertEqual(int(pill.find("wp:extent", NS).get("cy")), 24 * EMU_PER_PX)
+        footers = [a for a in xp(document.element.body, ".//wp:anchor")
+                   if "Entregable" in text_of(a)]
+        self.assertEqual(len(footers), 4)
+        self.assertEqual(len({f.find("wp:positionV/wp:posOffset", NS).text for f in footers}), 1)
+
+    def test_figures_use_light_and_highlight_in_navy(self):
+        document = make_builder(full_v2_plan()).build()
+        block = self.shapes(document, "OSA cifra destacada")
+        self.assertEqual(len(block), 1)
+        self.assertEqual(xp(block[0], ".//wps:spPr/a:solidFill/a:srgbClr/@val"),
+                         [hex6(role_value("block"))])
+        light = family_for_weight(300)
+        values = [r for r in document.element.body.iter(qn("w:r"))
+                  if r.find(qn("w:rPr")) is not None
+                  and r.find(qn("w:rPr")).find(qn("w:rFonts")) is not None
+                  and r.find(qn("w:rPr")).find(qn("w:rFonts")).get(qn("w:ascii")) == light]
+        colors = {r.find(qn("w:rPr")).find(qn("w:color")).get(qn("w:val")) for r in values}
+        self.assertEqual(colors, {hex6(role_value("title")), hex6(role_value("data"))})
+
+    def test_unknown_page_kind_is_rejected(self):
+        builder = make_builder(v2_plan({"kind": "poster", "blocks": []}))
+        with self.assertRaisesRegex(ValueError, "Unsupported page kind"):
+            builder.build()
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+
+def test_process_rejects_word_that_does_not_fit_and_accepts_2x2():
+    """Una palabra que no entra entera en la columna no come el padding: el
+    plan se rechaza con la indicación de pasar a 2×2, y el 2×2 se arma."""
+    import pytest
+    stages = [
+        {"stage": "Diagnóstico", "title": "Diagnóstico", "body": "Relevamos.", "deliverable": "mapa"},
+        {"stage": "Diseño", "title": "Diseño", "body": "Definimos.", "deliverable": "playbook"},
+        {"stage": "Implementación", "title": "Implementación", "body": "Configuramos.", "deliverable": "CRM"},
+        {"stage": "Adopción", "title": "Adopción", "body": "Acompañamos.", "deliverable": "forecast"},
+    ]
+
+    def plan(block):
+        return {"pages": [{"kind": "content", "section": "Propuesta", "blocks": [block]}]}
+
+    with pytest.raises(ValueError, match="2×2"):
+        make_builder(plan({"type": "process", "items": stages})).build()
+    make_builder(plan({"type": "process", "columns": 2, "items": stages})).build()

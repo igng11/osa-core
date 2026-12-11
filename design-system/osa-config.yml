@@ -31,6 +31,11 @@ identity:
     line: "linea"
     block: "navy"
     on_block: "blanco"
+    # Datos y progreso: cifra sobre navy, tercer nivel de la secuencia,
+    # tramo final de la línea del eje (03_Color.md, 14_Documentos_A4.md).
+    data: "celeste"
+    # Fondo de la marca de dato pendiente "[dato]" (14_Documentos_A4.md).
+    pending: "superficie"
 
 # Fuentes de salida. El paquete trae Inter en woff2 CFF (válido para web);
 # PPTX/DOCX/PDF necesitan TrueType, así que acá van los TTF derivados de esos
@@ -51,6 +56,14 @@ typography:
         path: "fonts/inter/Inter-Medium.ttf"
         menu_name: "Inter Medium"
         bold: false
+  # Ajustes de estilo YA APROBADOS por el sistema de diseño que todavía no
+  # están publicados en tokens.json#type. El engine los aplica encima del
+  # token del mismo nombre. Borrar cada entrada cuando el paquete la publique.
+  # Tracking de titulares aprobado (reemplaza −0,05 / −0,04 / −0,03em).
+  style_overrides:
+    a4-display: {letterSpacing: "-0.03em"}
+    a4-h1: {letterSpacing: "-0.025em"}
+    a4-h2: {letterSpacing: "-0.022em"}
   # Alias que leen los motores (titulares y cuerpo usan la misma familia).
   display:
     family: "Inter"
@@ -118,6 +131,14 @@ assets:
     telefono: "osa-revops/assets/Iconos/24-telefono.svg"
     web: "osa-revops/assets/Iconos/25-web.svg"
     check: "osa-revops/assets/Iconos/26-check.svg"
+
+  # Chips de ícono Ø80 en PNG (assets/Email). En A4 van a Ø32 junto a los
+  # datos de contacto del cierre (14_Documentos_A4.md, "Chips").
+  chips:
+    mail: "osa-revops/assets/Email/chip-celeste-mail.png"
+    telefono: "osa-revops/assets/Email/chip-celeste-telefono.png"
+    web: "osa-revops/assets/Email/chip-celeste-web.png"
+    persona: "osa-revops/assets/Email/chip-celeste-persona.png"
 
   # Único elemento 3D del sistema (18_Cristales.md). La composición se elige
   # por el contenido; las reglas de uso están en el paquete.

@@ -8,6 +8,22 @@ description: "Crear una especificación de documento gobernada por OSA Core."
 
 $ARGUMENTS
 
+## Lectura del paquete y datos faltantes
+
+- Antes de generar, leer `design-system/osa-revops/README.md` y
+  `design-system/osa-revops/01_Sistema.md`, que manda sobre todo lo demás.
+  Después, la sección del medio (slides 04–10, A4 14, mailing 15 y 17,
+  firmas 12, posts/banners/imagen para compartir 16, cristales 18).
+- Si el paquete trae una carpeta `archived/`, es historial: no se usa para
+  generar.
+- Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
+  faltante va como `[dato]` (texto visible y editable), nunca como
+  `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
+  el reporte final.
+- Si una regla del paquete no funciona en el formato o falta algo, se
+  pregunta al usuario antes de inventar una solución (en modo direct: se
+  marca `[NEEDS DESIGN DECISION: ...]` y se reporta).
+
 ## Required Context
 
 Antes de definir el documento, leer obligatoriamente y en cada corrida (el
@@ -67,12 +83,15 @@ Aplicarla tal como está escrita y citar la regla en la spec en lugar de
 repetir sus valores.
 
 El documento A4 se entrega **siempre en DOCX** editable, generado con el
-engine oficial (ver `osa-doc-build.md`); nunca PDF ni HTML como entregable. Lo que el DOCX no puede reproducir 1:1
-(por ejemplo cristales, línea del eje con degradé, pills de sección del header,
-numeración "n de N", grillas de 12 columnas, gráficos G y diagramas D) se
-**omite** y se registra como `[OUTPUT LIMITATION: ...]`; nunca se aproxima con
-una versión degradada. La spec debe dejar claro qué elementos de la norma se
-omiten por esa razón.
+engine oficial (ver `osa-doc-build.md`); nunca PDF ni HTML como entregable. El
+engine resuelve portada (sello, cristal, "Preparado para" al pie, línea del
+eje), header y pie de páginas internas, titular en dos tonos, tarjetas P4,
+proceso P8, cifras P6, contactos con chips, texto en 8 columnas y la marca de
+`[dato]` (contrato en `osa-doc-build.md`). Lo que el DOCX no puede reproducir
+(gráficos G, diagramas D, tablas, índice, divisor, botón CTA) se **omite** y se
+registra como `[OUTPUT LIMITATION: ...]`; nunca se aproxima con una versión
+degradada. La spec debe dejar claro qué elementos de la norma se omiten por
+esa razón.
 
 ## Fidelity Rules
 

@@ -6,10 +6,12 @@ from docx import Document
 
 from engine import (
     apply_document_geometry,
+    embed_fonts,
     get_asset_path,
     get_colors,
     get_typography,
     load_osa_config,
+    load_type_styles,
 )
 from components import add_body, add_heading, add_logo, add_rounded_card
 
@@ -20,6 +22,7 @@ class OsaDocBuilder:
         self.config = load_osa_config(self.project_root)
         self.colors = get_colors(self.config)
         self.typography = get_typography(self.config)
+        self.styles = load_type_styles(self.config)
 
         self.doc = Document()
         apply_document_geometry(self.doc.sections[0], self.config)
@@ -32,20 +35,27 @@ class OsaDocBuilder:
     def body_family(self) -> str:
         return self.typography["body"]["family"]
 
-    def heading(self, text: str):
+    def heading(self, text: str, style: str = "h2"):
+        type_style = self.styles[style]
         return add_heading(
             self.doc,
             text,
-            family=self.display_family,
+            family=type_style.family,
             color=self.colors["title"],
+            size=type_style.size_pt,
+            line_height=type_style.line_height,
+            tracking_em=type_style.tracking_em,
         )
 
     def body(self, text: str):
+        type_style = self.styles["cuerpo"]
         return add_body(
             self.doc,
             text,
-            family=self.body_family,
+            family=type_style.family,
             color=self.colors["body"],
+            size=type_style.size_pt,
+            line_height=type_style.line_height,
         )
 
     def logo(self, asset_ref: str = "logo.sello_navy_png", width_mm: float = 12.7):
@@ -76,6 +86,9 @@ class OsaDocBuilder:
 
     def save(self, output: Path):
         output.parent.mkdir(parents=True, exist_ok=True)
+        if not getattr(self, "_fonts_embedded", False):
+            embed_fonts(self.doc, self.config)
+            self._fonts_embedded = True
         self.doc.save(output)
         return output
 

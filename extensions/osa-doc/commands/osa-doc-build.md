@@ -1,6 +1,22 @@
 ---
 description: "Construir un DOCX final a partir de una especificación OSA Doc."
 ---
+## Lectura del paquete y datos faltantes
+
+- Antes de generar, leer `design-system/osa-revops/README.md` y
+  `design-system/osa-revops/01_Sistema.md`, que manda sobre todo lo demás.
+  Después, la sección del medio (slides 04–10, A4 14, mailing 15 y 17,
+  firmas 12, posts/banners/imagen para compartir 16, cristales 18).
+- Si el paquete trae una carpeta `archived/`, es historial: no se usa para
+  generar.
+- Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
+  faltante va como `[dato]` (texto visible y editable), nunca como
+  `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
+  el reporte final.
+- Si una regla del paquete no funciona en el formato o falta algo, se
+  pregunta al usuario antes de inventar una solución (en modo direct: se
+  marca `[NEEDS DESIGN DECISION: ...]` y se reporta).
+
 ## Document Geometry
 
 This command builds DOCUMENTS.
@@ -63,12 +79,27 @@ jerarquía y color. Sus medidas están en px a 96 dpi; el engine trabaja en
 puntos, así que los tamaños de la escala se convierten con pt = px × 0,75,
 sin redondear hacia otro valor de marca.
 
-Lo que el engine DOCX no puede reproducir 1:1 se **omite** (no se aproxima) y
-se informa como `[OUTPUT LIMITATION: ...]` en el reporte final. Entre otros:
-cristales, línea del eje con degradé, header fijo (pill de sección y sello
-alineado al margen derecho), numeración "n de N", grilla de columnas,
-gráficos G y diagramas D, chips de ícono, pesos Light y Medium (el engine usa
-una sola familia por rol, sin selección de peso). No inventar features del engine.
+Qué resuelve el engine DOCX (contrato A4 v2) y qué no:
+
+- **Tipografía:** Inter embebida en el DOCX (Light, Regular y Medium, cada
+  peso como su propia familia: `Inter Light` / `Inter` / `Inter Medium`, los
+  nombres reales de la tabla `name` de cada TTF). Word la usa aunque Inter no
+  esté instalada. Escala, interlineado y tracking por estilo salen de
+  `tokens.json#type` (grupo "Documento A4") más `typography.style_overrides`
+  de `osa-config.yml`. Nunca negrita: el peso es la familia.
+- **Lo resuelve el engine:** titular en dos tonos, header de páginas internas
+  (pill de sección + sello Ø40 al margen derecho), pie "n de N", sello Ø48 de
+  portada, cristal posicionado, "Preparado para" anclado al margen inferior,
+  línea del eje, tarjetas P4 en fila, proceso P8, cifras P6, contactos con
+  chips, texto corrido en 8 columnas y marca de `[dato]`.
+- **Aproximaciones sobrias (informar en el reporte):** la marca de `[dato]`
+  es un sombreado de texto sin radio 4; las cifras van sin cifras tabulares;
+  las alturas de tarjeta se calculan midiendo el texto con las mismas TTF,
+  así que un texto editado después en Word puede desbordar su caja.
+- **Se omite** y se informa como `[OUTPUT LIMITATION: ...]`: gráficos G,
+  diagramas D, tablas con la grilla 3/5/4, índice con números en bloques,
+  divisor, botón CTA y cualquier composición que no esté en el contrato.
+  No inventar features del engine.
 
 **Nombres de archivo del paquete:** el paquete está en construcción y sus
 docs pueden citar un nombre de archivo de una versión anterior o posterior a
@@ -86,7 +117,7 @@ Antes de invocar el engine, traducir la especificación seleccionada a:
 
 El plan debe ser YAML declarativo, trazable a `document-spec.md` y compatible con `OsaPlanBuilder`: debe declarar el documento, sus páginas, el background y los blocks de cada página. No incluir rutas absolutas ni valores de color: los colores se nombran y el engine los resuelve desde `tokens.json`.
 
-### Contrato de `document-plan.yml`
+### Contrato de `document-plan.yml` (A4 v2)
 
 ```yaml
 document:
@@ -94,55 +125,83 @@ document:
   orientation: portrait    # opcional; solo formats.document.allowed_orientations
   # margins_mm: {top, right, bottom, left}  # opcional; default formats.document.default_margins_mm
 pages:
-  - background:            # opcional; default formats.document.rules.default_background
+  - kind: cover            # cover | content | closing | free (default free = contrato anterior)
+    section: "Diagnóstico" # label de la pill del header (content y closing)
+    background:            # opcional; default formats.document.rules.default_background
       type: color
       value: page          # único valor admitido (allowed_backgrounds)
+    crystal:               # opcional; solo portada y cierre (18_Cristales.md)
+      asset: cristales.diagonal_claro   # category.key de osa-config.yml#assets.cristales
+      bleed: left          # left | right | none (default: left en portada, right en cierre)
+      flip: false          # espejado horizontal (regla 6)
+      # width_px / x_px / y_px: opcionales; nunca más grande que el archivo (regla 11)
+    eje_line: true         # default en portada y cierre
     blocks:
-      - type: logo
-        asset: logo.sello_navy_png   # default; siempre category.key de osa-config.yml
-        width_mm: 12.7               # default (sello de portada A4)
-      - type: heading
+      - type: title        # titular en dos tonos; cada tono en su párrafo, sin hueco
+        style: display     # display | h1 | h2 | h3 (default: display en portada/cierre, h1 en contenido)
+        text: "Primer tono"            # rol title
+        second_tone: "segundo tono"    # rol title_second_tone (opcional)
+      - type: heading      # subtítulo de un tono
+        style: h3          # display | h1 | h2 | h3 (default h3; h2 en páginas free)
         text: "..."
-        color: title                 # default; segundo tono: title_second_tone
-        size: 28                     # pt; default del engine
-        line_height: 1.05            # default del engine
-      - type: body
+        color: title
+      - type: body         # texto corrido; admite [dato] y **énfasis en Medium**
         text: "..."
-        color: body                  # default; texto secundario: secondary
-        size: 11                     # pt; default del engine
-        line_height: 1.65            # default del engine
-      - type: card
-        title: "..."
-        body: "..."
-        fill: card                   # default
-        title_color: title           # default
-        body_color: body             # default
-        width_pt: 420                # default
-        height_pt: 120               # alto mínimo; crece con el contenido
-        radius_percent: 12           # default; >= 50 produce una pill
+        style: cuerpo      # cuerpo | lead (18, párrafo del cierre) | dato
+        color: body        # o secondary
+        width: text        # text (8 columnas, default) | full | 1-12 columnas
+      - type: cards        # P4: fila de 2-4 columnas, mismo alto, radio de bloque
+        variant: parallel  # parallel (superficie; máx. una highlight en navy) | sequence
+        columns: 2         # default min(4, ítems); más ítems = más filas
+        numbered: false    # número en label arriba a la izquierda (o item.number)
+        items:
+          - {title: "...", body: "...", highlight: false}
+      - type: process      # P8: 2-4 etapas, pills de 24 sobre línea de 2 px con degradé
+        # columns: 2        # 2×2 cuando un título no entra entero en su columna (el build lo rechaza)
+        deliverable_label: "Entregable"
+        current: null      # índice de la etapa actual (pill rellena)
+        items:
+          - {title: "...", body: "...", deliverable: "...", stage: "label de la pill (default title)"}
+      - type: figures      # P6: 1-4 cifras Light + descriptor en cuerpo
+        items:
+          - {value: "[dato]", label: "...", highlight: false}   # highlight: bloque navy, cifra celeste
+      - type: contacts     # cierre: hasta 2 contactos en fila con chips; web una sola vez
+        items:
+          - {name: "[dato]", role: "[dato]", email: "[dato]", phone: "[dato]"}
+        web: "osarevops.com"
+      - type: prepared_for # portada: anclado al margen inferior
+        text: "Preparado para ..."     # 18
+        date: "..."                    # 14, secundario
+      # Bloques del contrato anterior (siguen funcionando):
+      - type: logo         # solo en páginas free; en páginas con kind se ignora
+      - type: card         # tarjeta suelta VML (width_pt, height_pt, radius_percent...)
 ```
 
 Reglas del contrato:
 
-- `color`, `fill`, `title_color` y `body_color` aceptan un rol de
-  `identity.color_roles` (`title`, `title_second_tone`, `body`, `secondary`,
-  `page`, `base`, `card`, `line`, `block`, `on_block`) o un nombre de token de
-  `tokens.json` (`navy`, `texto-secundario`, `eje-2`, `celeste`, `superficie`,
-  `blanco`, `base`, `linea`...). Nunca HEX ni nombres fuera de esas listas: el
-  engine los rechaza.
-- El borde de las tarjetas es siempre el rol `line`; no se configura.
-- Fondo de página: solo `{type: color, value: page}`. No existen fondos con imagen.
-- Bloques admitidos: `heading`, `body`, `logo`, `card`. Cualquier otro tipo es un error.
-- Titular en dos tonos (`14_Documentos_A4.md`): dos `heading` consecutivos,
-  el primero con `title` y el segundo con `title_second_tone`, cada tono en su línea.
-- Tarjetas: aplicar las reglas de tarjetas de `14_Documentos_A4.md` (listas
-  paralelas, secuencias, como máximo un bloque `block` por página con texto
-  `on_block`) usando roles o tokens, nunca valores.
-- Sello: una vez por página, como primer bloque, con el asset y el tamaño que
-  indique `14_Documentos_A4.md` (convertido a mm). El engine lo inserta en el
-  flujo, alineado a la izquierda.
-- Tamaños de la escala de `14_Documentos_A4.md` en `size` (pt = px × 0,75).
-  Los defaults del engine se usan solo si la spec no define el estilo.
+- `kind` decide el mobiliario de la página, que pone el engine (no el plan):
+  - `cover`: sello Ø48 en (56, 56), título a 32 del sello, cristal, línea del
+    eje, sin header ni número.
+  - `content`: header (pill `section` + sello Ø40 tocando el margen derecho),
+    titular desde y=120 y pie "n de N".
+  - `closing`: header sin número, cristal y línea del eje.
+  - `free`: contrato anterior, sin mobiliario (compatibilidad).
+- El sello va una vez por página y lo pone el engine; no declarar `logo` en
+  páginas con `kind`.
+- `color` acepta un rol de `identity.color_roles` (`title`,
+  `title_second_tone`, `body`, `secondary`, `page`, `base`, `card`, `line`,
+  `block`, `on_block`, `data`, `pending`) o un nombre de token de
+  `tokens.json`. Nunca HEX: el engine los rechaza. Los colores de tarjetas,
+  proceso y cifras salen de la variante (lista paralela, secuencia,
+  destacada), no del plan.
+- Tamaños, interlineados, tracking, padding, radios y diámetros no van en el
+  plan: los resuelve el engine desde `tokens.json`. `size`/`line_height` (pt)
+  quedan solo por compatibilidad con planes `free`.
+- Todo `[dato]` en cualquier texto se marca solo con fondo `pending`.
+- Navy: como máximo un bloque `block` por página (una `highlight` o la última
+  etapa de una secuencia o proceso). La secuencia/proceso va una sola vez por
+  documento.
+- Bloques admitidos: los de arriba. Cualquier otro tipo es un error.
 
 Construir el DOCX importando `OsaPlanBuilder` desde el engine oficial y pasándole la raíz del proyecto, la ruta del plan y `design-system/osa-config.yml`.
 
@@ -163,7 +222,7 @@ Solo informar que falta el runtime si el engine oficial o su intérprete no exis
 Antes de generar:
 
 - El modo template es el comportamiento por defecto cuando la spec contiene placeholders. El usuario no necesita solicitarlo explícitamente.
-- `[NEEDS CONTENT: ...]` nunca bloquea el build. Conservar cada marcador visible, literal y editable en el DOCX; no completar ni reemplazar su contenido con datos inventados.
+- `[NEEDS CONTENT: ...]` nunca bloquea el build. En el DOCX, cada dato faltante va como `[dato]`, visible y editable; no completarlo con datos inventados.
 - `[NEEDS ASSET: ...]` no bloquea cuando OSA o la spec permiten una representación neutra. Usar el fallback permitido y mantenerlo visible y editable; por ejemplo, un logo de partner faltante se representa como `[LOGO PARTNER]`, sin reconstruir ni inventar la marca.
 - `[NEEDS DESIGN DECISION: ...]` no bloquea cuando OSA o la spec ya definen un default seguro. Aplicar ese default, conservar visible el marcador cuando siga siendo útil para personalizar el template e informar la decisión en el reporte final.
 - `[OUTPUT LIMITATION: ...]` no bloquea: el elemento se omite y se informa.

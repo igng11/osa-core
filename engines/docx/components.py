@@ -319,7 +319,10 @@ def add_heading(
     color: str,
     size: float = 28,
     line_height: float = 1.05,
+    tracking_em: float = 0.0,
 ):
+    """Legacy heading. The tracking is a style parameter (tokens.json via
+    engine.load_type_styles), never a fixed value."""
     return add_text(
         container,
         text,
@@ -329,7 +332,7 @@ def add_heading(
         line_height=line_height,
         # OSA titulares: Regular 400, nunca bold (01_Sistema.md).
         bold=False,
-        spacing_pt=-0.3,
+        spacing_pt=(size * tracking_em) if tracking_em else None,
         after=10,
     )
 
@@ -501,3 +504,360 @@ def set_page_background_image(section, image_path: Path):
     )
 
     return p
+
+
+# ===========================================================================
+# A4 v2: texto con la escala del paquete y formas DrawingML posicionadas
+# ===========================================================================
+#
+# Todo se mide en px (96 dpi, como el paquete) y se convierte al escribir:
+# pt = px × 0,75 para texto y EMU = px × 9525 para formas. Los colores llegan
+# ya resueltos desde tokens.json (HEX sin '#'); este módulo no conoce valores
+# de marca.
+
+import re as _re
+
+from engine import (  # noqa: E402  (bloque agregado al final del módulo)
+    TypeStyle,
+    px_to_emu,
+    px_to_pt,
+)
+
+_NS_DECLS = (
+    'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+    'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+    'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+    'xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"'
+)
+_WPS_URI = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
+_PIC_URI = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+
+PENDING_DATA = "[dato]"
+_RICH_PATTERN = _re.compile(r"(\[dato\]|\*\*.+?\*\*)")
+
+
+def _attr(value: str) -> str:
+    return escape(str(value), {'"': "&quot;"})
+
+
+def _hex(value: str) -> str:
+    return value.strip().lstrip("#").upper()
+
+
+def twips(pt: float) -> int:
+    return int(round(pt * 20))
+
+
+class TextSpan:
+    """A run of text with its own style override (Medium emphasis, [dato])."""
+
+    def __init__(self, text: str, *, style: TypeStyle, color: str, shade: str | None = None):
+        self.text = text
+        self.style = style
+        self.color = color
+        self.shade = shade
+
+
+def run_props_xml(style: TypeStyle, color: str, shade: str | None = None) -> str:
+    family = _attr(style.family)
+    half_points = round(style.size_pt * 2)
+    parts = [
+        f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}" w:eastAsia="{family}"/>',
+        # Nunca negrita: el peso sale de la familia (Light / Regular / Medium).
+        "<w:b w:val=\"0\"/><w:bCs w:val=\"0\"/>",
+    ]
+    if style.caps:
+        parts.append("<w:caps/>")
+    parts.append(f'<w:color w:val="{_hex(color)}"/>')
+    spacing = twips(px_to_pt(style.tracking_px))
+    if spacing:
+        parts.append(f'<w:spacing w:val="{spacing}"/>')
+    parts.append(f'<w:sz w:val="{half_points}"/><w:szCs w:val="{half_points}"/>')
+    if shade:
+        parts.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{_hex(shade)}"/>')
+    return "<w:rPr>" + "".join(parts) + "</w:rPr>"
+
+
+def run_xml(text: str, style: TypeStyle, color: str, shade: str | None = None) -> str:
+    return (
+        "<w:r>"
+        + run_props_xml(style, color, shade)
+        + f'<w:t xml:space="preserve">{escape(text)}</w:t>'
+        + "</w:r>"
+    )
+
+
+def rich_spans(
+    text: str,
+    *,
+    style: TypeStyle,
+    color: str,
+    pending_fill: str | None,
+    emphasis: TypeStyle | None = None,
+) -> list[TextSpan]:
+    """Split ``text`` into spans: ``[dato]`` gets the pending fill and
+    ``**texto**`` goes in Medium (the only emphasis, 14_Documentos_A4.md)."""
+    spans: list[TextSpan] = []
+    for piece in _RICH_PATTERN.split(str(text)):
+        if not piece:
+            continue
+        if piece == PENDING_DATA:
+            spans.append(TextSpan(piece, style=style, color=color, shade=pending_fill))
+        elif piece.startswith("**") and piece.endswith("**") and len(piece) > 4:
+            spans.append(TextSpan(piece[2:-2], style=emphasis or style, color=color))
+        else:
+            spans.append(TextSpan(piece, style=style, color=color))
+    return spans
+
+
+def paragraph_xml(
+    spans: list[TextSpan],
+    *,
+    line_px: float,
+    before_px: float = 0,
+    after_px: float = 0,
+    align: str = "left",
+    right_indent_px: float = 0,
+    keep_next: bool = False,
+    tabs: list[tuple[str, float]] | None = None,
+    extra_runs: str = "",
+) -> str:
+    ppr = []
+    if keep_next:
+        ppr.append("<w:keepNext/>")
+    if tabs:
+        ppr.append(
+            "<w:tabs>"
+            + "".join(
+                f'<w:tab w:val="{kind}" w:pos="{twips(px_to_pt(pos))}"/>'
+                for kind, pos in tabs
+            )
+            + "</w:tabs>"
+        )
+    ppr.append(
+        f'<w:spacing w:before="{twips(px_to_pt(before_px))}" '
+        f'w:after="{twips(px_to_pt(after_px))}" '
+        f'w:line="{twips(px_to_pt(line_px))}" w:lineRule="exact"/>'
+    )
+    if right_indent_px:
+        ppr.append(f'<w:ind w:left="0" w:right="{twips(px_to_pt(right_indent_px))}"/>')
+    ppr.append(f'<w:jc w:val="{align}"/>')
+    # Marca de párrafo con el mismo estilo que el primer tramo: el alto de una
+    # línea vacía no depende de los defaults del documento.
+    mark = ""
+    if spans:
+        mark = run_props_xml(spans[0].style, spans[0].color)
+    runs = "".join(run_xml(s.text, s.style, s.color, s.shade) for s in spans)
+    return (
+        f"<w:p {_NS_DECLS}><w:pPr>{''.join(ppr)}{mark}</w:pPr>{runs}{extra_runs}</w:p>"
+    )
+
+
+def append_paragraph_xml(container, xml: str):
+    """Append a w:p built as XML to a python-docx container (body, header,
+    footer), keeping the section properties last."""
+    paragraph = container.add_paragraph()
+    new = parse_xml(xml)
+    paragraph._p.getparent().replace(paragraph._p, new)
+    return new
+
+
+# --------------------------------------------------------------------------
+# Anclas DrawingML
+# --------------------------------------------------------------------------
+
+
+class ShapeIds:
+    """Unique wp:docPr ids and z-order for one document."""
+
+    def __init__(self):
+        self._next = 1000
+
+    def take(self) -> int:
+        self._next += 1
+        return self._next
+
+
+def _anchor_xml(
+    graphic: str,
+    *,
+    ids: ShapeIds,
+    x_px: float,
+    y_px: float,
+    w_px: float,
+    h_px: float,
+    rel_h: str,
+    rel_v: str,
+    name: str,
+    behind: bool = False,
+) -> str:
+    shape_id = ids.take()
+    return (
+        f"<w:r {_NS_DECLS}><w:drawing>"
+        f'<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" '
+        f'relativeHeight="{shape_id}" behindDoc="{1 if behind else 0}" locked="0" '
+        f'layoutInCell="1" allowOverlap="1">'
+        f'<wp:simplePos x="0" y="0"/>'
+        f'<wp:positionH relativeFrom="{rel_h}"><wp:posOffset>{px_to_emu(x_px)}</wp:posOffset></wp:positionH>'
+        f'<wp:positionV relativeFrom="{rel_v}"><wp:posOffset>{px_to_emu(y_px)}</wp:posOffset></wp:positionV>'
+        f'<wp:extent cx="{px_to_emu(w_px)}" cy="{px_to_emu(h_px)}"/>'
+        f'<wp:effectExtent l="0" t="0" r="0" b="0"/>'
+        f"<wp:wrapNone/>"
+        f'<wp:docPr id="{shape_id}" name="{_attr(name)} {shape_id}"/>'
+        f"<wp:cNvGraphicFramePr/>"
+        f"<a:graphic>{graphic}</a:graphic>"
+        f"</wp:anchor></w:drawing></w:r>"
+    )
+
+
+def _fill_xml(fill: str | None, alpha: float | None = None) -> str:
+    if fill is None:
+        return "<a:noFill/>"
+    alpha_xml = f'<a:alpha val="{round(alpha * 100000)}"/>' if alpha is not None else ""
+    return f'<a:solidFill><a:srgbClr val="{_hex(fill)}">{alpha_xml}</a:srgbClr></a:solidFill>'
+
+
+def _gradient_xml(stops: list[str]) -> str:
+    gs = "".join(
+        f'<a:gs pos="{round(i * 100000 / (len(stops) - 1))}"><a:srgbClr val="{_hex(c)}"/></a:gs>'
+        for i, c in enumerate(stops)
+    )
+    return f'<a:gradFill rotWithShape="1"><a:gsLst>{gs}</a:gsLst><a:lin ang="0" scaled="1"/></a:gradFill>'
+
+
+def _line_xml(stroke: str | None, stroke_px: float) -> str:
+    if stroke is None:
+        return "<a:ln><a:noFill/></a:ln>"
+    return (
+        f'<a:ln w="{px_to_emu(stroke_px)}"><a:solidFill><a:srgbClr val="{_hex(stroke)}"/>'
+        f"</a:solidFill></a:ln>"
+    )
+
+
+def _geometry_xml(w_px: float, h_px: float, radius_px: float) -> str:
+    if radius_px <= 0:
+        return '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+    short = max(1e-6, min(w_px, h_px))
+    adj = min(50000, round(radius_px / short * 100000))
+    return (
+        '<a:prstGeom prst="roundRect"><a:avLst>'
+        f'<a:gd name="adj" fmla="val {adj}"/></a:avLst></a:prstGeom>'
+    )
+
+
+class Canvas:
+    """Primitives positioned in px against one origin, emitted as anchors.
+
+    ``rel_h``/``rel_v`` are Word's relativeFrom values: ``margin`` +
+    ``paragraph`` for blocks inside a flow reservation, ``page`` + ``page``
+    for page furniture (header, cover).
+    """
+
+    def __init__(self, ids: ShapeIds, *, rel_h: str = "margin", rel_v: str = "paragraph"):
+        self.ids = ids
+        self.rel_h = rel_h
+        self.rel_v = rel_v
+        self.items: list[str] = []
+
+    def _add(self, graphic, x, y, w, h, name, behind=False):
+        self.items.append(
+            _anchor_xml(
+                graphic, ids=self.ids, x_px=x, y_px=y, w_px=w, h_px=h,
+                rel_h=self.rel_h, rel_v=self.rel_v, name=name, behind=behind,
+            )
+        )
+
+    def shape(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        *,
+        fill: str | None = None,
+        stroke: str | None = None,
+        stroke_px: float = 1,
+        radius_px: float = 0,
+        alpha: float | None = None,
+        gradient: list[str] | None = None,
+        paragraphs: list[str] | None = None,
+        insets_px: tuple[float, float, float, float] = (0, 0, 0, 0),
+        v_anchor: str = "t",
+        name: str = "OSA forma",
+    ):
+        fill_xml = _gradient_xml(gradient) if gradient else _fill_xml(fill, alpha)
+        txbx = ""
+        if paragraphs:
+            txbx = "<wps:txbx><w:txbxContent>" + "".join(paragraphs) + "</w:txbxContent></wps:txbx>"
+        left, top, right, bottom = (px_to_emu(v) for v in insets_px)
+        graphic = (
+            f'<a:graphicData uri="{_WPS_URI}"><wps:wsp>'
+            f"<wps:cNvSpPr/>"
+            f"<wps:spPr>"
+            f'<a:xfrm><a:off x="0" y="0"/><a:ext cx="{px_to_emu(w)}" cy="{px_to_emu(h)}"/></a:xfrm>'
+            f"{_geometry_xml(w, h, radius_px)}{fill_xml}{_line_xml(stroke, stroke_px)}"
+            f"</wps:spPr>"
+            f"{txbx}"
+            f'<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="{left}" tIns="{top}" '
+            f'rIns="{right}" bIns="{bottom}" anchor="{v_anchor}" anchorCtr="0" upright="1">'
+            f"<a:noAutofit/></wps:bodyPr>"
+            f"</wps:wsp></a:graphicData>"
+        )
+        self._add(graphic, x, y, w, h, name)
+
+    def text(self, x, y, w, h, paragraphs: list[str], *, v_anchor="t", name="OSA texto"):
+        self.shape(x, y, w, h, paragraphs=paragraphs, v_anchor=v_anchor, name=name)
+
+    def image(
+        self,
+        part,
+        path: Path,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        *,
+        flip_h: bool = False,
+        behind: bool = False,
+        name: str = "OSA imagen",
+    ):
+        r_id, _ = part.get_or_add_image(str(path))
+        flip = ' flipH="1"' if flip_h else ""
+        graphic = (
+            f'<a:graphicData uri="{_PIC_URI}"><pic:pic>'
+            f'<pic:nvPicPr><pic:cNvPr id="0" name="{_attr(Path(path).name)}"/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<pic:blipFill><a:blip r:embed="{r_id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm{flip}><a:off x="0" y="0"/><a:ext cx="{px_to_emu(w)}" cy="{px_to_emu(h)}"/></a:xfrm>'
+            f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            f"</pic:pic></a:graphicData>"
+        )
+        self._add(graphic, x, y, w, h, name, behind=behind)
+
+    def runs_xml(self) -> str:
+        return "".join(self.items)
+
+
+def add_reserved_block(container, canvas: Canvas, *, height_px: float, keep_next: bool = False):
+    """A paragraph of exact height ``height_px`` that hosts ``canvas``.
+
+    The anchors are positioned against this paragraph (rel_v="paragraph"),
+    so the visual block and the space it takes in the flow move together.
+    """
+    if height_px <= 0:
+        raise ValueError("Reserved block height must be positive")
+    keep = "<w:keepNext/>" if keep_next else ""
+    xml = (
+        f"<w:p {_NS_DECLS}><w:pPr>{keep}"
+        f'<w:spacing w:before="0" w:after="0" w:line="{twips(px_to_pt(height_px))}" w:lineRule="exact"/>'
+        f"<w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr>"
+        f"</w:pPr>{canvas.runs_xml()}</w:p>"
+    )
+    return append_paragraph_xml(container, xml)
+
+
+def append_canvas_to_paragraph(p_element, canvas: Canvas) -> None:
+    """Add page-anchored furniture to an existing paragraph (first of page)."""
+    for item in canvas.items:
+        p_element.append(parse_xml(item))

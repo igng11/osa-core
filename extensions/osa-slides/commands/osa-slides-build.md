@@ -8,6 +8,22 @@ description: "Construir un PPTX final a partir de una especificación OSA Slides
 
 $ARGUMENTS
 
+## Lectura del paquete y datos faltantes
+
+- Antes de generar, leer `design-system/osa-revops/README.md` y
+  `design-system/osa-revops/01_Sistema.md`, que manda sobre todo lo demás.
+  Después, la sección del medio (slides 04–10, A4 14, mailing 15 y 17,
+  firmas 12, posts/banners/imagen para compartir 16, cristales 18).
+- Si el paquete trae una carpeta `archived/`, es historial: no se usa para
+  generar.
+- Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
+  faltante va como `[dato]` (texto visible y editable), nunca como
+  `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
+  el reporte final.
+- Si una regla del paquete no funciona en el formato o falta algo, se
+  pregunta al usuario antes de inventar una solución (en modo direct: se
+  marca `[NEEDS DESIGN DECISION: ...]` y se reporta).
+
 ## Pipeline
 
 `presentation-spec.md` → HTML de autoría 1920×1080 (`html/`) → Visual
@@ -290,7 +306,7 @@ listas que no coinciden entre docs: seguir lo que realmente hay en el paquete.
 Antes de generar:
 
 - El modo template es el comportamiento por defecto cuando la spec contiene placeholders. El usuario no necesita solicitarlo explícitamente.
-- `[NEEDS CONTENT: ...]` nunca bloquea el build. Conservar cada marcador visible, literal y editable en el PPTX; no completar ni reemplazar su contenido con datos inventados.
+- `[NEEDS CONTENT: ...]` nunca bloquea el build. En el PPTX, cada dato faltante va como `[dato]`, visible y editable; no completarlo con datos inventados.
 - `[NEEDS ASSET: ...]` no bloquea cuando el paquete o la spec permiten una representación neutra. Usar el fallback permitido (un placeholder visible con el texto `[NEEDS ASSET: ...]` en el área reservada, nunca un asset inventado ni omitido).
 - `[NEEDS DESIGN DECISION: ...]` no bloquea cuando el paquete o la spec ya definen un default seguro. Aplicar ese default e informar la decisión en el reporte final.
 - `[DESIGN CONFLICT: ...]` no resuelto siempre bloquea el build.
@@ -359,7 +375,7 @@ El build default:
 - valida que la cantidad de entradas `ppt/slides/slide*.xml` sea la definida en `presentation-spec.md` (considerando divisiones por desborde);
 - valida que el canvas sea 16:9 en el tamaño nativo de `html-dom`: `<p:sldSz cx="9144000" cy="5143500">` (10in x 5.625in);
 - valida que cada slide tenga al menos un texto no vacío (`<a:t>`) y al menos una forma nativa (`<p:sp>`) — es decir, que ninguna slide sea una única imagen de pantalla completa;
-- valida que todo placeholder conservado (`[NEEDS ...]`) siga presente como texto editable en el XML de su slide;
+- valida que todo dato faltante siga presente como `[dato]` editable en el XML de su slide y que no quede ningún `[NEEDS CONTENT: ...]`;
 - valida que los assets referenciados en el HTML fuente hayan sido insertados (imágenes en `ppt/media/` o SVG inline convertidos a vector);
 - valida que las tres familias declaradas (`menu_name` de `osa-config.yml#typography`) estén embebidas: un `<p:font typeface="...">` por familia dentro de `<p:embeddedFontLst>` de `ppt/presentation.xml` y sus `ppt/fonts/*.fntdata`;
 - valida que el HTML fuente guardado en `html/` no contenga ningún `file:///` ni data-URI hardcodeado.

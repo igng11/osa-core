@@ -91,7 +91,7 @@ foreach ($NodeEngine in $OsaNodeEngines) {
 # muestras/exportaciones, que no son parte del sistema) y osa-config.yml lo
 # conecta con los engines. El core no guarda valores de marca propios.
 $IdentityPackage = "osa-revops"
-$IdentityExclude = @("exports", "Muestras")
+$IdentityExclude = @("exports", "Muestras", "archived")
 
 $RequiredPaths = @(
     (Join-Path $DesignSystemSource "osa-config.yml"),

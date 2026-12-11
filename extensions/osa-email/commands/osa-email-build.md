@@ -8,6 +8,22 @@ description: "Componer el HTML final (preview y envío) desde una especificació
 
 $ARGUMENTS
 
+## Lectura del paquete y datos faltantes
+
+- Antes de generar, leer `design-system/osa-revops/README.md` y
+  `design-system/osa-revops/01_Sistema.md`, que manda sobre todo lo demás.
+  Después, la sección del medio (slides 04–10, A4 14, mailing 15 y 17,
+  firmas 12, posts/banners/imagen para compartir 16, cristales 18).
+- Si el paquete trae una carpeta `archived/`, es historial: no se usa para
+  generar.
+- Nunca inventar cifras, precios ni nombres. En la pieza final, todo dato
+  faltante va como `[dato]` (texto visible y editable), nunca como
+  `[NEEDS CONTENT: ...]`. Los marcadores `[NEEDS ...]` quedan para la spec y
+  el reporte final.
+- Si una regla del paquete no funciona en el formato o falta algo, se
+  pregunta al usuario antes de inventar una solución (en modo direct: se
+  marca `[NEEDS DESIGN DECISION: ...]` y se reporta).
+
 ## Required Input
 
 Usar el `email-spec.md` indicado bajo `docs/osa-email/*/`. Si hay más de uno
